@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proyectos — Nana Carvajal</title>
+  <meta name="description" content="Branding, editorial, ilustración, fotografía y montajes de Diana Carvajal.">
+  <meta property="og:title" content="Proyectos — Nana Carvajal">
+  <meta property="og:description" content="Branding, editorial, ilustración, fotografía y montajes de Diana Carvajal.">
+  <meta property="og:image" content="https://masalazarma.github.io/nanacarvajal/images/ilustracion/mujer-y-gato.jpg">
+  <link rel="icon" href="images/marca/flor-azul.svg" type="image/svg+xml">
+
+  <!-- Tipografías: Pinyon Script (cursiva), Poppins (logo) e Inter Tight (respaldo donde no hay Helvetica) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,600;0,700;1,700&family=Pinyon+Script&family=Poppins:wght@800&display=swap">
+
+  <link rel="stylesheet" href="css/estilos.css">
+  <!-- Encabezado, contacto y pie compartidos. Va en el <head> porque el <body> los usa enseguida -->
+  <script src="js/partes.js"></script>
+</head>
+<body>
+  <script>Partes.banner(); Partes.encabezado();</script>
+
+  <!-- Esta página tiene dos vistas (las alterna js/pagina-proyectos.js):
+       - carpetas:  proyectos.html
+       - grilla:    proyectos.html?c=ilustracion  (o c=todos) -->
+  <main class="obras en-carpetas" id="obras">
+    <h1 class="oculto" data-en="Projects">Proyectos</h1>
+    <div class="obras__migas">
+      <button type="button" id="miga-todos" data-en="All">Todos</button>
+      <button type="button" id="miga-categorias" data-en="Categories">Categorías</button>
+      <span class="activa" id="miga-actual"></span>
+    </div>
+
+    <!-- Vista 1: carpetas por categoría -->
+    <section class="archivador" id="archivador"></section>
+
+    <!-- Vista 2: filtro a la izquierda y grilla de proyectos -->
+    <section class="vista-grilla" id="vista-grilla" hidden>
+      <div class="filtro" id="filtro"></div>
+      <div class="grilla" id="grilla"></div>
+    </section>
+  </main>
+
+  <script>Partes.cierre(); Partes.pie();</script>
+  <script src="js/proyectos.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/pagina-proyectos.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proyecto — Nana Carvajal</title>
+  <meta name="description" content="Proyecto de Diana Carvajal, diseñadora visual.">
+  <meta property="og:title" content="Proyecto — Nana Carvajal">
+  <meta property="og:description" content="Proyecto de Diana Carvajal, diseñadora visual.">
+  <meta property="og:image" content="https://masalazarma.github.io/nanacarvajal/images/ilustracion/mujer-y-gato.jpg">
+  <link rel="icon" href="images/marca/flor-azul.svg" type="image/svg+xml">
+
+  <!-- Tipografías: Pinyon Script (cursiva), Poppins (logo) e Inter Tight (respaldo donde no hay Helvetica) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,600;0,700;1,700&family=Pinyon+Script&family=Poppins:wght@800&display=swap">
+
+  <link rel="stylesheet" href="css/estilos.css">
+  <!-- Encabezado, contacto y pie compartidos. Va en el <head> porque el <body> los usa enseguida -->
+  <script src="js/partes.js"></script>
+</head>
+<body>
+  <!-- Plantilla única: el proyecto se elige con la dirección, proyecto.html?p=byoga
+       y js/pagina-proyecto.js la llena con los datos de js/proyectos.js -->
+  <script>Partes.menu()</script>
+  <main class="detalle">
+    <aside class="detalle__barra">
+      <div class="detalle__arriba" id="barra-arriba"></div>
+      <div id="detalle-info" style="display:contents"></div>
+    </aside>
+    <div class="detalle__galeria" id="galeria"></div>
+  </main>
+
+  <script>Partes.cierre(); Partes.pie();</script>
+  <script src="js/proyectos.js"></script>
+  <!-- Logo, idioma, modo claro/oscuro y menú de la barra lateral: antes de comun.js para que los active -->
+  <script>document.getElementById("barra-arriba").innerHTML = Partes.logo + Partes.idioma + Partes.tema + Partes.hamburguesa;</script>
+  <script src="js/comun.js"></script>
+  <script src="js/pagina-proyecto.js"></script>
+</body>
+</html>

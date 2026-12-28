@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nana Carvajal — Diseñadora visual</title>
+  <meta name="description" content="Diseñadora visual en Manizales, Colombia. Branding, diseño editorial, ilustración, caricatura y fotografía.">
+  <meta property="og:title" content="Nana Carvajal — Diseñadora visual">
+  <meta property="og:description" content="Diseñadora visual en Manizales, Colombia. Branding, diseño editorial, ilustración, caricatura y fotografía.">
+  <meta property="og:image" content="https://masalazarma.github.io/nanacarvajal/images/ilustracion/mujer-y-gato.jpg">
+  <link rel="icon" href="images/marca/flor-azul.svg" type="image/svg+xml">
+
+  <!-- Tipografías: Pinyon Script (cursiva), Poppins (logo) e Inter Tight (respaldo donde no hay Helvetica) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,600;0,700;1,700&family=Pinyon+Script&family=Poppins:wght@800&display=swap">
+
+  <link rel="stylesheet" href="css/estilos.css">
+  <!-- Encabezado, contacto y pie compartidos. Va en el <head> porque el <body> los usa enseguida -->
+  <script src="js/partes.js"></script>
+</head>
+<body>
+  <script>Partes.banner(); Partes.encabezado();</script>
+
+  <main>
+    <!-- ================= PORTADA ================= -->
+    <section class="portada">
+      <div class="contenedor portada__columnas">
+
+        <!-- Columna izquierda: título, texto y botones -->
+        <div class="portada__texto">
+          <p class="antetitulo aparece">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>
+            <span data-en="Diana Carvajal — visual design">Diana Carvajal — diseño visual</span>
+          </p>
+          <h1 class="aparece" style="--n:1" data-en="<span>Welcome to</span><span>my visual</span><span>world</span>"><span>Bienvenidos</span><span>a mi mundo</span><span>visual</span></h1>
+          <p class="bajada aparece" style="--n:2" data-en="Visual designer with experience in branding, editorial design and illustration. I take projects from concept to execution: I build complete brand identities, lay out editorial pieces and write the copy that goes with them.">Diseñadora visual con experiencia en branding, diseño editorial e ilustración. Llevo proyectos del concepto a la ejecución: construyo identidades de marca completas, diagramo piezas editoriales y escribo los textos que las acompañan.</p>
+          <div class="acciones aparece" style="--n:3">
+            <a class="boton boton--lleno" href="proyectos.html" data-en="See projects">Ver proyectos</a>
+            <a class="boton" href="#contacto" data-en="Contact me">Contáctame</a>
+          </div>
+        </div>
+
+        <!-- Columna derecha: collage con elementos del portafolio.
+             --x / --y: posición, --w: ancho, --r: giro, --d: desfase de la animación -->
+        <div class="collage aparece" style="--n:2">
+          <div class="collage__foto"><img src="images/marca/diana-retrato.png" width="661" height="900" alt="Retrato de Diana Carvajal en blanco y negro, con gafas y un libro"></div>
+          <img class="collage__tarjeta" src="images/ilustracion/mujer-y-gato.jpg" width="1134" height="1134" alt="">
+          <img class="adorno" src="images/marca/estrella-3d.png" alt="" style="--x:15%;--y:24%;--w:9%;--r:-14deg">
+          <img class="adorno" src="images/marca/flor-coral.svg" alt="" style="--x:33%;--y:7%;--w:11%;--d:-1s">
+          <img class="adorno" src="images/marca/destello-3d.png" alt="" style="--x:53%;--y:8%;--w:7%;--d:-2s">
+          <img class="adorno" src="images/marca/flor-papel.png" alt="" style="--x:69%;--y:9%;--w:13%;--r:10deg;--d:-3s">
+          <img class="adorno" src="images/marca/flor-azul.svg" alt="" style="--x:71%;--y:36%;--w:11%;--d:-1.6s">
+          <img class="adorno" src="images/marca/flor-amarilla.svg" alt="" style="--x:22%;--y:42%;--w:9%;--d:-2.6s">
+          <img class="adorno" src="images/marca/camara.png" alt="" style="--x:61%;--y:67%;--w:23%;--r:8deg;--d:-.6s">
+          <img class="adorno" src="images/marca/estrella-3d.png" alt="" style="--x:74%;--y:60%;--w:6%;--r:18deg;--d:-3.4s">
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CINTA MOSTAZA ================= -->
+    <!-- data-cinta: comun.js duplica el contenido para que el bucle sea continuo -->
+    <div class="cinta" aria-hidden="true">
+      <div class="cinta__pista" data-cinta>
+        <span data-en="Branding">Branding</span><span data-en="Visual identity">Identidad visual</span><span data-en="Brand guidelines">Manuales de marca</span><span data-en="Editorial design">Diseño editorial</span><span data-en="Illustration">Ilustración</span><span data-en="Cartoons">Caricatura</span><span data-en="Photography">Fotografía</span><span data-en="Copywriting">Copywriting</span><span data-en="Video editing">Edición de video</span><span data-en="Social content">Contenido para redes</span>
+      </div>
+    </div>
+
+    <!-- ================= TRABAJOS DESTACADOS =================
+         Tres carpetas apiladas. En cada una:
+         --i     orden de apilado
+         --col   columna en la que cae la pestaña
+         --fondo color de la carpeta -->
+    <section class="destacados" id="proyectos">
+      <div class="destacados__intro">
+        <span class="antetitulo" data-en="Selection">Selección</span>
+        <h2 data-en="Featured <em>work</em>">Trabajos <em>destacados</em></h2>
+      </div>
+
+      <!-- Carpeta 1: Fundación Rafael Pombo -->
+      <article class="carpeta" id="destacado-1" style="--i:0;--col:1;--fondo:var(--lila)">
+        <div class="carpeta__pestanas">
+          <a class="pestana" href="#destacado-1"><span data-en="Featured work 01">Trabajo destacado 01</span><b>01</b></a>
+          <a class="pestana pestana--todos" href="proyectos.html?c=todos"><span data-en="See all work →">Ver todos los trabajos →</span><b data-en="All →">Ver todo →</b></a>
+        </div>
+        <div class="carpeta__cuerpo">
+          <header class="carpeta__cabeza">
+            <h3 class="carpeta__titulo">Rafael <em>Pombo</em></h3>
+            <div class="carpeta__datos">
+              <b data-en="Branding · Content">Branding · Contenido</b>
+              <span data-en="Social media, events and Book Fair">Redes, eventos y Feria del Libro</span>
+              <div class="mini-cinta" aria-hidden="true"><div data-cinta><span data-en="Illustration, layout, 3D, video · Illustration, layout, 3D, video ·&nbsp;">Ilustración, diagramación, 3D, video · Ilustración, diagramación, 3D, video ·&nbsp;</span></div></div>
+            </div>
+          </header>
+          <div class="carpeta__contenido">
+            <div class="carpeta__texto">
+              <span class="etiqueta" data-en="The project">El proyecto</span>
+              <p data-en="The Rafael Pombo Foundation brings the Colombian poet's work to children through workshops, books and events.">La Fundación Rafael Pombo acerca la obra del poeta colombiano a los niños con talleres, libros y eventos.</p>
+              <span class="etiqueta" data-en="What I did">Qué hice</span>
+              <p data-en="I created social media pieces, laid out the magazine “Panteón Literario” and designed the graphic material for the Book Fair.">Creé piezas para redes, diagramé la revista «Panteón Literario» y diseñé el material gráfico para la Feria del Libro.</p>
+              <a class="ver-mas" href="proyecto.html?p=fundacion-rafael-pombo"><span data-en="View project">Ver proyecto</span> <i>→</i></a>
+            </div>
+            <div class="carpeta__grande"><img loading="lazy" src="images/rafael-pombo/metaverso-filbo.jpg" alt="Pombo en el Metaverso, pieza para la Feria del Libro 2024"></div>
+            <div class="carpeta__lado">
+              <div><img loading="lazy" src="images/rafael-pombo/pombo-dinosaurio.jpg" alt="Rafael Pombo con disfraz de dinosaurio"></div>
+              <div><img loading="lazy" src="images/rafael-pombo/arcoiris-de-emociones.jpg" alt="Pieza del taller Arcoíris de emociones"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Carpeta 2: Byōga -->
+      <article class="carpeta" id="destacado-2" style="--i:1;--col:2;--fondo:var(--mostaza)">
+        <div class="carpeta__pestanas">
+          <a class="pestana" href="#destacado-2"><span data-en="Featured work 02">Trabajo destacado 02</span><b>02</b></a>
+        </div>
+        <div class="carpeta__cuerpo">
+          <header class="carpeta__cabeza">
+            <h3 class="carpeta__titulo" data-en="Project <em>Byōga</em>">Proyecto <em>Byōga</em></h3>
+            <div class="carpeta__datos">
+              <b data-en="Illustration · Merch">Ilustración · Merch</b>
+              <span data-en="Animals, apparel and objects">Animales, ropa y objetos</span>
+              <div class="mini-cinta" aria-hidden="true"><div data-cinta><span data-en="Concept, illustration, merchandising · Concept, illustration, merchandising ·&nbsp;">Concepto, ilustración, merchandising · Concepto, ilustración, merchandising ·&nbsp;</span></div></div>
+            </div>
+          </header>
+          <div class="carpeta__contenido">
+            <div class="carpeta__texto">
+              <span class="etiqueta" data-en="The project">El proyecto</span>
+              <p data-en="Byōga means “life” or “living organism”. It was born because animal abuse lacks visual awareness.">Byōga significa «vida» u «organismo vivo». Nace porque falta visibilidad gráfica sobre el maltrato animal.</p>
+              <span class="etiqueta" data-en="What I did">Qué hice</span>
+              <p data-en="I illustrated wild animals in a colourful, psychedelic language and took them to T-shirts, mugs, cushions and bags.">Ilustré animales silvestres con un lenguaje colorido y psicodélico, y los llevé a camisetas, pocillos, cojines y morrales.</p>
+              <a class="ver-mas" href="proyecto.html?p=byoga"><span data-en="View project">Ver proyecto</span> <i>→</i></a>
+            </div>
+            <div class="carpeta__grande"><img loading="lazy" src="images/byoga/chimpance.jpg" alt="Ilustración psicodélica de un chimpancé"></div>
+            <div class="carpeta__lado">
+              <div><img loading="lazy" src="images/byoga/pocillo.jpg" alt="Pocillo con ilustración de Byōga"></div>
+              <div><img loading="lazy" src="images/byoga/cojin.jpg" alt="Cojín con la rana de Byōga"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Carpeta 3: Caricatura de opinión -->
+      <article class="carpeta" id="destacado-3" style="--i:2;--col:3;--fondo:var(--agua)">
+        <div class="carpeta__pestanas">
+          <a class="pestana" href="#destacado-3"><span data-en="Featured work 03">Trabajo destacado 03</span><b>03</b></a>
+        </div>
+        <div class="carpeta__cuerpo">
+          <header class="carpeta__cabeza">
+            <h3 class="carpeta__titulo" data-en="Editorial <em>cartoons</em>">Caricatura <em>de opinión</em></h3>
+            <div class="carpeta__datos">
+              <b data-en="Illustration · Press">Ilustración · Prensa</b>
+              <span>El Espectador</span>
+              <div class="mini-cinta" aria-hidden="true"><div data-cinta><span data-en="Cartoon, graphic humour, illustration · Cartoon, graphic humour, illustration ·&nbsp;">Caricatura, humor gráfico, ilustración · Caricatura, humor gráfico, ilustración ·&nbsp;</span></div></div>
+            </div>
+          </header>
+          <div class="carpeta__contenido">
+            <div class="carpeta__texto">
+              <span class="etiqueta" data-en="The project">El proyecto</span>
+              <p data-en="Graphic humour about Colombian current affairs, signed as Nana Carvajal.">Humor gráfico sobre la realidad colombiana, firmado como Nana Carvajal.</p>
+              <span class="etiqueta" data-en="What I did">Qué hice</span>
+              <p data-en="I wrote and drew each cartoon. Two were published in El Espectador, in 2019 and 2021.">Escribí y dibujé cada caricatura. Dos se publicaron en El Espectador, en 2019 y 2021.</p>
+              <a class="ver-mas" href="proyecto.html?p=caricatura-de-opinion"><span data-en="View project">Ver proyecto</span> <i>→</i></a>
+            </div>
+            <div class="carpeta__grande"><img loading="lazy" src="images/caricatura/setenta-mil-millones.jpg" alt="Caricatura ¿Dónde están los 70 mil millones?"></div>
+            <div class="carpeta__lado">
+              <div><img loading="lazy" src="images/caricatura/colombia-con-p-de-paro.jpg" alt="Caricatura Colombia con P de paro"></div>
+              <div><img loading="lazy" src="images/marca/diana-periodico.jpg" alt="Diana mostrando sus caricaturas impresas en el periódico"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= SERVICIOS + CLIENTES =================
+         Se editan en las listas SERVICIOS y CLIENTES de js/partes.js -->
+    <script>Partes.servicios()</script>
+
+    <!-- ================= CATEGORÍAS + CONTACTO ================= -->
+    <script>Partes.cierre()</script>
+  </main>
+
+  <script>Partes.pie()</script>
+  <script src="js/comun.js"></script>
+</body>
+</html>

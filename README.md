@@ -1,0 +1,72 @@
+# Portafolio de Nana Carvajal
+
+Sitio en HTML, CSS y JavaScript puro. No hay que instalar nada: abre `index.html` con doble clic.
+Para editar sirve cualquier editor de texto, por ejemplo [Visual Studio Code](https://code.visualstudio.com/). Guarda y recarga la página.
+
+```
+index.html, proyectos.html, proyecto.html, sobre-mi.html   páginas
+css/estilos.css      colores y diseño
+js/proyectos.js      los proyectos
+js/partes.js         contacto, servicios, clientes, menú y pie
+js/comun.js          idioma, menú, formulario y animaciones
+images/  videos/     fotos y videos, una carpeta por proyecto
+```
+
+## A) Cómo editar
+
+### Agregar un proyecto (`js/proyectos.js`)
+1. Crea una carpeta en `images/`, por ejemplo `images/mi-proyecto/`, y guarda ahí las fotos en **JPG**. Usa nombres sin espacios ni tildes. Con unos 1600 px de ancho es suficiente.
+2. Al inicio de la lista `PROYECTOS` hay una **plantilla**. Cópiala, quita las marcas de comentario y complétala.
+3. En `foto("mi-proyecto/portada", 1200, 1200, "Descripción")` van la ruta sin `images/` ni `.jpg`, el ancho, el alto y la descripción.
+4. `categoria` decide en qué carpeta aparece: `branding`, `editorial`, `ilustracion`, `fotografia` o `montajes`.
+5. Cada línea entre corchetes dentro de `filas` es una fila de fotos. La primera foto es la portada.
+
+Si los proyectos dejan de verse, casi siempre falta una coma o una comilla.
+
+### Textos
+Cada texto lleva sus dos idiomas juntos: español entre las etiquetas e inglés en `data-en`.
+
+```html
+<h2 data-en="Services">Servicios</h2>
+```
+
+### Contacto, servicios y clientes (`js/partes.js`)
+- `CONTACTO`: correo y redes. El teléfono no se publica.
+- `SERVICIOS`: las tarjetas de Inicio y las opciones del formulario. Van sin precios.
+- `CLIENTES`: para mostrar un logo, guárdalo en `images/logos/` y escribe la ruta, por ejemplo `logo: "images/logos/el-tiempo.png"`. Vacío, se ve el nombre. `fondo` es el color de la ficha; un logo blanco necesita uno oscuro. Confirma con cada cliente que se puede usar su logo.
+
+### Colores (`css/estilos.css`)
+Están en las primeras líneas, en `:root`. Por ejemplo, `--morado: #7c366a;`. Cambiar un valor lo cambia en todo el sitio.
+
+### Modo oscuro
+El visitante lo cambia con el botón de luna o sol, y el navegador recuerda su elección.
+- Sus colores están en `css/estilos.css`, en el bloque `[data-tema="oscuro"]`.
+- El modo con el que abre el sitio está en `js/partes.js`: `TEMA_INICIAL` puede ser `"claro"`, `"oscuro"` o `"sistema"` (el del dispositivo del visitante).
+
+### Formulario (opcional)
+Sin configurar, abre el correo del visitante con el mensaje listo. Para recibir los mensajes directamente:
+1. Crea una cuenta en [formspree.io](https://formspree.io) con el correo de contacto y crea un formulario.
+2. Copia su ID (lo que va después de `/f/`) y pégalo en `formspree: ""`, dentro de `CONTACTO`.
+3. Publica y envía un mensaje de prueba.
+
+## B) Subir a GitHub
+1. Crea una cuenta en [github.com](https://github.com).
+2. Arriba a la derecha: **+ → New repository**. Nombre: `nanacarvajal`. Marca **Public** y pulsa **Create repository**.
+3. Pulsa **uploading an existing file** y arrastra **el contenido** de esta carpeta, no la carpeta misma. `index.html` debe quedar en la raíz.
+4. GitHub acepta hasta 100 archivos por carga: sube primero todo menos `images/` y luego `images/` en dos tandas, arrastrando la carpeta `images` con la mitad de las subcarpetas cada vez.
+5. Pulsa **Commit changes** en cada tanda.
+
+Con [GitHub Desktop](https://desktop.github.com) se sube todo de una vez.
+
+## C) Activar GitHub Pages
+1. En el repositorio: **Settings → Pages**.
+2. En **Source** elige **Deploy from a branch**, rama **main**, carpeta **/ (root)**, y pulsa **Save**.
+3. En unos minutos el sitio queda en `https://masalazarma.github.io/nanacarvajal/`.
+
+Para que la imagen se vea al compartir el enlace, cambia en las cuatro páginas el valor de `og:image` por la dirección completa: `https://masalazarma.github.io/nanacarvajal/images/ilustracion/mujer-y-gato.jpg`.
+
+## D) Dominio propio (opcional)
+1. Compra el dominio, por ejemplo `nanacarvajal.com`.
+2. En **Settings → Pages → Custom domain**, escríbelo y guarda.
+3. En el proveedor del dominio crea un registro **CNAME** de `www` hacia `masalazarma.github.io` y los registros **A** que indica la [guía de GitHub](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site).
+4. Cuando GitHub lo verifique, marca **Enforce HTTPS**.

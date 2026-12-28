@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobre mí — Nana Carvajal</title>
+  <meta name="description" content="Diseñadora visual en Manizales, Colombia. Branding, diseño editorial, ilustración, caricatura y fotografía.">
+  <meta property="og:title" content="Sobre mí — Nana Carvajal">
+  <meta property="og:description" content="Diseñadora visual en Manizales, Colombia. Branding, diseño editorial, ilustración, caricatura y fotografía.">
+  <meta property="og:image" content="https://masalazarma.github.io/nanacarvajal/images/ilustracion/mujer-y-gato.jpg">
+  <link rel="icon" href="images/marca/flor-azul.svg" type="image/svg+xml">
+
+  <!-- Tipografías: Pinyon Script (cursiva), Poppins (logo) e Inter Tight (respaldo donde no hay Helvetica) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,600;0,700;1,700&family=Pinyon+Script&family=Poppins:wght@800&display=swap">
+
+  <link rel="stylesheet" href="css/estilos.css">
+  <!-- Encabezado, contacto y pie compartidos. Va en el <head> porque el <body> los usa enseguida -->
+  <script src="js/partes.js"></script>
+</head>
+<body>
+  <script>Partes.encabezado()</script>
+
+  <main>
+    <!-- ================= PRESENTACIÓN ================= -->
+    <section class="presentacion">
+      <div class="contenedor presentacion__grilla">
+        <div class="presentacion__izq">
+          <span class="antetitulo" data-en="who does the work">quién hace el trabajo</span>
+          <h1 class="aparece" data-en="Meet your <em>designer</em>">Conoce a tu <em>diseñadora</em></h1>
+          <figure class="polaroid">
+            <img src="images/marca/diana-periodico.jpg" width="1037" height="1383" alt="Diana Carvajal mostrando sus caricaturas impresas en un periódico">
+            <figcaption data-en="with love, Nana">con cariño, Nana</figcaption>
+          </figure>
+        </div>
+        <div class="aparece" style="--n:1">
+          <p class="bajada" data-en="I'm Diana Carvajal, a visual communicator with experience in branding, editorial design and illustration. I take projects from concept to execution: I build complete brand identities, lay out editorial pieces and write the copy that goes with them.">Soy Diana Carvajal, comunicadora visual con experiencia en branding, diseño editorial e ilustración. Llevo proyectos del concepto a la ejecución: construyo identidades de marca completas, diagramo piezas editoriales y escribo los textos que las acompañan.</p>
+          <p class="bajada" data-en="I've worked with El Tiempo, the Rafael Pombo Foundation, startups and non-profits, and today I lead creative direction at Itsumo Technologies. I also draw editorial cartoons and take photographs.">He trabajado con El Tiempo, la Fundación Rafael Pombo, startups y fundaciones, y hoy lidero la dirección creativa de Itsumo Technologies. También hago caricatura de opinión y fotografía.</p>
+          <!-- Programas que usa Diana (fuente: portada de su tarifario) -->
+          <ul class="herramientas" aria-label="Herramientas"><li>Photoshop</li><li>Illustrator</li><li>InDesign</li><li>Procreate</li><li>Figma</li></ul>
+          <p class="resaltado" data-en="I work freelance and I'm available for projects and collaborations.">Trabajo de forma freelance y estoy disponible para proyectos y colaboraciones.</p>
+          <div class="acciones">
+            <a class="boton boton--lleno" href="#experiencia" data-en="See experience">Ver experiencia</a>
+            <a class="boton" href="#contacto" data-en="Let's work together">Trabajemos juntos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXPERIENCIA =================
+         Cada "hito" corresponde a la imagen con el mismo orden dentro de #pila -->
+    <section class="trayecto" id="experiencia">
+      <p class="antetitulo" data-en="my path so far">mi camino hasta acá</p>
+      <h2 class="aparece" data-en="Experience &amp; <em>education</em>">Experiencia &amp; <em>formación</em></h2>
+      <div class="trayecto__grilla">
+        <div class="linea" id="linea">
+          <div class="linea__avance"></div>
+          <article class="hito aparece">
+            <span class="hito__fecha" data-en="2025 — present">2025 — presente</span>
+            <h3 data-en="Creative Director — Itsumo Technologies">Directora Creativa — Itsumo Technologies</h3>
+            <p data-en="I created the full brand guidelines (tone of voice, palette, typography and visual system), designed the corporate logo and direct the creative line of the digital products.">Creé el manual de marca completo (tono de voz, paleta, tipografía y sistema visual), diseñé el logotipo corporativo y dirijo la línea creativa de los productos digitales.</p>
+            <span class="hito__etiqueta" data-en="Remote">Remoto</span>
+          </article>
+          <article class="hito aparece">
+            <span class="hito__fecha" data-en="2024 — present">2024 — presente</span>
+            <h3 data-en="Freelance Visual Designer">Diseñadora Visual Freelance</h3>
+            <p data-en="I designed the brand for managing writer Germán Castro Caycedo's copyright, and institutional pieces for the Alejandra Vélez Mejía Foundation. I also created content for ANAWA Project and Proyecto Miau.">Diseñé la marca para la gestión de derechos de autor del escritor Germán Castro Caycedo y piezas institucionales para la Fundación Alejandra Vélez Mejía. También creé contenido para ANAWA Project y Proyecto Miau.</p>
+            <span class="hito__etiqueta" data-en="Branding &amp; identity">Branding e identidad</span>
+          </article>
+          <article class="hito aparece">
+            <span class="hito__fecha" data-en="2023 — 2024">2023 — 2024</span>
+            <h3 data-en="Visual Designer — Rafael Pombo Foundation">Diseñadora Visual — Fundación Rafael Pombo</h3>
+            <p data-en="I laid out Panteón Literario, designed social media pieces, created the graphic material for the Bogotá Book Fair and produced audiovisual coverage of workshops.">Diagramé el Panteón Literario, diseñé piezas para redes, creé el material gráfico para la Feria del Libro en Corferias y produje la cobertura audiovisual de talleres.</p>
+            <span class="hito__etiqueta" data-en="Bogotá">Bogotá</span>
+          </article>
+          <article class="hito aparece">
+            <span class="hito__fecha" data-en="2022">2022</span>
+            <h3 data-en="Visual Designer — Logysto">Diseñadora Visual — Logysto</h3>
+            <p data-en="I designed pieces, GIFs and ads for Facebook, Instagram and LinkedIn, and lead-generation eBooks. I created campaigns to attract new delivery partners.">Diseñé piezas, GIFs y anuncios para Facebook, Instagram y LinkedIn, y eBooks para generación de leads. Creé campañas para atraer nuevos aliados repartidores.</p>
+            <span class="hito__etiqueta" data-en="Logistics startup">Startup de logística</span>
+          </article>
+          <article class="hito aparece">
+            <span class="hito__fecha" data-en="2020">2020</span>
+            <h3 data-en="Graphic Designer — InHouse Gráfica UNIMINUTO">Diseñadora Gráfica — InHouse Gráfica UNIMINUTO</h3>
+            <p data-en="I laid out the book “Memorias de Periodismo en UNIMINUTO” and designed the quality accreditation presentations for the Graphic Communication programme.">Diagramé el libro «Memorias de Periodismo en UNIMINUTO» y diseñé las presentaciones de acreditación de calidad del programa de Comunicación Gráfica.</p>
+            <span class="hito__etiqueta" data-en="Editorial design">Diseño editorial</span>
+          </article>
+          <article class="hito aparece">
+            <span class="hito__fecha" data-en="2019">2019</span>
+            <h3 data-en="Editorial Designer — El Tiempo">Diseñadora Editorial — El Tiempo</h3>
+            <p data-en="I laid out around 4 pages per issue across two sections of a national newspaper, alongside journalists and editors, and wrote creative copy for the “Personaje del Día” section.">Diagramé cerca de 4 páginas por edición en dos secciones de un diario nacional, junto a periodistas y editores, y redacté textos creativos para la sección «Personaje del Día».</p>
+            <span class="hito__etiqueta" data-en="Publishing house">Casa editorial</span>
+          </article>
+          <article class="hito aparece">
+            <span class="hito__fecha" data-en="2017 — 2024">2017 — 2024</span>
+            <h3 data-en="Visual Communicator — UNIMINUTO">Comunicadora Visual — UNIMINUTO</h3>
+            <p data-en="Degree in Visual Communication (2024) and technologist degree in Graphic Communication (2020). Diplomas in Graphic Humour (2019) and Illustration (2023). Copywriting at Coderhouse (2026).">Comunicadora Visual (2024) y Tecnóloga en Comunicación Gráfica (2020). Diplomados en Humor Gráfico (2019) e Ilustración (2023). Copywriting en Coderhouse (2026).</p>
+            <span class="hito__etiqueta" data-en="Education">Formación</span>
+          </article>
+        </div>
+
+        <!-- Fotos que cambian al bajar, una por hito y en el mismo orden -->
+        <div class="pila" id="pila" aria-hidden="true">
+          <div class="pila__marco">
+            <img src="images/marca/diana-ilustrada.png" alt="">
+            <img src="images/alejandra-velez/radioteleton.jpg" alt="">
+            <img src="images/rafael-pombo/colombia-magica.jpg" alt="">
+            <img src="images/logysto/logysto-update.jpg" alt="">
+            <img src="images/mediaciones/memorias-periodismo.jpg" alt="">
+            <img src="images/caricatura/vineta.jpg" alt="">
+            <img src="images/aves/duotambo.jpg" alt="">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trayecto__fin">
+      <a href="proyectos.html" data-en="← See projects">← Ver proyectos</a>
+    </div>
+
+    <script>Partes.cierre()</script>
+  </main>
+
+  <script>Partes.pie()</script>
+  <script src="js/comun.js"></script>
+</body>
+</html>
