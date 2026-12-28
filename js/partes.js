@@ -1,0 +1,286 @@
+/* ==========================================================================
+   PARTES COMPARTIDAS
+   --------------------------------------------------------------------------
+   Encabezado, menú, contacto y pie se escriben UNA sola vez acá y se insertan
+   en cada página con, por ejemplo:   <script>Partes.encabezado()</script>
+   Si cambia el correo, un enlace o el texto del pie, se cambia solo acá.
+
+   Idiomas: el español va escrito normal y el inglés en el atributo data-en.
+   Del cambio de idioma se encarga comun.js.
+   ========================================================================== */
+
+// Marca que hay JavaScript, para que el CSS pueda ocultar y animar elementos
+document.documentElement.classList.add("js");
+
+/* --- Datos de contacto de Diana. El teléfono NO se publica: se contacta por correo ---
+   formspree: ID del formulario de formspree.io (lo que va después de /f/). Con
+   el ID, los mensajes llegan directo; vacío, se abre el correo del visitante. */
+const CONTACTO = {
+  correo: "diacarvajalgarcia@gmail.com",
+  formspree: "",
+  behance: "https://www.behance.net/nanacarvajal",
+  linkedin: "https://www.linkedin.com/in/nanacarvajal/",
+};
+
+/* --- Servicios (fuente: su tarifario). Sin precios: cada tarjeta lleva a cotizar.
+   También llenan la lista desplegable del formulario --- */
+const SERVICIOS = [
+  { fondo: "var(--lila)", es: "Identidad corporativa", en: "Brand identity",
+    texto: { es: "Marcas con intención, coherentes y fáciles de recordar.", en: "Purposeful, consistent brands that are easy to remember." },
+    incluye: { es: ["Logo y manual de marca", "Paleta de colores y tipografías", "Tarjetas y membretes", "Presentaciones corporativas"], en: ["Logo and brand guidelines", "Colour palette and typefaces", "Business cards and letterheads", "Corporate presentations"] } },
+  { fondo: "var(--mostaza)", es: "Ilustración", en: "Illustration",
+    texto: { es: "Dibujos a la medida que cuentan tu idea.", en: "Custom drawings that tell your idea." },
+    incluye: { es: ["Personajes y avatares", "Ilustración vectorial y fondos", "Infografías ilustradas", "Caricaturas personalizadas"], en: ["Characters and avatars", "Vector illustration and backgrounds", "Illustrated infographics", "Custom caricatures"] } },
+  { fondo: "var(--agua)", es: "Impresos y editorial", en: "Print and editorial",
+    texto: { es: "Del diseño de la página a los archivos para imprenta.", en: "From page design to print-ready files." },
+    incluye: { es: ["Libros, revistas y periódicos", "Afiches, flyers e invitaciones", "Folletos y brochures", "Empaques con mockup"], en: ["Books, magazines and newspapers", "Posters, flyers and invitations", "Leaflets and brochures", "Packaging with mockup"] } },
+  { fondo: "var(--agua)", es: "Redes sociales", en: "Social media",
+    texto: { es: "Contenido visual coherente con tu marca.", en: "Visual content that matches your brand." },
+    incluye: { es: ["Plan y parrilla de contenidos", "Diseño de grid", "Posts y carruseles", "Plantillas para podcast y transmisiones"], en: ["Content plan and calendar", "Grid design", "Posts and carousels", "Podcast and streaming templates"] } },
+  { fondo: "var(--lila)", es: "Merch y publicidad exterior", en: "Merch and outdoor ads",
+    texto: { es: "Tu marca en objetos, eventos y calles.", en: "Your brand on objects, at events and in the street." },
+    incluye: { es: ["Souvenirs, botones y agendas", "Diseño textil", "Stands y backings", "Pendones, vallas y señalética"], en: ["Souvenirs, badges and planners", "Textile design", "Stands and backdrops", "Banners, billboards and signage"] } },
+  { fondo: "var(--mostaza)", es: "Copywriting", en: "Copywriting",
+    texto: { es: "Textos con la voz de tu marca.", en: "Words in your brand's voice." },
+    incluye: { es: ["Copy para redes y anuncios", "Email marketing y landing pages", "Storytelling de marca", "Guía de tono de voz"], en: ["Social and ad copy", "Email marketing and landing pages", "Brand storytelling", "Tone of voice guide"] } },
+];
+
+/* --- Clientes. Para mostrar un logo: guardarlo en images/logos/ y escribir la
+   ruta en "logo". Si queda vacío, se muestra el nombre.
+   "fondo" es el color de la ficha: los logos blancos necesitan uno oscuro --- */
+const CLIENTES = [
+  { nombre: "El Tiempo", logo: "images/logos/el-tiempo.png", fondo: "var(--blanco)" },
+  { nombre: "Fundación Rafael Pombo", logo: "images/logos/rafael-pombo.png", fondo: "var(--petroleo-oscuro)" },
+  { nombre: "Itsumo Technologies", logo: "images/logos/itsumo.png", fondo: "var(--blanco)" },
+  { nombre: "Logysto", logo: "images/logos/logysto.png", fondo: "#6337f6" },
+  { nombre: "Fundación Alejandra Vélez Mejía", logo: "images/logos/alejandra-velez-mejia.png", fondo: "var(--blanco)" },
+  { nombre: "ANAWA Project", logo: "images/logos/anawa.png", fondo: "#459b9a" },
+  { nombre: "UNIMINUTO", logo: "images/logos/uniminuto.png", fondo: "var(--petroleo-oscuro)" },
+];
+
+/* --- Categorías: se usan en el inicio, en Proyectos y en los filtros ---
+   "fondo" es el color de la carpeta y "fotos" las que asoman al pasar el mouse */
+const CATEGORIAS = [
+  { id: "branding", es: "Branding", en: "Branding", fondo: "var(--lila)", fotos: ["rafael-pombo/metaverso-filbo", "alejandra-velez/radioteleton", "logysto/logysto-update"] },
+  { id: "editorial", es: "Editorial", en: "Editorial", fondo: "var(--mostaza)", fotos: ["mediaciones/edicion-25", "afiches/cuento-y-poesia", "aquelarre/afiche-1"] },
+  { id: "ilustracion", es: "Ilustración", en: "Illustration", fondo: "var(--agua)", fotos: ["ilustracion/mujer-y-gato", "aves/duotambo"] },
+  { id: "fotografia", es: "Fotografía", en: "Photography", fondo: "var(--coral)", fotos: ["retrato/flora-2", "arquitectura/escalera-roja", "alimentos/calabazas"] },
+  { id: "montajes", es: "Montajes", en: "Installations", fondo: "var(--verde)", fotos: ["pajaros/grullas", "pajaros/mandalas", "inter-fas-c-es/sala"] },
+  { id: "todos", es: "Todos los trabajos", en: "All work", fondo: "var(--morado)", fotos: ["byoga/chimpance", "caricatura/setenta-mil-millones", "rafael-pombo/pombo-dinosaurio"] },
+];
+
+/* Enlace que abre el correo del visitante con asunto y mensaje ya escritos */
+function enlaceCorreo(asunto, mensaje = "") {
+  return `mailto:${CONTACTO.correo}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(mensaje)}`;
+}
+
+/* --- Modo claro / oscuro ---
+   Con qué modo abre el sitio la primera vez: "claro", "oscuro" o "sistema"
+   (el que tenga el computador o celular del visitante). Después se recuerda
+   lo que la persona elija con el botón */
+const TEMA_INICIAL = "claro";
+
+/* Se aplica aquí, antes de dibujar la página, para que no parpadee en blanco */
+(() => {
+  let tema = null;
+  try { tema = localStorage.getItem("tema"); } catch { /* navegador sin memoria */ }
+  tema ??= TEMA_INICIAL;
+  if (tema === "sistema") tema = matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro";
+  document.documentElement.dataset.tema = tema;
+})();
+
+const Partes = {
+  /* Inserta el HTML justo donde está la etiqueta <script> que llamó */
+  _poner(html) {
+    document.currentScript.insertAdjacentHTML("beforebegin", html);
+  },
+
+  /* Logo: etiquetas inclinadas "NANA" + "CARVAJAL" */
+  logo: `<a class="logo" href="index.html" aria-label="Nana Carvajal, inicio"><span>Nana</span><span>Carvajal</span></a>`,
+
+  /* Selector de idioma */
+  idioma: `
+    <div class="idioma" role="group" aria-label="Idioma / Language">
+      <button type="button" data-idioma="es">ES</button>
+      <button type="button" data-idioma="en">EN</button>
+    </div>`,
+
+  /* Botón claro / oscuro: luna para oscurecer, sol para aclarar (ver comun.js) */
+  tema: `
+    <button class="tema" type="button" aria-pressed="false">
+      <svg class="tema__luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      <svg class="tema__sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg>
+      <span class="oculto" data-en="Dark mode">Modo oscuro</span>
+    </button>`,
+
+  /* Botón que abre el menú a pantalla completa */
+  hamburguesa: `
+    <button class="hamburguesa" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>`,
+
+  /* Los mismos enlaces sirven para encabezado, menú y pie */
+  enlaces: `
+    <a href="index.html" data-en="Home">Inicio</a>
+    <a href="index.html#categorias" data-en="Categories">Categorías</a>
+    <a href="proyectos.html" data-en="Projects">Proyectos</a>
+    <a href="index.html#servicios" data-en="Services">Servicios</a>
+    <a href="sobre-mi.html" data-en="About me">Sobre mí</a>`,
+
+  /* Banner azul. Solo en Inicio y Proyectos */
+  banner() {
+    this._poner(`<div class="banner"><i></i><span data-en="✦ Taking on projects for 2027 ✦">✦ Aceptando proyectos para 2027 ✦</span></div>`);
+  },
+
+  /* Encabezado fijo + menú */
+  encabezado() {
+    this._poner(`
+      <header class="encabezado" id="encabezado">
+        <div class="encabezado__interior">
+          ${this.logo}
+          <nav class="encabezado__enlaces" aria-label="Principal">
+            ${this.enlaces}
+            ${this.idioma}
+            ${this.tema}
+            <a class="boton boton--nav" href="#contacto" data-en="Contact me">Contáctame</a>
+            ${this.hamburguesa}
+          </nav>
+        </div>
+      </header>
+      ${this.menuHTML()}`);
+  },
+
+  /* Menú a pantalla completa. Va FUERA del encabezado: el backdrop-filter de
+     este último haría que el menú se midiera contra él y no contra la pantalla */
+  menuHTML() {
+    return `
+      <nav class="menu" id="menu" aria-label="Menú">
+        <button class="menu__cerrar" type="button" aria-label="Cerrar menú">✕</button>
+        ${this.enlaces}
+        <a href="#contacto" data-en="Contact me">Contáctame</a>
+      </nav>`;
+  },
+  menu() { this._poner(this.menuHTML()); },
+
+  /* Servicios (sin precios) y clientes. Solo en Inicio */
+  servicios() {
+    const tarjetas = SERVICIOS.map((s, i) => `
+      <article class="servicio aparece" style="--n:${i % 3};--fondo:${s.fondo}">
+        <span class="servicio__numero" aria-hidden="true">0${i + 1}</span>
+        <h3 data-en="${s.en}">${s.es}</h3>
+        <p data-en="${s.texto.en}">${s.texto.es}</p>
+        <ul>${s.incluye.es.map((x, k) => `<li data-en="${s.incluye.en[k]}">${x}</li>`).join("")}</ul>
+        <!-- data-cotizar: deja elegido este servicio en el formulario (ver comun.js) -->
+        <a class="boton" href="#contacto" data-cotizar="${i}" data-en="Get a quote">Cotizar</a>
+      </article>`).join("");
+    const clientes = CLIENTES.map((c) =>
+      `<li style="--fondo:${c.fondo || "var(--blanco)"}">${c.logo ? `<img src="${c.logo}" alt="${c.nombre}" loading="lazy">` : c.nombre}</li>`).join("");
+    this._poner(`
+      <section class="servicios" id="servicios">
+        <div class="contenedor">
+          <div class="servicios__intro">
+            <span class="antetitulo" data-en="Services">Servicios</span>
+            <h2 data-en="Let your brand <em>take off</em>">Hagamos despegar <em>tu marca</em></h2>
+          </div>
+          <div class="servicios__grilla">${tarjetas}</div>
+          <div class="clientes">
+            <span class="antetitulo" data-en="I've worked with">He trabajado con</span>
+            <ul>${clientes}</ul>
+          </div>
+        </div>
+      </section>`);
+  },
+
+  /* Categorías gigantes + tarjeta con formulario */
+  cierre() {
+    const lista = CATEGORIAS.map((c, i) =>
+      `<a href="proyectos.html?c=${c.id}"><sup>0${i + 1}</sup><span data-en="${c.en}">${c.es}</span></a>`).join("");
+    this._poner(`
+      <section class="cierre">
+        <nav class="categorias" id="categorias" aria-label="Categorías">${lista}</nav>
+        <div class="contacto aparece" id="contacto">
+          <div>
+            <span class="antetitulo" data-en="let's work together">trabajemos juntos</span>
+            <h2 data-en="Tell me about your <em>project</em>">Cuéntame tu <em>proyecto</em></h2>
+            <p data-en="Branding, editorial, illustration or photography: tell me what you have in mind and we'll build it together.">Branding, editorial, ilustración o fotografía: cuéntame qué tienes en mente y lo armamos juntos.</p>
+            <a class="contacto__correo" href="mailto:${CONTACTO.correo}">${CONTACTO.correo}</a>
+          </div>
+          <!-- Al enviar: Formspree si hay ID en CONTACTO; si no, abre el correo (ver comun.js) -->
+          <form class="formulario" id="formulario">
+            <label class="oculto" for="f-nombre" data-en="Your name">Tu nombre</label>
+            <input id="f-nombre" autocomplete="name" required placeholder="Tu nombre" data-en-placeholder="Your name">
+            <label class="oculto" for="f-correo" data-en="Your email">Tu correo</label>
+            <input id="f-correo" type="email" autocomplete="email" required placeholder="Tu correo" data-en-placeholder="Your email">
+            <label class="oculto" for="f-tipo" data-en="Project type">Tipo de proyecto</label>
+            <select id="f-tipo" required>
+              <option value="" disabled selected data-en="What kind of project?">¿Qué tipo de proyecto?</option>
+              ${SERVICIOS.map((s) => `<option data-en="${s.en}">${s.es}</option>`).join("")}
+              <option data-en="Photography">Fotografía</option>
+              <option data-en="Other">Otro</option>
+            </select>
+            <label class="oculto" for="f-mensaje" data-en="Your idea">Tu idea</label>
+            <textarea id="f-mensaje" rows="2" placeholder="Cuéntame en una línea qué tienes en mente" data-en-placeholder="Tell me in one line what you have in mind"></textarea>
+            <button class="boton boton--lleno" type="submit" data-en="Send">Enviar</button>
+            <p class="formulario__estado" id="f-estado" role="status"></p>
+          </form>
+        </div>
+      </section>`);
+  },
+
+  /* Pie: columnas, nombre gigante con stickers y redes */
+  pie() {
+    // [texto es, texto en, x%, y%, tamaño, giro, fondo, color de letra]
+    const stickers = [
+      ["Diseño editorial", "Editorial design", 17, 42, 11, -10, "--morado", "--blanco"],
+      ["Fotografía", "Photo", 36, 14, 9, 8, "--coral", "--marron"],
+      ["Disponible para 2027", "Available for 2027", 52, 58, 11.5, -6, "--mostaza", "--marron"],
+      ["Branding", "Branding", 66, 14, 9, -8, "--blanco", "--marron"],
+      ["Ilustración y caricatura", "Illustration & cartoons", 83, 42, 11, 12, "--petroleo-oscuro", "--blanco"],
+    ].map(([es, en, x, y, w, r, f, l]) => `
+      <div class="sticker" data-giro="${r}" style="--x:${x}%;--y:${y}%;--w:${w};--fondo:var(${f});--letra:var(${l})">
+        <svg viewBox="-50 -50 100 100" aria-hidden="true"><path class="ondas"/></svg><span data-en="${en}">${es}</span>
+      </div>`).join("");
+
+    // Estrellitas: [x%, y%, tamaño, color]
+    const estrellas = [[7, 18, 2.4, "--lila"], [93, 18, 2.4, "--petroleo-oscuro"], [26, 3, 1.8, "--mostaza"], [76, 3, 1.8, "--coral"], [30, 92, 1.9, "--lila"], [70, 92, 1.9, "--mostaza"]]
+      .map(([x, y, w, f]) => `
+      <div class="sticker sticker--estrella" aria-hidden="true" data-giro="0" style="--x:${x}%;--y:${y}%;--w:${w};--fondo:var(${f})">
+        <svg viewBox="0 0 24 24"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>
+      </div>`).join("");
+
+    this._poner(`
+      <footer class="pie">
+        <div class="contenedor">
+          <div class="pie__columnas">
+            <div><h4 data-en="Navigation">Navegación</h4>${this.enlaces}</div>
+            <div>
+              <h4 data-en="Let's connect">Conectemos</h4>
+              <a href="${CONTACTO.linkedin}" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="${CONTACTO.behance}" target="_blank" rel="noopener">Behance</a>
+              <a href="mailto:${CONTACTO.correo}" data-en="Email">Correo</a>
+            </div>
+            <div>
+              <h4 data-en="Availability">Disponibilidad</h4>
+              <p data-en="Visual designer. Available for new work in 2027.">Diseñadora visual. Disponible para trabajos nuevos en 2027.</p>
+              <p>Manizales, Colombia</p>
+            </div>
+          </div>
+          <div class="gigante" id="gigante">
+            <div class="gigante__nombre" aria-hidden="true">NANA CARVAJAL</div>
+            ${stickers}${estrellas}
+          </div>
+          <div class="pie__legal">
+            <span>© ${new Date().getFullYear()} Nana Carvajal. <span data-en="All rights reserved.">Todos los derechos reservados.</span></span>
+            <span data-en="Made in Colombia">Hecho en Colombia</span>
+          </div>
+        </div>
+        <div class="pie__redes">
+          <a href="${CONTACTO.behance}" target="_blank" rel="noopener">Behance</a><i></i>
+          <a href="${CONTACTO.linkedin}" target="_blank" rel="noopener">LinkedIn</a><i></i>
+          <a href="mailto:${CONTACTO.correo}" data-en="Email">Correo</a>
+        </div>
+      </footer>
+      <button class="arriba" id="arriba" type="button" aria-label="Volver arriba">↑</button>
+      <div class="punto" id="punto" aria-hidden="true"></div>`);
+  },
+};
