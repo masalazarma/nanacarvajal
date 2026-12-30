@@ -84,7 +84,7 @@
           <ul class="herramientas" aria-label="Herramientas" data-en-aria-label="Tools"><li>Photoshop</li><li>Illustrator</li><li>InDesign</li><li>Procreate</li><li>Figma</li></ul>
           <p class="resaltado" data-en="I work freelance and I'm available for projects and collaborations.">Trabajo de forma freelance y estoy disponible para proyectos y colaboraciones.</p>
           <div class="acciones">
-            <a class="boton boton--lleno" href="#experiencia" data-en="See experience">Ver experiencia</a>
+            <a class="boton boton--lleno" href="proyectos.html" data-en="See projects">Ver proyectos</a>
             <a class="boton" href="#contacto" data-en="Let's work together">Trabajemos juntos</a>
           </div>
         </div>
@@ -158,10 +158,6 @@
       </div>
     </section>
 
-    <div class="trayecto__fin">
-      <a href="proyectos.html" data-en="← See projects">← Ver proyectos</a>
-    </div>
-
     <!-- PARTES cierre: las escribe herramientas/generar.mjs -->
   <section class="cierre">
         <nav class="categorias" id="categorias" aria-label="Categorías"><a href="proyectos.html?c=branding"><sup>01</sup><span>Branding</span></a><a href="proyectos.html?c=editorial"><sup>02</sup><span>Editorial</span></a><a href="proyectos.html?c=ilustracion"><sup>03</sup><span>Ilustración</span></a><a href="proyectos.html?c=fotografia"><sup>04</sup><span>Fotografía</span></a><a href="proyectos.html?c=montajes"><sup>05</sup><span>Montajes</span></a><a href="proyectos.html?c=todos"><sup>06</sup><span>Todos los trabajos</span></a></nav>
@@ -174,22 +170,23 @@
           </div>
           <!-- Al enviar: Formspree si hay ID en CONTACTO; si no, abre el correo (ver comun.js) -->
           <form class="formulario" id="formulario" action="https://formspree.io/f/xnpvwkwv" method="post">
-            <label class="oculto" for="f-nombre">Tu nombre</label>
-            <input id="f-nombre" type="text" name="nombre" autocomplete="name" required placeholder="Tu nombre">
-            <label class="oculto" for="f-correo">Tu correo</label>
-            <input id="f-correo" name="email" type="email" spellcheck="false" autocomplete="email" required placeholder="Tu correo">
-            <label class="oculto" for="f-tipo">Tipo de proyecto</label>
+            <label for="f-nombre">Tu nombre</label>
+            <input id="f-nombre" type="text" name="nombre" autocomplete="name" required>
+            <label for="f-correo">Tu correo</label>
+            <input id="f-correo" name="email" type="email" spellcheck="false" autocomplete="email" required>
+            <label for="f-tipo">Tipo de proyecto</label>
             <select id="f-tipo" name="servicio" required>
-              <option value="" disabled selected>¿Qué tipo de proyecto?</option>
+              <option value="" disabled selected>Elige una opción</option>
               <option>Identidad corporativa</option><option>Ilustración</option><option>Impresos y editorial</option><option>Redes sociales</option><option>Merch y publicidad exterior</option><option>Copywriting</option>
               <option>Fotografía</option>
               <option>Otro</option>
             </select>
-            <label class="oculto" for="f-mensaje">Tu idea</label>
-            <textarea id="f-mensaje" name="mensaje" rows="2" placeholder="Cuéntame en una línea qué tienes en mente"></textarea>
+            <label for="f-mensaje">¿Qué necesitas, para qué es y para cuándo?</label>
+            <textarea id="f-mensaje" name="mensaje" rows="3" required></textarea>
             <!-- Trampa para robots: las personas no la ven y Formspree descarta lo que la llene -->
             <input class="oculto" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
             <button class="boton boton--lleno" type="submit">Enviar</button>
+            <p class="formulario__plazo">Te respondo en máximo 3 días hábiles.</p>
             <p class="formulario__estado" id="f-estado" role="status"></p>
           </form>
         </div>
@@ -260,14 +257,8 @@
             <span>Hecho en Colombia</span>
           </div>
         </div>
-        <div class="pie__redes">
-          <a href="https://www.behance.net/nanacarvajal" target="_blank" rel="noopener">Behance</a><i></i>
-          <a href="https://www.linkedin.com/in/nanacarvajal/" target="_blank" rel="noopener">LinkedIn</a><i></i>
-          <a href="mailto:diacarvajalgarcia@gmail.com">Correo</a>
-        </div>
       </footer>
       <button class="arriba" id="arriba" type="button" aria-label="Volver arriba">↑</button>
-      <div class="punto" id="punto" aria-hidden="true"></div>
   <!-- /PARTES -->
   <script src="js/comun.js"></script>
 </body>

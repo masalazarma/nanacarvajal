@@ -64,24 +64,29 @@
 
   <main class="detalle" id="contenido" tabindex="-1">
     <div class="detalle__barra">
-      <a class="detalle__volver" href="../proyectos.html?c=editorial">← Volver</a>
+      <a class="detalle__volver" href="../proyectos.html?c=editorial">← Editorial</a>
       <h1>El Aquelarre</h1>
       <div class="detalle__dato"><b>Categoría</b>Editorial</div>
       <div class="detalle__dato"><b>Qué hice</b><div class="chips"><span>Afiche</span><span>Retoque fotográfico</span></div></div>
       <div class="detalle__dato"><b>Sobre el proyecto</b><p>Serie de tres afiches para El Aquelarre, construidos a partir de retratos, textura y tipografía gótica.</p></div>
       <div class="detalle__llamado">
-        <a class="boton" href="https://www.behance.net/gallery/203515431/Portafolio-grafico-" target="_blank" rel="noopener">Ver el portafolio en Behance ↗</a>
+        <a class="boton" href="#contacto" data-cotizar="2">Quiero algo así</a>
+        <a class="detalle__behance" href="https://www.behance.net/gallery/203515431/Portafolio-grafico-" target="_blank" rel="noopener">Ver el portafolio en Behance ↗</a>
         <a class="detalle__siguiente" href="byoga.html">Siguiente: Byōga →</a>
       </div>
     </div>
     <div class="detalle__galeria" id="galeria">
       <div class="fila fila--sola-vertical">
-        <img src="../images/web/aquelarre/afiche-1-990.webp" srcset="../images/web/aquelarre/afiche-1-480.webp 480w, ../images/web/aquelarre/afiche-1-900.webp 900w, ../images/web/aquelarre/afiche-1-990.webp 990w" sizes="(max-width: 980px) 74vw, calc((100vw - 420px) * 0.74)" width="990" height="1530" alt="Afiche El Aquelarre, versión en rojo" style="--p:0.6471" fetchpriority="high">
+        <img src="../images/web/aquelarre/afiche-1-990.webp" srcset="../images/web/aquelarre/afiche-1-480.webp 480w, ../images/web/aquelarre/afiche-1-900.webp 900w, ../images/web/aquelarre/afiche-1-990.webp 990w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 74vw, calc((100vw - 420px) * 0.74)" width="990" height="1530" alt="Afiche El Aquelarre, versión en rojo" id="foto-afiche-1" style="--p:0.6471" fetchpriority="high">
       </div>
       <div class="fila">
-        <img src="../images/web/aquelarre/afiche-2-990.webp" srcset="../images/web/aquelarre/afiche-2-480.webp 480w, ../images/web/aquelarre/afiche-2-900.webp 900w, ../images/web/aquelarre/afiche-2-990.webp 990w" sizes="(max-width: 980px) 50vw, calc((100vw - 420px) * 0.50)" width="990" height="1530" alt="Afiche El Aquelarre, versión en gris" style="--p:0.6471" loading="lazy">
-        <img src="../images/web/aquelarre/afiche-3-990.webp" srcset="../images/web/aquelarre/afiche-3-480.webp 480w, ../images/web/aquelarre/afiche-3-900.webp 900w, ../images/web/aquelarre/afiche-3-990.webp 990w" sizes="(max-width: 980px) 50vw, calc((100vw - 420px) * 0.50)" width="990" height="1530" alt="Afiche El Aquelarre, versión en negro" style="--p:0.6471" loading="lazy">
+        <img src="../images/web/aquelarre/afiche-2-990.webp" srcset="../images/web/aquelarre/afiche-2-480.webp 480w, ../images/web/aquelarre/afiche-2-900.webp 900w, ../images/web/aquelarre/afiche-2-990.webp 990w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, calc((100vw - 420px) * 0.50)" width="990" height="1530" alt="Afiche El Aquelarre, versión en gris" id="foto-afiche-2" style="--p:0.6471" loading="lazy">
+        <img src="../images/web/aquelarre/afiche-3-990.webp" srcset="../images/web/aquelarre/afiche-3-480.webp 480w, ../images/web/aquelarre/afiche-3-900.webp 900w, ../images/web/aquelarre/afiche-3-990.webp 990w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, calc((100vw - 420px) * 0.50)" width="990" height="1530" alt="Afiche El Aquelarre, versión en negro" id="foto-afiche-3" style="--p:0.6471" loading="lazy">
       </div>
+      <a class="siguiente" href="byoga.html" style="--fondo:var(--agua)">
+        <small>Siguiente proyecto</small>
+        <b>Byōga&nbsp;→</b>
+      </a>
     </div>
   </main>
 
@@ -96,22 +101,23 @@
           </div>
           <!-- Al enviar: Formspree si hay ID en CONTACTO; si no, abre el correo (ver comun.js) -->
           <form class="formulario" id="formulario" action="https://formspree.io/f/xnpvwkwv" method="post">
-            <label class="oculto" for="f-nombre">Tu nombre</label>
-            <input id="f-nombre" type="text" name="nombre" autocomplete="name" required placeholder="Tu nombre">
-            <label class="oculto" for="f-correo">Tu correo</label>
-            <input id="f-correo" name="email" type="email" spellcheck="false" autocomplete="email" required placeholder="Tu correo">
-            <label class="oculto" for="f-tipo">Tipo de proyecto</label>
+            <label for="f-nombre">Tu nombre</label>
+            <input id="f-nombre" type="text" name="nombre" autocomplete="name" required>
+            <label for="f-correo">Tu correo</label>
+            <input id="f-correo" name="email" type="email" spellcheck="false" autocomplete="email" required>
+            <label for="f-tipo">Tipo de proyecto</label>
             <select id="f-tipo" name="servicio" required>
-              <option value="" disabled selected>¿Qué tipo de proyecto?</option>
+              <option value="" disabled selected>Elige una opción</option>
               <option>Identidad corporativa</option><option>Ilustración</option><option>Impresos y editorial</option><option>Redes sociales</option><option>Merch y publicidad exterior</option><option>Copywriting</option>
               <option>Fotografía</option>
               <option>Otro</option>
             </select>
-            <label class="oculto" for="f-mensaje">Tu idea</label>
-            <textarea id="f-mensaje" name="mensaje" rows="2" placeholder="Cuéntame en una línea qué tienes en mente"></textarea>
+            <label for="f-mensaje">¿Qué necesitas, para qué es y para cuándo?</label>
+            <textarea id="f-mensaje" name="mensaje" rows="3" required></textarea>
             <!-- Trampa para robots: las personas no la ven y Formspree descarta lo que la llene -->
             <input class="oculto" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
             <button class="boton boton--lleno" type="submit">Enviar</button>
+            <p class="formulario__plazo">Te respondo en máximo 3 días hábiles.</p>
             <p class="formulario__estado" id="f-estado" role="status"></p>
           </form>
         </div>
@@ -179,14 +185,8 @@
             <span>Hecho en Colombia</span>
           </div>
         </div>
-        <div class="pie__redes">
-          <a href="https://www.behance.net/nanacarvajal" target="_blank" rel="noopener">Behance</a><i></i>
-          <a href="https://www.linkedin.com/in/nanacarvajal/" target="_blank" rel="noopener">LinkedIn</a><i></i>
-          <a href="mailto:diacarvajalgarcia@gmail.com">Correo</a>
-        </div>
       </footer>
       <button class="arriba" id="arriba" type="button" aria-label="Volver arriba">↑</button>
-      <div class="punto" id="punto" aria-hidden="true"></div>
   <script src="../js/comun.js"></script>
 </body>
 </html>

@@ -64,20 +64,25 @@
 
   <main class="detalle" id="contenido" tabindex="-1">
     <div class="detalle__barra">
-      <a class="detalle__volver" href="../proyectos.html?c=ilustracion">← Volver</a>
+      <a class="detalle__volver" href="../proyectos.html?c=ilustracion">← Ilustración</a>
       <h1>Historia Barrio Minuto de Dios</h1>
       <div class="detalle__dato"><b>Categoría</b>Ilustración</div>
       <div class="detalle__dato"><b>Qué hice</b><div class="chips"><span>Caricatura</span><span>Investigación</span></div></div>
       <div class="detalle__dato"><b>Sobre el proyecto</b><p>Caricatura de Víctor Jaimes para el proyecto de investigación sobre el barrio Minuto de Dios, de la clase Comunicación y Territorios de UNIMINUTO.</p><p>El proyecto incluye un video de diez minutos.</p></div>
       <div class="detalle__llamado">
-        <a class="boton" href="https://www.behance.net/gallery/132840941/Historia-Barrio-Minuto-de-Dios" target="_blank" rel="noopener">Ver el video en Behance ↗</a>
+        <a class="boton" href="#contacto" data-cotizar="1">Quiero algo así</a>
+        <a class="detalle__behance" href="https://www.behance.net/gallery/132840941/Historia-Barrio-Minuto-de-Dios" target="_blank" rel="noopener">Ver el video en Behance ↗</a>
         <a class="detalle__siguiente" href="retratos-y-personajes.html">Siguiente: Retratos y personajes →</a>
       </div>
     </div>
     <div class="detalle__galeria" id="galeria">
       <div class="fila fila--sola-vertical">
-        <img src="../images/web/barrio-minuto/victor-jaimes-1163.webp" srcset="../images/web/barrio-minuto/victor-jaimes-480.webp 480w, ../images/web/barrio-minuto/victor-jaimes-900.webp 900w, ../images/web/barrio-minuto/victor-jaimes-1163.webp 1163w" sizes="(max-width: 980px) 74vw, calc((100vw - 420px) * 0.74)" width="1163" height="1600" alt="Caricatura de Víctor Jaimes sobre fondo amarillo" style="--p:0.7269" fetchpriority="high">
+        <img src="../images/web/barrio-minuto/victor-jaimes-1163.webp" srcset="../images/web/barrio-minuto/victor-jaimes-480.webp 480w, ../images/web/barrio-minuto/victor-jaimes-900.webp 900w, ../images/web/barrio-minuto/victor-jaimes-1163.webp 1163w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 74vw, calc((100vw - 420px) * 0.74)" width="1163" height="1600" alt="Caricatura de Víctor Jaimes sobre fondo amarillo" id="foto-victor-jaimes" style="--p:0.7269" fetchpriority="high">
       </div>
+      <a class="siguiente" href="retratos-y-personajes.html" style="--fondo:var(--agua)">
+        <small>Siguiente proyecto</small>
+        <b>Retratos y personajes&nbsp;→</b>
+      </a>
     </div>
   </main>
 
@@ -92,22 +97,23 @@
           </div>
           <!-- Al enviar: Formspree si hay ID en CONTACTO; si no, abre el correo (ver comun.js) -->
           <form class="formulario" id="formulario" action="https://formspree.io/f/xnpvwkwv" method="post">
-            <label class="oculto" for="f-nombre">Tu nombre</label>
-            <input id="f-nombre" type="text" name="nombre" autocomplete="name" required placeholder="Tu nombre">
-            <label class="oculto" for="f-correo">Tu correo</label>
-            <input id="f-correo" name="email" type="email" spellcheck="false" autocomplete="email" required placeholder="Tu correo">
-            <label class="oculto" for="f-tipo">Tipo de proyecto</label>
+            <label for="f-nombre">Tu nombre</label>
+            <input id="f-nombre" type="text" name="nombre" autocomplete="name" required>
+            <label for="f-correo">Tu correo</label>
+            <input id="f-correo" name="email" type="email" spellcheck="false" autocomplete="email" required>
+            <label for="f-tipo">Tipo de proyecto</label>
             <select id="f-tipo" name="servicio" required>
-              <option value="" disabled selected>¿Qué tipo de proyecto?</option>
+              <option value="" disabled selected>Elige una opción</option>
               <option>Identidad corporativa</option><option>Ilustración</option><option>Impresos y editorial</option><option>Redes sociales</option><option>Merch y publicidad exterior</option><option>Copywriting</option>
               <option>Fotografía</option>
               <option>Otro</option>
             </select>
-            <label class="oculto" for="f-mensaje">Tu idea</label>
-            <textarea id="f-mensaje" name="mensaje" rows="2" placeholder="Cuéntame en una línea qué tienes en mente"></textarea>
+            <label for="f-mensaje">¿Qué necesitas, para qué es y para cuándo?</label>
+            <textarea id="f-mensaje" name="mensaje" rows="3" required></textarea>
             <!-- Trampa para robots: las personas no la ven y Formspree descarta lo que la llene -->
             <input class="oculto" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
             <button class="boton boton--lleno" type="submit">Enviar</button>
+            <p class="formulario__plazo">Te respondo en máximo 3 días hábiles.</p>
             <p class="formulario__estado" id="f-estado" role="status"></p>
           </form>
         </div>
@@ -175,14 +181,8 @@
             <span>Hecho en Colombia</span>
           </div>
         </div>
-        <div class="pie__redes">
-          <a href="https://www.behance.net/nanacarvajal" target="_blank" rel="noopener">Behance</a><i></i>
-          <a href="https://www.linkedin.com/in/nanacarvajal/" target="_blank" rel="noopener">LinkedIn</a><i></i>
-          <a href="mailto:diacarvajalgarcia@gmail.com">Correo</a>
-        </div>
       </footer>
       <button class="arriba" id="arriba" type="button" aria-label="Volver arriba">↑</button>
-      <div class="punto" id="punto" aria-hidden="true"></div>
   <script src="../js/comun.js"></script>
 </body>
 </html>

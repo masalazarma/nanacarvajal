@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 const { datos, existe, leer, paginas } = require("../ayudas/sitio");
 
-const { PROYECTOS, CATEGORIAS, CONTACTO } = datos();
+const { PROYECTOS, CATEGORIAS, SERVICIOS, CONTACTO } = datos();
 const SITIO = leer("herramientas/generar.mjs").match(/const SITIO = "([^"]+)"/)[1];
 
 const todas = paginas();
@@ -53,8 +53,28 @@ test("cada proyecto enlaza su galería de Behance, o el portafolio general", () 
     const destino = p.behance?.url ?? CONTACTO.portafolio;
     assert.match(destino, /^https:\/\/www\.behance\.net\/gallery\/\d+\//, p.id);
     for (const carpeta of ["proyectos", "en/proyectos"]) {
-      assert.equal(uno(leer(`${carpeta}/${p.id}.html`), /<a class="boton" href="([^"]+)"/), destino, `${carpeta}/${p.id}`);
+      assert.equal(uno(leer(`${carpeta}/${p.id}.html`), /<a class="detalle__behance" href="([^"]+)"/), destino, `${carpeta}/${p.id}`);
     }
+  }
+});
+
+test("cada proyecto invita a escribir, con un servicio que existe", () => {
+  const servicios = [...SERVICIOS.map((s) => s.pagina), "fotografia"];
+  for (const p of PROYECTOS) {
+    const servicio = p.servicio ?? CATEGORIAS.find((c) => c.id === p.categoria).servicio;
+    if (servicio) assert.ok(servicios.includes(servicio), `${p.id}: no existe el servicio "${servicio}"`);
+    const opcion = servicio === "fotografia" ? SERVICIOS.length : SERVICIOS.findIndex((s) => s.pagina === servicio);
+    for (const carpeta of ["proyectos", "en/proyectos"]) {
+      const elegida = uno(leer(`${carpeta}/${p.id}.html`), /<a class="boton" href="#contacto" data-cotizar="(\d+)"/);
+      assert.equal(Number(elegida), servicio ? opcion : SERVICIOS.length + 1, `${carpeta}/${p.id}`); // sin servicio, "Otro"
+    }
+  }
+});
+
+test("al final de la galería está el mismo «Siguiente» de la barra", () => {
+  for (const p of PROYECTOS) {
+    const html = leer(`proyectos/${p.id}.html`);
+    assert.equal(uno(html, /class="siguiente" href="([^"]+)"/), uno(html, /class="detalle__siguiente" href="([^"]+)"/), p.id);
   }
 });
 

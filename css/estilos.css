@@ -655,11 +655,13 @@ h2 em, h3 em {
 .servicio h3 { font-size: 1.4rem; line-height: 1.1; letter-spacing: -.01em; text-transform: uppercase; }
 .servicio p { margin: 12px 0 14px; }
 .servicio ul { margin: 0 0 22px; padding: 14px 0 0; border-top: 2px dotted currentColor; list-style: none; font-size: .92rem; line-height: 1.75; }
-.servicio .boton { align-self: flex-start; margin-top: auto; padding: 9px 22px; background: var(--blanco); }
+.servicio__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: auto; }
+.servicio .boton { padding: 9px 22px; background: var(--blanco); }
 .servicio .boton:hover { background: var(--marron); }
 
-.servicio h3 a, .servicios__mas a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
-.servicio h3 a:hover { text-decoration-style: dotted; }
+.servicio__ejemplos { padding: 8px 0; font-size: .92rem; font-weight: 600; }
+.servicio h3 a, .servicio__ejemplos, .servicios__mas a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+:is(.servicio h3 a, .servicio__ejemplos):hover { text-decoration-style: dotted; }
 .servicios__mas { margin-top: 56px; text-align: center; font-size: 1.05rem; }
 .servicios__mas a { display: inline-block; padding: 8px 0; }
 
@@ -732,14 +734,17 @@ h2 em, h3 em {
   color: var(--tinta);
   color-scheme: light;        /* la tarjeta es clara en ambos modos */
 }
+/* Mientras no aparece está 28px más abajo (ver .aparece): sin esto, "Contáctame"
+   frenaría con el borde de la tarjeta debajo del menú */
+.js .contacto:not(.visible) { scroll-margin-top: 104px; }
 .contacto .antetitulo { color: var(--morado); }
 .contacto h2 { margin-top: 10px; font-size: clamp(2.1rem, 3.6vw, 3rem); color: var(--morado); }
-/* La palabra en cursiva se monta sobre la línea de arriba; el contorno lila la separa */
+/* La cursiva queda justo debajo del título; el contorno lila separa sus trazos altos */
 .contacto h2 em {
   color: var(--morado);
   display: block;
   width: fit-content;
-  margin-top: -.34em;
+  margin-top: -.1em;
   padding: 0 0 0 .2em;
   font-size: 2.15em;
   white-space: nowrap;
@@ -748,7 +753,9 @@ h2 em, h3 em {
 }
 .contacto p { margin-top: 14px; max-width: 34ch; color: var(--marron-suave); }
 
-.formulario { display: flex; flex-direction: column; gap: 14px; }
+.formulario { display: flex; flex-direction: column; text-align: left; }
+.formulario label { margin: 0 0 6px 6px; font-size: .92rem; font-weight: 600; line-height: 1.35; }
+.formulario :is(input, select, textarea) { margin-bottom: 14px; }
 .formulario input, .formulario select, .formulario textarea {
   width: 100%;
   padding: 14px 22px;
@@ -768,7 +775,8 @@ h2 em, h3 em {
   background: var(--blanco) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b2a20' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 20px center / 16px;
 }
 .formulario :is(input, select, textarea):focus { outline: none; border-color: var(--morado); box-shadow: 0 0 0 3px rgba(124, 54, 106, .2); }
-.formulario__estado { margin: 0; font-size: .9rem; }
+.contacto .formulario__plazo, .contacto .formulario__estado { max-width: none; margin: 12px 0 0; font-size: .9rem; text-align: center; }
+.contacto .formulario__estado { font-weight: 600; color: var(--tinta); }
 .formulario__estado:empty { display: none; }
 .contacto__correo { display: inline-block; margin-top: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
 .formulario .boton { width: 100%; margin-top: 6px; font-size: 1.05rem; transform: rotate(-.5deg); }
@@ -843,28 +851,12 @@ h2 em, h3 em {
 @keyframes titilar { 50% { opacity: .55; } }
 
 .pie__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 8px 0 36px; font-size: .74rem; color: rgba(255, 255, 255, .7); }
-.pie__redes {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 22px;
-  padding: 8px 20px 20px;
-  border-top: 1px solid rgba(255, 255, 255, .14);
-  font: 700 .8rem/1 var(--letra-texto);
-  letter-spacing: .18em;
-  text-transform: uppercase;
-}
-.pie__redes a { padding: 16px 4px; }
-.pie__redes a:hover { color: var(--lila); }
-.pie__redes i { width: 34px; height: 1px; background: rgba(255, 255, 255, .4); }
-
 @media (max-width: 700px) {
   .pie__columnas { grid-template-columns: 1fr 1fr; }
   .gigante { aspect-ratio: 3 / 1; }
   .sticker { width: calc(var(--w) * 1.25%); }
   .sticker span { display: none; }      /* en celular el texto sería ilegible */
-  .pie__redes { gap: 14px; font-size: .7rem; letter-spacing: .12em; padding-bottom: 66px; }
-  .pie__redes i { width: 18px; }
+  .pie__legal { padding-bottom: 66px; } /* deja libre el botón de volver arriba */
 }
 
 
@@ -873,8 +865,9 @@ h2 em, h3 em {
 .obras.en-carpetas { padding-bottom: 0; }
 .obras.cargando { min-height: 100svh; } /* reserva el espacio mientras se dibuja, para que nada salte */
 
-/* Migas gigantes: TODOS / CATEGORÍAS / (categoría elegida) */
-.obras__migas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-bottom: 56px; }
+/* Pestañas TODOS / CATEGORÍAS y, en texto, la categoría elegida */
+.obras__migas { display: flex; align-items: center; gap: 10px; margin-bottom: 56px; }
+#miga-actual { margin-left: 18px; }
 .obras.en-carpetas .obras__migas { margin-bottom: var(--aire); }
 .obras__migas > * {
   padding: 0;
@@ -888,13 +881,26 @@ h2 em, h3 em {
   color: color-mix(in srgb, var(--texto) 64%, transparent);
   transition: color .25s ease;
 }
-.obras__migas button { cursor: pointer; }
-.obras__migas button:hover, .obras__migas .activa { color: var(--texto); }
+.obras__migas .activa { color: var(--texto); }
+/* La forma va en ::before para que el recorte no se lleve el contorno del foco */
+.obras__migas button, .filtro button { position: relative; isolation: isolate; cursor: pointer; }
+.obras__migas button, .obras__migas button.activa { padding: 12px 52px 10px 20px; color: var(--tinta); }
+.obras__migas button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--lila) 45%, var(--blanco));
+  clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 100%, 0 100%);
+  transition: background-color .25s ease;
+}
+.obras__migas button:hover::before { background: var(--lila); }
+.obras__migas .activa::before, .obras__migas .activa:hover::before { background: var(--mostaza); }
 
 .archivador {
   --pest: clamp(34px, 5svh, 48px);                 /* alto de la pestaña */
   --letra-c: clamp(1.5rem, 3.3vw, 3.6rem);
-  --libre: calc(100svh - 117px - var(--t) - var(--aire)); /* lo que queda de pantalla */
+  --libre: calc(100svh - 139px - var(--t) - var(--aire)); /* lo que queda de pantalla */
   --alto: clamp(124px, calc((var(--libre) + 2.2 * var(--pest)) / 3), 300px);
   display: grid;
   grid-template-columns: repeat(8, 1fr);
@@ -962,7 +968,9 @@ h2 em, h3 em {
 
 @media (max-width: 980px) {
   .obras { --t: 1.9rem; --aire: 24px; padding: 20px 0 0; }
-  .obras__migas { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 18px 24px; }
+  .obras__migas { flex-wrap: wrap; gap: 6px; margin: 0 18px 24px; }
+  .obras__migas button:nth-child(n) { padding: 12px 34px 10px 14px; font-size: 1.25rem; }
+  .obras__migas button::before { clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 100%, 0 100%); }
   .archivador { --alto: 122px; --letra-c: clamp(1.3rem, 6.2vw, 2.1rem); display: block; margin: 0; }
   .ficha:nth-child(n) { margin-top: calc(var(--pest) * -1.1); }
   .ficha:nth-child(1) { margin-top: 0; }
@@ -1010,11 +1018,35 @@ h2 em, h3 em {
 @media (max-width: 980px) {
   .vista-grilla { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
   .grilla { columns: 1; padding: 0 18px; }
-  /* En celular el filtro pasa abajo, como lista grande sobre fondo oscuro */
-  .filtro { position: static; order: 2; gap: 0; padding: 34px 22px 44px; background: var(--tinta); color: var(--blanco); }
-  .filtro button { padding: 11px 0; font: 700 clamp(1.5rem, 7.4vw, 2.2rem)/1.15 var(--letra-titulo); letter-spacing: -.01em; text-transform: none; opacity: .8; }
-  .filtro button::before { display: none; }
-  .filtro .activa { color: var(--lila); }
+  /* En celular el filtro es una fila de pestañas que se desliza y sigue a la vista al bajar */
+  .filtro {
+    top: var(--alto-nav);
+    z-index: 5;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 4px;
+    margin-bottom: 24px;
+    padding: 10px 18px 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 6px solid var(--activo);
+    background: var(--pagina);
+  }
+  .filtro button { flex: none; padding: 14px 30px 13px 14px; font-size: .8rem; letter-spacing: .06em; opacity: 1; color: var(--tinta); }
+  .filtro button::before, .filtro .activa::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: auto;
+    background: color-mix(in srgb, var(--fondo) 45%, var(--blanco));
+    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 100%, 0 100%);
+  }
+  .filtro .activa { padding-block: 18px 15px; }
+  .filtro .activa::before { background: var(--fondo); }
+  .filtro .activa[data-c="todos"] { color: var(--blanco); }
+  .filtro button:focus-visible { outline-offset: -4px; --foco: currentColor; }
+  #miga-actual { display: none; }  /* ya la muestra la pestaña elegida */
 }
 @media (min-width: 641px) and (max-width: 980px) { .grilla { columns: 2; } }
 
@@ -1045,8 +1077,9 @@ h2 em, h3 em {
 .chips span { padding: 4px 13px; border: 1px solid rgba(255, 255, 255, .5); border-radius: 999px; font-size: .78rem; }
 .detalle__llamado { margin-top: auto; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .2); display: grid; gap: 14px; }
 .detalle__llamado .boton { border-color: var(--blanco); box-shadow: none; transform: rotate(-.6deg); }
-.detalle__siguiente { padding: 8px 0; font-size: .85rem; }
-.detalle__siguiente:hover { color: var(--lila); }
+.detalle__siguiente, .detalle__behance { width: fit-content; padding: 6px 0; font-size: .85rem; }
+.detalle__behance { text-decoration: underline; text-underline-offset: 3px; }
+:is(.detalle__siguiente, .detalle__behance):hover { color: var(--lila); }
 
 /* Galería: filas de imágenes pegadas con 3px de separación */
 .detalle__galeria { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
@@ -1071,6 +1104,20 @@ h2 em, h3 em {
 /* Una imagen vertical sola no ocupa todo el ancho, se centra */
 .fila--sola-vertical { justify-content: center; background: var(--vacio); }
 .fila--sola-vertical > * { flex: 0 1 min(74%, 750px); }
+/* Al terminar las fotos: el proyecto que sigue, en una carpeta de su color */
+.siguiente { position: relative; margin-top: 74px; padding: 26px 28px 34px; background: var(--fondo); color: var(--tinta); --foco: var(--tinta); }
+.siguiente:focus-visible { outline-offset: -6px; }
+.siguiente::before {
+  content: "";
+  position: absolute;
+  left: 0; bottom: calc(100% - 1px);
+  width: clamp(250px, 24vw, 300px); height: 40px;
+  background: inherit;
+  clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 100%, 0 100%);
+}
+.siguiente small { position: absolute; left: 28px; bottom: calc(100% + 6px); font: 600 .8rem/1 var(--letra-texto); letter-spacing: .06em; text-transform: uppercase; }
+.siguiente b { display: block; font: 700 clamp(1.5rem, 3.3vw, 2.8rem)/1.05 var(--letra-titulo); letter-spacing: -.02em; text-transform: uppercase; transition: transform .35s ease; }
+.siguiente:hover b { transform: translateX(8px); }
 /* Texto entre filas: título de sección o pie de foto */
 .fila-texto { padding: 16px 28px 30px; font-size: .96rem; line-height: 1.6; }
 h2.fila-texto { padding: 34px 28px 18px; font-size: clamp(1.5rem, 2.4vw, 2.2rem); line-height: 1.1; }
@@ -1079,6 +1126,11 @@ h2.fila-texto { padding: 34px 28px 18px; font-size: clamp(1.5rem, 2.4vw, 2.2rem)
   .detalle { flex-direction: column; }
   .detalle__barra { position: static; flex: none; width: 100%; height: auto; padding: 18px 20px 28px; }
   .detalle__galeria { width: 100%; }
+}
+/* En celular, una pieza por fila: los textos de afiches y publicaciones se pueden leer */
+@media (max-width: 640px) {
+  .fila { flex-direction: column; }
+  .fila > *, .fila--sola-vertical > * { flex: none; width: 100%; }
 }
 
 
@@ -1171,8 +1223,6 @@ h2.fila-texto { padding: 34px 28px 18px; font-size: clamp(1.5rem, 2.4vw, 2.2rem)
 .pila img.previa { opacity: 1; transform: translate(22px, 20px) rotate(3deg); z-index: 2; }
 .pila img.previa-2 { opacity: 1; transform: translate(44px, 38px) rotate(6deg); z-index: 1; }
 
-.trayecto__fin { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 36px clamp(20px, 3vw, 48px) 56px; }
-
 @media (max-width: 980px) {
   .trayecto { padding: 64px 28px; }
   .trayecto__grilla { grid-template-columns: 1fr; }
@@ -1204,20 +1254,6 @@ h2.fila-texto { padding: 34px 28px 18px; font-size: clamp(1.5rem, 2.4vw, 2.2rem)
 /* En la página de proyecto va a la derecha: a la izquierda taparía el enlace "Siguiente" */
 body:has(.detalle) .arriba { left: auto; right: 24px; }
 @media (max-width: 980px) { .arriba { left: auto; right: 14px; bottom: 14px; width: 44px; height: 44px; } }
-
-/* Punto rojo que acompaña al cursor (solo con mouse) */
-.punto {
-  position: fixed;
-  left: -7px; top: -7px;
-  z-index: 9999;
-  width: 14px; height: 14px;
-  border-radius: 50%;
-  background: var(--morado);
-  pointer-events: none;
-}
-/* Se esconde sobre los botones con ícono y el que está enviando, para no taparlos */
-body:has(:is(.tema, .pausa, .hamburguesa, .video button, .enviando .boton):hover) .punto { visibility: hidden; }
-@media (hover: none) { .punto { display: none; } }
 
 /* Aparición suave al entrar en pantalla.
    Solo se ocultan si hay JavaScript (html.js); sin él todo se ve normal */
@@ -1254,7 +1290,6 @@ body:has(:is(.tema, .pausa, .hamburguesa, .video button, .enviando .boton):hover
 [data-tema="oscuro"] .collage__foto { border-color: var(--texto); }
 [data-tema="oscuro"] .arriba { background: var(--lila); color: var(--tinta); }
 [data-tema="oscuro"] .arriba:hover { background: var(--mostaza); }
-[data-tema="oscuro"] .punto { background: var(--coral); }
 
 
 /* ==========================================================================

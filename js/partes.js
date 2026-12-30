@@ -39,11 +39,16 @@ const CONTACTO = {
   behance: "https://www.behance.net/nanacarvajal",
   portafolio: "https://www.behance.net/gallery/203515431/Portafolio-grafico-",
   linkedin: "https://www.linkedin.com/in/nanacarvajal/",
+  // Plazo de respuesta: sale junto al formulario y al enviarlo
+  respuesta: { es: "Te respondo en máximo 3 días hábiles.", en: "I'll reply within 3 business days." },
 };
 
 /* --- Servicios (fuente: su tarifario). Sin precios: cada tarjeta lleva a cotizar.
    También llenan la lista desplegable del formulario.
-   pagina: su página propia, escrita en herramientas/servicios.mjs --- */
+   pagina: su página propia, escrita en herramientas/servicios.mjs. Es el destino
+   de "Ver ejemplos"
+   ejemplos: para un servicio sin página, las piezas que lo muestran. Cada foto
+   de un proyecto tiene su enlace: proyectos/ID.html#foto-NOMBRE --- */
 const SERVICIOS = [
   { fondo: "var(--lila)", pagina: "identidad-corporativa", es: "Identidad corporativa", en: "Brand identity",
     texto: { es: "Marcas con intención, coherentes y fáciles de recordar.", en: "Purposeful, consistent brands that are easy to remember." },
@@ -58,6 +63,7 @@ const SERVICIOS = [
     texto: { es: "Contenido visual coherente con tu marca.", en: "Visual content that matches your brand." },
     incluye: { es: ["Plan y parrilla de contenidos", "Diseño de grid", "Posts y carruseles", "Plantillas para podcast y transmisiones"], en: ["Content plan and calendar", "Grid design", "Posts and carousels", "Podcast and streaming templates"] } },
   { fondo: "var(--lila)", es: "Merch y publicidad exterior", en: "Merch and outdoor ads",
+    ejemplos: [{ enlace: "proyectos/fundacion-rafael-pombo.html#foto-botones", es: "Ver botones", en: "See badges" }, { enlace: "proyectos/itsumo-technologies.html#foto-productos", es: "Ver objetos", en: "See products" }],
     texto: { es: "Tu marca en objetos, eventos y calles.", en: "Your brand on objects, at events and in the street." },
     incluye: { es: ["Souvenirs, botones y agendas", "Diseño textil", "Stands y backings", "Pendones, vallas y señalética"], en: ["Souvenirs, badges and planners", "Textile design", "Stands and backdrops", "Banners, billboards and signage"] } },
   { fondo: "var(--mostaza)", es: "Copywriting", en: "Copywriting",
@@ -70,6 +76,14 @@ const PAGINAS_SERVICIO = [
   ...SERVICIOS.filter((s) => s.pagina),
   { pagina: "fotografia", es: "Fotografía", en: "Photography" },
 ];
+
+/* Posición de un servicio en la lista del formulario: primero van SERVICIOS,
+   después Fotografía y al final Otro */
+function opcionFormulario(servicio) {
+  const i = SERVICIOS.findIndex((s) => s.pagina && s.pagina === servicio);
+  if (i !== -1) return i;
+  return servicio === "fotografia" ? SERVICIOS.length : SERVICIOS.length + 1;
+}
 
 /* --- Clientes: la tira de logos del inicio. Para mostrar uno, guardarlo en
    images/logos/ en negro y sin fondo (en modo oscuro pasa solo a blanco) y escribir:
@@ -88,12 +102,14 @@ const CLIENTES = [
 ];
 
 /* --- Categorías: se usan en el inicio, en Proyectos y en los filtros ---
-   "fondo" es el color de la carpeta y "fotos" las que asoman al pasar el mouse */
+   "fondo" es el color de la carpeta y "fotos" las que asoman al pasar el mouse.
+   "servicio" es el que queda elegido al escribir desde un proyecto; si un proyecto
+   muestra otro servicio, lleva el suyo en js/proyectos.js. Sin él queda "Otro" */
 const CATEGORIAS = [
-  { id: "branding", es: "Branding", en: "Branding", fondo: "var(--lila)", fotos: ["rafael-pombo/metaverso-filbo", "alejandra-velez/radioteleton", "logysto/logysto-update"] },
-  { id: "editorial", es: "Editorial", en: "Editorial", fondo: "var(--mostaza)", fotos: ["diagramacion/cuento-y-poesia", "mediaciones/edicion-25", "aquelarre/afiche-1"] },
-  { id: "ilustracion", es: "Ilustración", en: "Illustration", fondo: "var(--agua)", fotos: ["ilustracion/mujer-y-gato", "aves/duotambo"] },
-  { id: "fotografia", es: "Fotografía", en: "Photography", fondo: "var(--coral)", fotos: ["fotografia/rostro-pintado-2", "arquitectura/escalera-roja", "alimentos/calabazas"] },
+  { id: "branding", servicio: "identidad-corporativa", es: "Branding", en: "Branding", fondo: "var(--lila)", fotos: ["rafael-pombo/metaverso-filbo", "alejandra-velez/radioteleton", "logysto/logysto-update"] },
+  { id: "editorial", servicio: "diseno-editorial", es: "Editorial", en: "Editorial", fondo: "var(--mostaza)", fotos: ["diagramacion/cuento-y-poesia", "mediaciones/edicion-25", "aquelarre/afiche-1"] },
+  { id: "ilustracion", servicio: "ilustracion", es: "Ilustración", en: "Illustration", fondo: "var(--agua)", fotos: ["ilustracion/mujer-y-gato", "aves/duotambo"] },
+  { id: "fotografia", servicio: "fotografia", es: "Fotografía", en: "Photography", fondo: "var(--coral)", fotos: ["fotografia/rostro-pintado-2", "arquitectura/escalera-roja", "alimentos/calabazas"] },
   { id: "montajes", es: "Montajes", en: "Installations", fondo: "var(--verde)", fotos: ["pajaros/grullas", "pajaros/mandalas", "inter-fas-c-es/sala"] },
   { id: "todos", es: "Todos los trabajos", en: "All work", fondo: "var(--morado)", fotos: ["rafael-pombo/pombo-dinosaurio", "caricatura/setenta-mil-millones", "diagramacion/jaime-garzon"] },
 ];
@@ -143,7 +159,8 @@ const Partes = {
 
   /* Enlaces del menú. "seccion" es la parte del sitio que se marca como actual */
   enlace(archivo, es, en, clase = "") {
-    const aqui = PAGINA === archivo ? 'aria-current="page"' : archivo === "proyectos.html" && PAGINA.startsWith("proyectos/") ? 'aria-current="true"' : "";
+    const seccion = { "proyectos.html": "proyectos/", "index.html#servicios": "servicios/" }[archivo];
+    const aqui = PAGINA === archivo ? 'aria-current="page"' : seccion && PAGINA.startsWith(seccion) ? 'aria-current="true"' : "";
     return `<a class="${clase}" href="${BASE}${archivo}" data-en="${en}" ${aqui}>${es}</a>`;
   },
   enlaces() {
@@ -180,6 +197,8 @@ const Partes = {
 
   /* Servicios (sin precios) y clientes. Solo en Inicio */
   servicios() {
+    const ejemplos = (s) => (s.pagina ? [{ enlace: `servicios/${s.pagina}.html`, es: "Ver ejemplos", en: "See examples" }] : s.ejemplos ?? [])
+      .map((e) => `<a class="servicio__ejemplos" href="${BASE}${e.enlace}" aria-label="${e.es}: ${s.es}" data-en-aria-label="${e.en}: ${s.en}" data-en="${e.en} →">${e.es} →</a>`).join("");
     const tarjetas = SERVICIOS.map((s, i) => `
       <article class="servicio aparece" style="--n:${i % 3};--fondo:${s.fondo}">
         <span class="servicio__numero" aria-hidden="true">0${i + 1}</span>
@@ -187,7 +206,7 @@ const Partes = {
         <p data-en="${s.texto.en}">${s.texto.es}</p>
         <ul>${s.incluye.es.map((x, k) => `<li data-en="${s.incluye.en[k]}">${x}</li>`).join("")}</ul>
         <!-- data-cotizar: deja elegido este servicio en el formulario (ver comun.js) -->
-        <a class="boton" href="#contacto" data-cotizar="${i}" data-en="Get a quote">Cotizar</a>
+        <div class="servicio__acciones"><a class="boton" href="#contacto" data-cotizar="${i}" data-en="Get a quote">Cotizar</a>${ejemplos(s)}</div>
       </article>`).join("");
     const clientes = CLIENTES.map((c) =>
       `<li>${c.logo ? `<img src="${RAIZ}${c.logo}" alt="${c.nombre}" width="${c.ancho}" height="${c.alto}" style="--alto:${c.visible}px" loading="lazy">` : c.nombre}</li>`).join("");
@@ -209,13 +228,14 @@ const Partes = {
       </section>`;
   },
 
-  /* Categorías gigantes + tarjeta con formulario */
+  /* Categorías gigantes + tarjeta con formulario. En Proyectos van sin las
+     categorías: ya están arriba, en las carpetas y en el filtro */
   cierre() {
     const lista = CATEGORIAS.map((c, i) =>
       `<a href="${BASE}proyectos.html?c=${c.id}"><sup>0${i + 1}</sup><span data-en="${c.en}">${c.es}</span></a>`).join("");
     return `
       <section class="cierre">
-        <nav class="categorias" id="categorias" aria-label="Categorías" data-en-aria-label="Categories">${lista}</nav>
+        ${PAGINA === "proyectos.html" ? "" : `<nav class="categorias" id="categorias" aria-label="Categorías" data-en-aria-label="Categories">${lista}</nav>`}
         <div class="contacto aparece" id="contacto">
           <div>
             <span class="antetitulo" data-en="let's work together">trabajemos juntos</span>
@@ -225,29 +245,30 @@ const Partes = {
           </div>
           <!-- Al enviar: Formspree si hay ID en CONTACTO; si no, abre el correo (ver comun.js) -->
           <form class="formulario" id="formulario" ${CONTACTO.formspree ? `action="https://formspree.io/f/${CONTACTO.formspree}" method="post"` : ""}>
-            <label class="oculto" for="f-nombre" data-en="Your name">Tu nombre</label>
-            <input id="f-nombre" type="text" name="nombre" autocomplete="name" required placeholder="Tu nombre" data-en-placeholder="Your name">
-            <label class="oculto" for="f-correo" data-en="Your email">Tu correo</label>
-            <input id="f-correo" name="email" type="email" spellcheck="false" autocomplete="email" required placeholder="Tu correo" data-en-placeholder="Your email">
-            <label class="oculto" for="f-tipo" data-en="Project type">Tipo de proyecto</label>
+            <label for="f-nombre" data-en="Your name">Tu nombre</label>
+            <input id="f-nombre" type="text" name="nombre" autocomplete="name" required>
+            <label for="f-correo" data-en="Your email">Tu correo</label>
+            <input id="f-correo" name="email" type="email" spellcheck="false" autocomplete="email" required>
+            <label for="f-tipo" data-en="Project type">Tipo de proyecto</label>
             <select id="f-tipo" name="servicio" required>
-              <option value="" disabled selected data-en="What kind of project?">¿Qué tipo de proyecto?</option>
+              <option value="" disabled selected data-en="Choose one">Elige una opción</option>
               ${SERVICIOS.map((s) => `<option data-en="${s.en}">${s.es}</option>`).join("")}
               <option data-en="Photography">Fotografía</option>
               <option data-en="Other">Otro</option>
             </select>
-            <label class="oculto" for="f-mensaje" data-en="Your idea">Tu idea</label>
-            <textarea id="f-mensaje" name="mensaje" rows="2" placeholder="Cuéntame en una línea qué tienes en mente" data-en-placeholder="Tell me in one line what you have in mind"></textarea>
+            <label for="f-mensaje" data-en="What do you need, what is it for and when do you need it?">¿Qué necesitas, para qué es y para cuándo?</label>
+            <textarea id="f-mensaje" name="mensaje" rows="3" required></textarea>
             <!-- Trampa para robots: las personas no la ven y Formspree descarta lo que la llene -->
             <input class="oculto" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
             <button class="boton boton--lleno" type="submit" data-en="Send">Enviar</button>
+            <p class="formulario__plazo" data-en="${CONTACTO.respuesta.en}">${CONTACTO.respuesta.es}</p>
             <p class="formulario__estado" id="f-estado" role="status"></p>
           </form>
         </div>
       </section>`;
   },
 
-  /* Pie: columnas, nombre gigante con stickers y redes */
+  /* Pie: columnas y nombre gigante con stickers */
   pie() {
     // [texto es, texto en, x%, y%, tamaño, giro, fondo, color de letra]
     const stickers = [
@@ -298,13 +319,7 @@ const Partes = {
             <span data-en="Made in Colombia">Hecho en Colombia</span>
           </div>
         </div>
-        <div class="pie__redes">
-          <a href="${CONTACTO.behance}" target="_blank" rel="noopener">Behance</a><i></i>
-          <a href="${CONTACTO.linkedin}" target="_blank" rel="noopener">LinkedIn</a><i></i>
-          <a href="mailto:${CONTACTO.correo}" data-en="Email">Correo</a>
-        </div>
       </footer>
-      <button class="arriba" id="arriba" type="button" aria-label="Volver arriba" data-en-aria-label="Back to top">↑</button>
-      <div class="punto" id="punto" aria-hidden="true"></div>`;
+      <button class="arriba" id="arriba" type="button" aria-label="Volver arriba" data-en-aria-label="Back to top">↑</button>`;
   },
 };

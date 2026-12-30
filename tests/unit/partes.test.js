@@ -54,6 +54,28 @@ test("enlaceCorreo conserva tildes, saltos de línea y símbolos", () => {
   assert.equal(url.searchParams.get("body"), "¡Hola!\n¿50% listo?");
 });
 
+test("«Ver ejemplos» lleva a páginas y piezas que existen", () => {
+  for (const s of SERVICIOS) {
+    for (const { enlace, es, en } of s.ejemplos ?? []) {
+      assert.ok(es && en, s.es);
+      const [pagina, pieza] = enlace.split("#");
+      for (const p of [pagina, `en/${pagina}`]) assert.ok(leer(p).includes(`id="${pieza}"`), `${p}: falta ${pieza}`);
+    }
+    if (s.pagina) for (const p of ["", "en/"]) assert.ok(leer(`${p}index.html`).split(`servicios/${s.pagina}.html`).length > 3, `${p}${s.pagina}`);
+  }
+});
+
+test("las preguntas dicen cómo pagar, cuánto tarda y que trabaja a distancia, sin datos bancarios", () => {
+  for (const [p, frases] of [
+    ["index.html", ["Por transferencia bancaria o con llave Bre-B", "Máximo 3 días hábiles", "Con la cotización te doy un plazo", "trabajo a distancia"]],
+    ["en/index.html", ["By bank transfer or with a Bre-B key", "Within 3 business days", "The quote includes a timeline", "work remotely"]],
+  ]) {
+    const preguntas = leer(p).split('id="preguntas"')[1].split("</section>")[0];
+    for (const f of frases) assert.ok(preguntas.includes(f), `${p}: falta «${f}»`);
+    assert.doesNotMatch(preguntas.replace(/<[^>]+>/g, ""), /\d{6,}|(^|\s)@\w/, `${p}: parece una cuenta o una llave`);
+  }
+});
+
 test("no se publican teléfonos ni precios", () => {
   for (const archivo of [...paginas(), "js/partes.js", "js/proyectos.js"]) {
     const texto = leer(archivo);

@@ -46,13 +46,62 @@ test("ES/EN lleva a la misma página, con su filtro y su sección", async ({ pag
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
 });
 
-test("«Volver» regresa a la categoría del proyecto y «Siguiente» abre otro", async ({ page }) => {
+test("el enlace de arriba regresa a la categoría del proyecto y «Siguiente» abre otro", async ({ page }) => {
   await page.goto(rutaProyecto("byoga"));
   await page.locator(".detalle__siguiente").click();
   await expect(page.locator("h1")).toHaveText(titulo(PROYECTOS[PROYECTOS.findIndex((p) => p.id === "byoga") + 1]));
   await page.goto(rutaProyecto("byoga"));
+  await expect(page.locator(".detalle__volver")).toHaveText("← Ilustración");
   await page.locator(".detalle__volver").click();
   await expect(page).toHaveURL(/proyectos\.html\?c=ilustracion$/);
+});
+
+test("al terminar las fotos, la carpeta abre el proyecto siguiente", async ({ page }) => {
+  await page.goto(rutaProyecto("byoga"));
+  await page.locator("a.siguiente").click();
+  await expect(page.locator("h1")).toHaveText(titulo(PROYECTOS[PROYECTOS.findIndex((p) => p.id === "byoga") + 1]));
+});
+
+test("«Quiero algo así» baja al formulario con el servicio elegido", async ({ page }) => {
+  for (const [id, tema] of [["byoga", "Ilustración"], ["fundacion-rafael-pombo", "Redes sociales"], ["diagramacion", "Impresos y editorial"], ["fotografia-de-retrato", "Fotografía"]]) {
+    await page.goto(rutaProyecto(id));
+    await page.locator(".detalle__barra .boton").click();
+    await expect(page.locator("#f-tipo")).toHaveValue(tema);
+    await expect(page.locator("#contacto")).toBeInViewport();
+  }
+});
+
+test("las pestañas de Proyectos se leen en los dos modos y no se pisan", async ({ page }) => {
+  for (const ruta of ["proyectos.html", "proyectos.html?c=fotografia", "proyectos.html?c=todos"]) {
+    for (const tema of ["claro", "oscuro"]) {
+      await page.goto(ruta);
+      await page.evaluate((t) => { document.documentElement.dataset.tema = t; }, tema);
+      // El fondo claro de la pestaña está en ::before, donde axe no mira el contraste
+      for (const id of ["#miga-todos", "#miga-categorias"]) await expect(page.locator(id)).toHaveCSS("color", "rgb(29, 21, 18)");
+    }
+    const cajas = await page.locator(".obras__migas > *").evaluateAll((v) => v.filter((x) => x.offsetWidth && x.textContent).map((x) => x.getBoundingClientRect().toJSON()));
+    for (let i = 1; i < cajas.length; i++) expect(cajas[i].left >= cajas[i - 1].right || cajas[i].top >= cajas[i - 1].bottom).toBe(true);
+  }
+});
+
+test("en celular el filtro va arriba, se desliza y muestra la categoría elegida", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "Solo cambia en celular");
+  await page.goto("proyectos.html?c=montajes");
+  const filtro = page.locator("#filtro");
+  const caja = await filtro.boundingBox();
+  expect(caja.y).toBeLessThan(page.viewportSize().height / 2);
+  expect(caja.y).toBeLessThan((await page.locator("#grilla").boundingBox()).y);
+  expect(await filtro.evaluate((f) => f.scrollWidth > f.clientWidth)).toBe(true);
+  await expect(filtro.locator(".activa")).toBeInViewport({ ratio: 0.9 });
+  await filtro.locator('[data-c="fotografia"]').click();
+  await expect(page).toHaveURL(/c=fotografia/);
+});
+
+test("en celular cada pieza ocupa todo el ancho", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "Solo cambia en celular");
+  await page.goto(rutaProyecto("fundacion-rafael-pombo"));
+  const anchos = await page.locator(".fila > *").evaluateAll((v) => v.map((x) => x.getBoundingClientRect().width));
+  for (const a of anchos) expect(a).toBeCloseTo(page.viewportSize().width, 0);
 });
 
 test("la página de error ofrece salidas", async ({ page }) => {

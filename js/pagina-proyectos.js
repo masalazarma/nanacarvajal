@@ -22,10 +22,14 @@ function dibujarCarpetas() {
     </a>`).join("");
 }
 
-/* Vista 2: opciones del filtro y tarjetas de la categoría elegida */
+/* Vista 2: opciones del filtro y tarjetas de la categoría elegida. En celular el
+   filtro es una fila de pestañas de carpeta que se desliza con el dedo */
 function dibujarGrilla(c) {
   $("#filtro").innerHTML = CATEGORIAS.map((x) =>
-    `<button type="button" data-c="${x.id}" class="${x.id === c ? "activa" : ""}" aria-pressed="${x.id === c}">${Idioma.t(x)}</button>`).join("");
+    `<button type="button" data-c="${x.id}" class="${x.id === c ? "activa" : ""}" style="--fondo:${x.fondo}" aria-pressed="${x.id === c}">${Idioma.t(x)}</button>`).join("");
+  const filtro = $("#filtro"), activa = $(".activa", filtro);
+  filtro.style.setProperty("--activo", CATEGORIAS.find((x) => x.id === c).fondo);
+  filtro.scrollLeft = activa.offsetLeft - (filtro.clientWidth - activa.offsetWidth) / 2; // la elegida, a la vista
 
   $("#grilla").innerHTML = PROYECTOS
     .filter((p) => c === "todos" || p.categoria === c)
@@ -38,11 +42,14 @@ function mostrar() {
   $("#obras").classList.toggle("en-carpetas", !c);
   $("#archivador").hidden = Boolean(c);
   $("#vista-grilla").hidden = !c;
-  $("#miga-todos").classList.toggle("activa", c === "todos");
+  for (const [miga, elegida] of [["#miga-todos", c === "todos"], ["#miga-categorias", !c]]) {
+    $(miga).classList.toggle("activa", elegida);
+    $(miga).setAttribute("aria-pressed", elegida);
+  }
   // La tercera miga muestra la categoría, salvo en "todos"
   $("#miga-actual").textContent = c && c !== "todos" ? Idioma.t(CATEGORIAS.find((x) => x.id === c)) : "";
-  if (c) dibujarGrilla(c); else dibujarCarpetas();
   $("#obras").classList.remove("cargando"); // ya no hace falta reservar el espacio
+  if (c) dibujarGrilla(c); else dibujarCarpetas();
 }
 
 /* Cambia de categoría sin recargar y deja el botón "atrás" funcionando */

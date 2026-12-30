@@ -64,21 +64,26 @@
 
   <main class="detalle" id="contenido" tabindex="-1">
     <div class="detalle__barra">
-      <a class="detalle__volver" href="../proyectos.html?c=editorial">← Back</a>
+      <a class="detalle__volver" href="../proyectos.html?c=editorial">← Editorial</a>
       <h1>Mediaciones magazine</h1>
       <div class="detalle__dato"><b>Category</b>Editorial</div>
       <div class="detalle__dato"><b>What I did</b><div class="chips"><span>Cover design</span><span>Layout</span></div></div>
       <div class="detalle__dato"><b>About the project</b><p>Covers made for Mediaciones, the academic journal of UNIMINUTO's School of Communication Sciences.</p></div>
       <div class="detalle__llamado">
-        <a class="boton" href="https://www.behance.net/gallery/203515431/Portafolio-grafico-" target="_blank" rel="noopener">See the portfolio on Behance ↗</a>
+        <a class="boton" href="#contacto" data-cotizar="2">I want something like this</a>
+        <a class="detalle__behance" href="https://www.behance.net/gallery/203515431/Portafolio-grafico-" target="_blank" rel="noopener">See the portfolio on Behance ↗</a>
         <a class="detalle__siguiente" href="acreditacion-tcgr.html">Next: TCGR accreditation →</a>
       </div>
     </div>
     <div class="detalle__galeria" id="galeria">
       <div class="fila">
-        <img src="../../images/web/mediaciones/edicion-26-612.webp" srcset="../../images/web/mediaciones/edicion-26-480.webp 480w, ../../images/web/mediaciones/edicion-26-612.webp 612w" sizes="(max-width: 980px) 56vw, calc((100vw - 420px) * 0.55)" width="612" height="792" alt="Cover of Mediaciones, issue 26" style="--p:0.7727" fetchpriority="high">
-        <img src="../../images/web/mediaciones/edicion-25-700.webp" srcset="../../images/web/mediaciones/edicion-25-480.webp 480w, ../../images/web/mediaciones/edicion-25-700.webp 700w" sizes="(max-width: 980px) 45vw, calc((100vw - 420px) * 0.45)" width="700" height="1129" alt="Cover of Mediaciones, issue 25" style="--p:0.6200" fetchpriority="high">
+        <img src="../../images/web/mediaciones/edicion-26-612.webp" srcset="../../images/web/mediaciones/edicion-26-480.webp 480w, ../../images/web/mediaciones/edicion-26-612.webp 612w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 56vw, calc((100vw - 420px) * 0.55)" width="612" height="792" alt="Cover of Mediaciones, issue 26" id="foto-edicion-26" style="--p:0.7727" fetchpriority="high">
+        <img src="../../images/web/mediaciones/edicion-25-700.webp" srcset="../../images/web/mediaciones/edicion-25-480.webp 480w, ../../images/web/mediaciones/edicion-25-700.webp 700w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 45vw, calc((100vw - 420px) * 0.45)" width="700" height="1129" alt="Cover of Mediaciones, issue 25" id="foto-edicion-25" style="--p:0.6200" fetchpriority="high">
       </div>
+      <a class="siguiente" href="acreditacion-tcgr.html" style="--fondo:var(--mostaza)">
+        <small>Next project</small>
+        <b>TCGR accreditation&nbsp;→</b>
+      </a>
     </div>
   </main>
 
@@ -93,22 +98,23 @@
           </div>
           <!-- Al enviar: Formspree si hay ID en CONTACTO; si no, abre el correo (ver comun.js) -->
           <form class="formulario" id="formulario" action="https://formspree.io/f/xnpvwkwv" method="post">
-            <label class="oculto" for="f-nombre">Your name</label>
-            <input id="f-nombre" type="text" name="nombre" autocomplete="name" required placeholder="Your name">
-            <label class="oculto" for="f-correo">Your email</label>
-            <input id="f-correo" name="email" type="email" spellcheck="false" autocomplete="email" required placeholder="Your email">
-            <label class="oculto" for="f-tipo">Project type</label>
+            <label for="f-nombre">Your name</label>
+            <input id="f-nombre" type="text" name="nombre" autocomplete="name" required>
+            <label for="f-correo">Your email</label>
+            <input id="f-correo" name="email" type="email" spellcheck="false" autocomplete="email" required>
+            <label for="f-tipo">Project type</label>
             <select id="f-tipo" name="servicio" required>
-              <option value="" disabled selected>What kind of project?</option>
+              <option value="" disabled selected>Choose one</option>
               <option>Brand identity</option><option>Illustration</option><option>Print and editorial</option><option>Social media</option><option>Merch and outdoor ads</option><option>Copywriting</option>
               <option>Photography</option>
               <option>Other</option>
             </select>
-            <label class="oculto" for="f-mensaje">Your idea</label>
-            <textarea id="f-mensaje" name="mensaje" rows="2" placeholder="Tell me in one line what you have in mind"></textarea>
+            <label for="f-mensaje">What do you need, what is it for and when do you need it?</label>
+            <textarea id="f-mensaje" name="mensaje" rows="3" required></textarea>
             <!-- Trampa para robots: las personas no la ven y Formspree descarta lo que la llene -->
             <input class="oculto" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
             <button class="boton boton--lleno" type="submit">Send</button>
+            <p class="formulario__plazo">I'll reply within 3 business days.</p>
             <p class="formulario__estado" id="f-estado" role="status"></p>
           </form>
         </div>
@@ -176,14 +182,8 @@
             <span>Made in Colombia</span>
           </div>
         </div>
-        <div class="pie__redes">
-          <a href="https://www.behance.net/nanacarvajal" target="_blank" rel="noopener">Behance</a><i></i>
-          <a href="https://www.linkedin.com/in/nanacarvajal/" target="_blank" rel="noopener">LinkedIn</a><i></i>
-          <a href="mailto:diacarvajalgarcia@gmail.com">Email</a>
-        </div>
       </footer>
       <button class="arriba" id="arriba" type="button" aria-label="Back to top">↑</button>
-      <div class="punto" id="punto" aria-hidden="true"></div>
   <script src="../../js/comun.js"></script>
 </body>
 </html>

@@ -43,7 +43,7 @@
           <a class="logo" href="../index.html" aria-label="Nana Carvajal, inicio"><span>Nana</span> <span>Carvajal</span></a>
           <nav class="menu" id="menu" aria-label="Principal">
             <a class="solo-celular" href="../index.html">Inicio</a>
-            <a href="../proyectos.html">Proyectos</a><a href="../index.html#servicios">Servicios</a><a href="../sobre-mi.html">Sobre mí</a>
+            <a href="../proyectos.html">Proyectos</a><a href="../index.html#servicios" aria-current="true">Servicios</a><a href="../sobre-mi.html">Sobre mí</a>
             <div class="menu__ajustes">
     <div class="idioma" role="group" aria-label="Idioma / Language">
       <a href="../servicios/redes-sociales.html" hreflang="es" lang="es" aria-label="ES, español" aria-current="true">ES</a>
@@ -122,22 +122,23 @@
           </div>
           <!-- Al enviar: Formspree si hay ID en CONTACTO; si no, abre el correo (ver comun.js) -->
           <form class="formulario" id="formulario" action="https://formspree.io/f/xnpvwkwv" method="post">
-            <label class="oculto" for="f-nombre">Tu nombre</label>
-            <input id="f-nombre" type="text" name="nombre" autocomplete="name" required placeholder="Tu nombre">
-            <label class="oculto" for="f-correo">Tu correo</label>
-            <input id="f-correo" name="email" type="email" spellcheck="false" autocomplete="email" required placeholder="Tu correo">
-            <label class="oculto" for="f-tipo">Tipo de proyecto</label>
+            <label for="f-nombre">Tu nombre</label>
+            <input id="f-nombre" type="text" name="nombre" autocomplete="name" required>
+            <label for="f-correo">Tu correo</label>
+            <input id="f-correo" name="email" type="email" spellcheck="false" autocomplete="email" required>
+            <label for="f-tipo">Tipo de proyecto</label>
             <select id="f-tipo" name="servicio" required>
-              <option value="" disabled selected>¿Qué tipo de proyecto?</option>
+              <option value="" disabled selected>Elige una opción</option>
               <option>Identidad corporativa</option><option>Ilustración</option><option>Impresos y editorial</option><option>Redes sociales</option><option>Merch y publicidad exterior</option><option>Copywriting</option>
               <option>Fotografía</option>
               <option>Otro</option>
             </select>
-            <label class="oculto" for="f-mensaje">Tu idea</label>
-            <textarea id="f-mensaje" name="mensaje" rows="2" placeholder="Cuéntame en una línea qué tienes en mente"></textarea>
+            <label for="f-mensaje">¿Qué necesitas, para qué es y para cuándo?</label>
+            <textarea id="f-mensaje" name="mensaje" rows="3" required></textarea>
             <!-- Trampa para robots: las personas no la ven y Formspree descarta lo que la llene -->
             <input class="oculto" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
             <button class="boton boton--lleno" type="submit">Enviar</button>
+            <p class="formulario__plazo">Te respondo en máximo 3 días hábiles.</p>
             <p class="formulario__estado" id="f-estado" role="status"></p>
           </form>
         </div>
@@ -147,7 +148,7 @@
   <footer class="pie">
         <div class="contenedor">
           <div class="pie__columnas">
-            <div><h3>Navegación</h3><a href="../index.html">Inicio</a><a href="../proyectos.html">Proyectos</a><a href="../index.html#servicios">Servicios</a><a href="../sobre-mi.html">Sobre mí</a></div>
+            <div><h3>Navegación</h3><a href="../index.html">Inicio</a><a href="../proyectos.html">Proyectos</a><a href="../index.html#servicios" aria-current="true">Servicios</a><a href="../sobre-mi.html">Sobre mí</a></div>
             <div>
               <h3>Servicios</h3>
               <a href="../servicios/identidad-corporativa.html">Identidad corporativa</a><a href="../servicios/ilustracion.html">Ilustración</a><a href="../servicios/diseno-editorial.html">Impresos y editorial</a><a href="../servicios/redes-sociales.html" aria-current="page">Redes sociales</a><a href="../servicios/fotografia.html">Fotografía</a>
@@ -206,14 +207,8 @@
             <span>Hecho en Colombia</span>
           </div>
         </div>
-        <div class="pie__redes">
-          <a href="https://www.behance.net/nanacarvajal" target="_blank" rel="noopener">Behance</a><i></i>
-          <a href="https://www.linkedin.com/in/nanacarvajal/" target="_blank" rel="noopener">LinkedIn</a><i></i>
-          <a href="mailto:diacarvajalgarcia@gmail.com">Correo</a>
-        </div>
       </footer>
       <button class="arriba" id="arriba" type="button" aria-label="Volver arriba">↑</button>
-      <div class="punto" id="punto" aria-hidden="true"></div>
   <script src="../js/comun.js"></script>
 </body>
 </html>
