@@ -33,8 +33,13 @@ if (indice < 0) {
       </div>`;
   };
 
-  /* Galería: cada fila reparte el ancho según la proporción de sus imágenes */
+  /* Galería: cada fila reparte el ancho según la proporción de sus imágenes.
+     Los textos { es, en } llevan data-en, y comun.js los traduce */
   $("#galeria").innerHTML = proyecto.filas.map((fila, n) => {
+    if (!Array.isArray(fila)) {
+      const etiqueta = fila.titulo ? "h2" : "p";
+      return `<${etiqueta} class="fila-texto" data-en="${fila.en.replace(/"/g, "&quot;")}">${fila.es}</${etiqueta}>`;
+    }
     const solaVertical = fila.length === 1 && fila[0].ancho <= fila[0].alto;
     const piezas = fila.map((m) => {
       const medidas = `width="${m.ancho}" height="${m.alto}" style="--p:${(m.ancho / m.alto).toFixed(4)}"`;
@@ -44,6 +49,7 @@ if (indice < 0) {
     }).join("");
     return `<div class="fila ${solaVertical ? "fila--sola-vertical" : ""}">${piezas}</div>`;
   }).join("");
+  Idioma.aplicar($("#galeria")); // si el visitante ya había elegido inglés
 
   document.addEventListener("idioma", dibujarInfo);
   dibujarInfo();
