@@ -71,17 +71,20 @@ const PAGINAS_SERVICIO = [
   { pagina: "fotografia", es: "Fotografía", en: "Photography" },
 ];
 
-/* --- Clientes. Para mostrar un logo: guardarlo en images/logos/ y escribir la
-   ruta en "logo". Si queda vacío, se muestra el nombre.
-   "fondo" es el color de la ficha: los logos blancos necesitan uno oscuro --- */
+/* --- Clientes: la tira de logos del inicio. Para mostrar uno, guardarlo en
+   images/logos/ en negro y sin fondo (en modo oscuro pasa solo a blanco) y escribir:
+     logo          la ruta. Si queda vacío, se muestra el nombre
+     ancho, alto   las medidas del archivo, en píxeles
+     visible       la altura en pantalla. No es igual en todos: los logos anchos
+                   van más bajos y los altos más grandes, para que pesen lo mismo --- */
 const CLIENTES = [
-  { nombre: "El Tiempo", logo: "images/logos/el-tiempo.png", fondo: "var(--blanco)" },
-  { nombre: "Fundación Rafael Pombo", logo: "images/logos/rafael-pombo.png", fondo: "var(--petroleo-oscuro)" },
-  { nombre: "Itsumo Technologies", logo: "images/logos/itsumo.png", fondo: "var(--blanco)" },
-  { nombre: "Logysto", logo: "images/logos/logysto.png", fondo: "#6337f6" },
-  { nombre: "Fundación Alejandra Vélez Mejía", logo: "images/logos/alejandra-velez-mejia.png", fondo: "var(--blanco)" },
-  { nombre: "ANAWA Project", logo: "images/logos/anawa.png", fondo: "#459b9a" },
-  { nombre: "UNIMINUTO", logo: "images/logos/uniminuto.png", fondo: "var(--petroleo-oscuro)" },
+  { nombre: "El Tiempo", logo: "images/logos/el-tiempo.png", ancho: 321, alto: 60, visible: 36 },
+  { nombre: "Fundación Rafael Pombo", logo: "images/logos/rafael-pombo.png", ancho: 900, alto: 575, visible: 82 },
+  { nombre: "Itsumo Technologies", logo: "images/logos/itsumo.png", ancho: 900, alto: 490, visible: 66 },
+  { nombre: "Logysto", logo: "images/logos/logysto.png", ancho: 151, alto: 32, visible: 32 },
+  { nombre: "Fundación Alejandra Vélez Mejía", logo: "images/logos/alejandra-velez-mejia.png", ancho: 321, alto: 99, visible: 56 },
+  { nombre: "ANAWA Project", logo: "images/logos/anawa.png", ancho: 720, alto: 336, visible: 58 },
+  { nombre: "UNIMINUTO", logo: "images/logos/uniminuto.png", ancho: 263, alto: 62, visible: 42 },
 ];
 
 /* --- Categorías: se usan en el inicio, en Proyectos y en los filtros ---
@@ -187,7 +190,7 @@ const Partes = {
         <a class="boton" href="#contacto" data-cotizar="${i}" data-en="Get a quote">Cotizar</a>
       </article>`).join("");
     const clientes = CLIENTES.map((c) =>
-      `<li style="--fondo:${c.fondo || "var(--blanco)"}">${c.logo ? `<img src="${RAIZ}${c.logo}" alt="${c.nombre}" loading="lazy">` : c.nombre}</li>`).join("");
+      `<li>${c.logo ? `<img src="${RAIZ}${c.logo}" alt="${c.nombre}" width="${c.ancho}" height="${c.alto}" style="--alto:${c.visible}px" loading="lazy">` : c.nombre}</li>`).join("");
     return `
       <section class="servicios" id="servicios">
         <div class="contenedor">
@@ -196,10 +199,11 @@ const Partes = {
             <h2 data-en="Let your brand <em>take off</em>">Hagamos despegar <em>tu marca</em></h2>
           </div>
           <div class="servicios__grilla">${tarjetas}</div>
-          <p class="servicios__mas"><a href="${BASE}servicios/fotografia.html" data-en="I also take photographs: portraits, food and architecture">También hago fotografía: retrato, alimentos y arquitectura</a></p>
+          <p class="servicios__mas"><a href="${BASE}servicios/fotografia.html" data-en="I also photograph portraits, food and architecture">También hago fotografía de retratos, alimentos y arquitectura</a></p>
           <div class="clientes">
             <span class="antetitulo" data-en="I've worked with">He trabajado con</span>
-            <ul>${clientes}</ul>
+            <div class="tira"><div class="tira__pista" data-cinta><ul>${clientes}</ul></div></div>
+            <button class="tira__pausa" type="button" aria-pressed="false" aria-label="Pausar animaciones" data-en-aria-label="Pause animations"></button>
           </div>
         </div>
       </section>`;

@@ -73,7 +73,7 @@ El título y la descripción que muestra Google están en `PAGINAS`, dentro de `
 ### Contacto, servicios y clientes (`js/partes.js`)
 - `CONTACTO`: correo y redes. El teléfono no se publica.
 - `SERVICIOS`: las tarjetas de Inicio y las opciones del formulario. Van sin precios.
-- `CLIENTES`: para mostrar un logo, guárdalo en `images/logos/` y escribe la ruta, por ejemplo `logo: "images/logos/el-tiempo.png"`. Vacío, se ve el nombre. `fondo` es el color de la ficha; un logo blanco necesita uno oscuro. Confirma con cada cliente que se puede usar su logo.
+- `CLIENTES`: la tira de logos de Inicio. Guarda el logo en `images/logos/`, en negro y con fondo transparente (en modo oscuro pasa solo a blanco), y escribe la ruta en `logo`, las medidas del archivo en `ancho` y `alto`, y la altura en pantalla en `visible`. Sin logo, se ve el nombre. Confirma con cada cliente que se puede usar su logo.
 
 ### Páginas de servicios (`herramientas/servicios.mjs`)
 Cada bloque es una página, con su título, sus textos en los dos idiomas y los proyectos que la acompañan. Escribe solo lo que se pueda respaldar con un trabajo. Las preguntas frecuentes están en `index.html`.
