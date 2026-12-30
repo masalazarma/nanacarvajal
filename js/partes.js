@@ -2,7 +2,8 @@
    PARTES COMPARTIDAS
    --------------------------------------------------------------------------
    Encabezado, menú, contacto y pie se escriben UNA sola vez acá y se insertan
-   en cada página con, por ejemplo:   <script>Partes.encabezado()</script>
+   en cada página con js/poner.js, por ejemplo:
+       <script src="js/poner.js" data-partes="encabezado"></script>
    Si cambia el correo, un enlace o el texto del pie, se cambia solo acá.
 
    Idiomas: el español va escrito normal y el inglés en el atributo data-en
