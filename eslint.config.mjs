@@ -28,7 +28,7 @@ export default [
         CONTACTO: "readonly", SERVICIOS: "readonly", CATEGORIAS: "readonly", // partes.js
         enlaceCorreo: "readonly", // partes.js
         Partes: "readonly", Idioma: "readonly", RAIZ: "readonly", BASE: "readonly", PAGINA: "readonly", // partes.js
-        PROYECTOS: "readonly", etiquetaFoto: "readonly", // proyectos.js
+        PROYECTOS: "readonly", etiquetaFoto: "readonly", tarjetaProyecto: "readonly", // proyectos.js
         $: "readonly", $$: "readonly", // comun.js
       },
     },
