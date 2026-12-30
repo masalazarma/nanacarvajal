@@ -97,20 +97,26 @@ $$(".aparece").forEach((el) => vigia.observe(el));
 
 
 /* 5. MOVIMIENTO ------------------------------------------------------------ */
-/* Duplica el contenido de las cintas para que el bucle de -50% no tenga cortes */
-$$("[data-cinta]").forEach((pista) => { pista.innerHTML += pista.innerHTML; });
+/* Duplica el contenido de las cintas para que el bucle de -50% no tenga cortes.
+   La copia es solo visual: los lectores de pantalla no la repiten */
+$$("[data-cinta]").forEach((pista) => {
+  pista.append(...[...pista.children].map((parte) => {
+    const copia = parte.cloneNode(true);
+    copia.setAttribute("aria-hidden", "true");
+    return copia;
+  }));
+});
 
-/* Botón de la cinta: detiene o reanuda las animaciones, y se recuerda */
-const pausa = $(".pausa");
-if (pausa) {
-  const marcar = () => pausa.setAttribute("aria-pressed", document.documentElement.classList.contains("en-pausa"));
-  marcar();
-  pausa.addEventListener("click", () => {
-    const pausado = document.documentElement.classList.toggle("en-pausa");
-    marcar();
-    try { localStorage.setItem("movimiento", pausado ? "pausado" : "activo"); } catch { /* sin guardar */ }
-  });
-}
+/* Botones de pausa (cinta y tira de logos): cualquiera detiene o reanuda todas
+   las animaciones, y se recuerda */
+const pausas = $$(".pausa, .tira__pausa");
+const marcarPausas = () => pausas.forEach((b) => b.setAttribute("aria-pressed", document.documentElement.classList.contains("en-pausa")));
+marcarPausas();
+pausas.forEach((boton) => boton.addEventListener("click", () => {
+  const pausado = document.documentElement.classList.toggle("en-pausa");
+  marcarPausas();
+  try { localStorage.setItem("movimiento", pausado ? "pausado" : "activo"); } catch { /* sin guardar */ }
+}));
 
 /* Videos: se reproducen solo mientras se ven, y cada uno tiene su botón.
    Si la persona lo pausa, o prefiere menos movimiento, no arranca solo */

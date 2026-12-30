@@ -1,7 +1,9 @@
 /* Los datos de js/partes.js: contacto, servicios, clientes y categorías */
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { datos, existe, leer, paginas } = require("../ayudas/sitio");
+const path = require("node:path");
+const { imageSizeFromFile } = require("image-size/fromFile");
+const { RAIZ, datos, existe, leer, paginas } = require("../ayudas/sitio");
 
 const { PROYECTOS, CATEGORIAS, SERVICIOS, CLIENTES, CONTACTO, enlaceCorreo } = datos();
 
@@ -20,8 +22,21 @@ test("cada categoría tiene proyectos, traducción y fotos que existen", () => {
   }
 });
 
-test("los logos de los clientes existen", () => {
-  for (const c of CLIENTES) if (c.logo) assert.ok(existe(c.logo), `No existe ${c.logo}`);
+test("los logos de los clientes existen y declaran sus medidas reales", async () => {
+  for (const c of CLIENTES.filter((x) => x.logo)) {
+    assert.ok(existe(c.logo), `No existe ${c.logo}`);
+    const { width, height } = await imageSizeFromFile(path.join(RAIZ, c.logo));
+    // Con otras medidas la tira saltaría al cargar
+    assert.deepEqual([c.ancho, c.alto], [width, height], c.nombre);
+    assert.ok(c.visible > 0, `Falta la altura en pantalla de ${c.nombre}`);
+  }
+});
+
+test("la tira de clientes se lee sin JavaScript y no repite logos", () => {
+  for (const pagina of ["index.html", "en/index.html"]) {
+    const [tira] = leer(pagina).match(/<div class="tira".*?<\/ul>/s);
+    for (const c of CLIENTES) assert.equal(tira.split(`alt="${c.nombre}"`).length - 1, 1, `${c.nombre} en ${pagina}`);
+  }
 });
 
 test("el contacto usa un correo válido y redes con https", () => {
