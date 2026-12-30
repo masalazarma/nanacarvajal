@@ -19,7 +19,8 @@ images/  videos/     fotos y videos, una carpeta por proyecto
 2. Al inicio de la lista `PROYECTOS` hay una **plantilla**. Cópiala, quita las marcas de comentario y complétala.
 3. En `foto("mi-proyecto/portada", 1200, 1200, "Descripción")` van la ruta sin `images/` ni `.jpg`, el ancho, el alto y la descripción.
 4. `categoria` decide en qué carpeta aparece: `branding`, `editorial`, `ilustracion`, `fotografia` o `montajes`.
-5. Cada línea entre corchetes dentro de `filas` es una fila de fotos. La primera foto es la portada.
+5. Cada línea entre corchetes dentro de `filas` es una fila de fotos. La primera foto es la portada. Para poner un texto entre filas, escribe `{ es: "Texto", en: "Text" },` en su propia línea.
+6. Los proyectos de Behance llevan sus fotos en el mismo orden de Behance. Los tres primeros de la lista son los destacados; las carpetas de Inicio se editan en `index.html`.
 
 Si los proyectos dejan de verse, casi siempre falta una coma o una comilla.
 

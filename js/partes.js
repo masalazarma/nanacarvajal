@@ -62,11 +62,11 @@ const CLIENTES = [
    "fondo" es el color de la carpeta y "fotos" las que asoman al pasar el mouse */
 const CATEGORIAS = [
   { id: "branding", es: "Branding", en: "Branding", fondo: "var(--lila)", fotos: ["rafael-pombo/metaverso-filbo", "alejandra-velez/radioteleton", "logysto/logysto-update"] },
-  { id: "editorial", es: "Editorial", en: "Editorial", fondo: "var(--mostaza)", fotos: ["mediaciones/edicion-25", "afiches/cuento-y-poesia", "aquelarre/afiche-1"] },
+  { id: "editorial", es: "Editorial", en: "Editorial", fondo: "var(--mostaza)", fotos: ["diagramacion/cuento-y-poesia", "mediaciones/edicion-25", "aquelarre/afiche-1"] },
   { id: "ilustracion", es: "Ilustración", en: "Illustration", fondo: "var(--agua)", fotos: ["ilustracion/mujer-y-gato", "aves/duotambo"] },
-  { id: "fotografia", es: "Fotografía", en: "Photography", fondo: "var(--coral)", fotos: ["retrato/flora-2", "arquitectura/escalera-roja", "alimentos/calabazas"] },
+  { id: "fotografia", es: "Fotografía", en: "Photography", fondo: "var(--coral)", fotos: ["fotografia/rostro-pintado-2", "arquitectura/escalera-roja", "alimentos/calabazas"] },
   { id: "montajes", es: "Montajes", en: "Installations", fondo: "var(--verde)", fotos: ["pajaros/grullas", "pajaros/mandalas", "inter-fas-c-es/sala"] },
-  { id: "todos", es: "Todos los trabajos", en: "All work", fondo: "var(--morado)", fotos: ["byoga/chimpance", "caricatura/setenta-mil-millones", "rafael-pombo/pombo-dinosaurio"] },
+  { id: "todos", es: "Todos los trabajos", en: "All work", fondo: "var(--morado)", fotos: ["rafael-pombo/pombo-dinosaurio", "caricatura/setenta-mil-millones", "diagramacion/jaime-garzon"] },
 ];
 
 /* Enlace que abre el correo del visitante con asunto y mensaje ya escritos */

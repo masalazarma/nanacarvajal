@@ -30,7 +30,7 @@ function dibujarGrilla(c) {
   $("#grilla").innerHTML = PROYECTOS
     .filter((p) => c === "todos" || p.categoria === c)
     .map((p, i) => {
-      const portada = p.filas[0][0];
+      const portada = p.filas.find(Array.isArray)[0]; // la primera fila de fotos, sin contar los textos
       const categoria = CATEGORIAS.find((x) => x.id === p.categoria);
       return `
       <a class="obra" href="proyecto.html?p=${p.id}">
