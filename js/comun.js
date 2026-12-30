@@ -118,6 +118,68 @@ pausas.forEach((boton) => boton.addEventListener("click", () => {
   try { localStorage.setItem("movimiento", pausado ? "pausado" : "activo"); } catch { /* sin guardar */ }
 }));
 
+/* La cinta y la tira de logos también se mueven a mano: con scroll horizontal,
+   arrastrando con el mouse o con el dedo. En vez de otro desplazamiento, se
+   adelanta o atrasa la misma animación: así sigue desde donde quedó */
+$$(".cinta, .tira").forEach((caja) => {
+  const pista = $("[data-cinta]", caja);
+  let dedo = null, x = 0, hora = 0, velocidad = 0, impulso = 0;
+
+  /* Mueve la pista esos píxeles. Responde false si no hay animación (menos movimiento) */
+  const mover = (pixeles) => {
+    const [animacion] = pista.getAnimations();
+    if (!animacion) return false;
+    const { duration } = animacion.effect.getComputedTiming();
+    const tiempo = animacion.currentTime - (pixeles / (pista.offsetWidth / 2)) * duration;
+    animacion.currentTime = ((tiempo % duration) + duration) % duration; // da la vuelta en los dos sentidos
+    return true;
+  };
+
+  caja.addEventListener("wheel", (e) => {
+    // Con Shift, algunos navegadores entregan la rueda vertical como horizontal y otros no
+    const dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX;
+    const vertical = Math.abs(e.deltaY) > Math.abs(e.deltaX) && !e.shiftKey;
+    if (!dx || vertical) return; // el scroll de la página pasa de largo
+    cancelAnimationFrame(impulso);
+    const escala = e.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : 1;
+    if (mover(-dx * escala)) e.preventDefault(); // y el navegador no vuelve a la página anterior
+  }, { passive: false });
+
+  caja.addEventListener("pointerdown", (e) => {
+    if (dedo !== null || e.button !== 0 || e.target.closest("button")) return;
+    cancelAnimationFrame(impulso);
+    [dedo, x, hora, velocidad] = [e.pointerId, e.clientX, e.timeStamp, 0];
+    caja.setPointerCapture(dedo);
+    caja.classList.add("arrastrando");
+  });
+  caja.addEventListener("pointermove", (e) => {
+    if (e.pointerId !== dedo) return;
+    const dx = e.clientX - x;
+    mover(dx);
+    velocidad = dx / Math.max(e.timeStamp - hora, 1);
+    [x, hora] = [e.clientX, e.timeStamp];
+  });
+  const soltar = (e) => {
+    if (e.pointerId !== dedo) return;
+    dedo = null;
+    caja.classList.remove("arrastrando");
+    if (e.type !== "pointerup" || e.timeStamp - hora > 80) return; // se soltó quieta
+    // Impulso: sigue un poco y se frena, como cualquier scroll con el dedo
+    let antes = performance.now();
+    const seguir = (ahora) => {
+      const ms = ahora - antes;
+      antes = ahora;
+      mover(velocidad * ms);
+      velocidad *= Math.exp(-ms / 250);
+      if (Math.abs(velocidad) > 0.02) impulso = requestAnimationFrame(seguir);
+    };
+    impulso = requestAnimationFrame(seguir);
+  };
+  caja.addEventListener("pointerup", soltar);
+  caja.addEventListener("pointercancel", soltar); // el dedo iba hacia arriba o abajo: es scroll de la página
+  caja.addEventListener("dragstart", (e) => e.preventDefault()); // que el mouse no se lleve la imagen
+});
+
 /* Videos: se reproducen solo mientras se ven, y cada uno tiene su botón.
    Si la persona lo pausa, o prefiere menos movimiento, no arranca solo */
 const vigiaVideos = new IntersectionObserver((entradas) => {

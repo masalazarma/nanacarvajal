@@ -461,6 +461,13 @@ h2 em, h3 em {
 .cinta__pista span::after { content: "✦"; color: var(--morado); font-size: .7rem; }
 /* Se detiene al pasar el mouse, para poder leerla */
 .cinta:hover .cinta__pista, .mini-cinta:hover div { animation-play-state: paused; }
+/* Se mueven a mano (ver comun.js). pan-y deja al dedo el scroll vertical de la página */
+.cinta, .js .tira { touch-action: pan-y pinch-zoom; user-select: none; }
+.arrastrando [data-cinta] { animation-play-state: paused; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .js :is(.cinta, .tira) { cursor: grab; }
+  .js .arrastrando { cursor: grabbing; }
+}
 @keyframes correr { to { transform: translateX(-50%); } }
 
 
