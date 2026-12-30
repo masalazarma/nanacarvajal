@@ -1,0 +1,9 @@
+---
+# VERSIÓN DEL SITIO: no hay que editar este archivo.
+# GitHub Pages lo procesa cada vez que se mezcla código en main y escribe
+# abajo la fecha y hora (UTC) de esa publicación. js/version.js la lee para saber si
+# el navegador tiene guardada una versión vieja.
+# Estas líneas entre guiones son instrucciones para GitHub: no se publican.
+layout: null
+---
+{{ site.time | date: "%Y-%m-%d %H:%M:%S" }}
