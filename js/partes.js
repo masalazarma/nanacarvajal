@@ -199,7 +199,7 @@ const Partes = {
             <h2 data-en="Let your brand <em>take off</em>">Hagamos despegar <em>tu marca</em></h2>
           </div>
           <div class="servicios__grilla">${tarjetas}</div>
-          <p class="servicios__mas"><a href="${BASE}servicios/fotografia.html" data-en="I also take photographs: portraits, food and architecture">También hago fotografía: retrato, alimentos y arquitectura</a></p>
+          <p class="servicios__mas"><a href="${BASE}servicios/fotografia.html" data-en="I also photograph portraits, food and architecture">También hago fotografía de retratos, alimentos y arquitectura</a></p>
           <div class="clientes">
             <span class="antetitulo" data-en="I've worked with">He trabajado con</span>
             <div class="tira"><div class="tira__pista" data-cinta><ul>${clientes}</ul></div></div>
