@@ -9,6 +9,8 @@ css/estilos.css      colores y diseño
 js/proyectos.js      los proyectos
 js/partes.js         contacto, servicios, clientes, menú y pie
 js/comun.js          idioma, menú, formulario y animaciones
+js/version.js        recarga sola la página cuando hay una versión nueva
+version.txt          fecha de publicación; la escribe GitHub, no se edita
 images/  videos/     fotos y videos, una carpeta por proyecto
 ```
 
@@ -65,6 +67,15 @@ Con [GitHub Desktop](https://desktop.github.com) se sube todo de una vez.
 3. En unos minutos el sitio queda en `https://masalazarma.github.io/nanacarvajal/`.
 
 Para que la imagen se vea al compartir el enlace, cambia en las cuatro páginas el valor de `og:image` por la dirección completa: `https://masalazarma.github.io/nanacarvajal/images/ilustracion/mujer-y-gato.jpg`.
+
+### Ver los cambios sin recargar a la fuerza
+Es automático: no hay que cambiar ningún número. Al mezclar código en `main`, GitHub escribe la fecha de publicación en `version.txt`. Al abrir una página, `js/version.js` la compara con la última que vio ese navegador y, si algún archivo guardado cambió, lo actualiza y recarga la página una vez.
+
+- La publicación tarda uno o dos minutos después de mezclar.
+- Para saber qué versión está en línea, abre `https://masalazarma.github.io/nanacarvajal/version.txt` (hora UTC, 5 horas más que en Colombia).
+- Una página que ya estaba abierta se actualiza al volver a cargarla o al pasar a otra.
+- Si creas una página nueva, copia en su `<head>` la línea `<script src="js/version.js"></script>`.
+- Depende de **Deploy from a branch** (sección C). Si algún día se agrega un archivo `.nojekyll`, `version.txt` deja de actualizarse.
 
 ## D) Dominio propio (opcional)
 1. Compra el dominio, por ejemplo `nanacarvajal.com`.
