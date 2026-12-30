@@ -134,3 +134,9 @@ Mientras el sitio esté en `github.io`, los buscadores no leen su `robots.txt`, 
 8. En Search Console agrega el dominio nuevo como otra propiedad y envía `sitemap.xml` de nuevo (sección D).
 
 GitHub redirige solo las direcciones antiguas al dominio nuevo.
+
+## F) Seguridad
+- **Rama `main`:** solo entra código por pull request, con las tres pruebas aprobadas. Mateo (`masalazarma`) mezcla directamente; un cambio que mezcle otra persona necesita antes su aprobación. El responsable está en `.github/CODEOWNERS` y las reglas en **Settings → Rules**.
+- **Código inyectado:** cada página lleva una política de seguridad (`Content-Security-Policy`) que solo deja ejecutar los archivos de `js/`. No escribas `<script>` con código dentro del HTML ni atributos como `onclick`: el navegador los bloquea.
+- **Servicios nuevos** (un video de YouTube, estadísticas, otras fuentes): agrega su dirección en `SEGURIDAD`, dentro de `herramientas/generar.mjs`, ejecuta el generador y copia la misma línea en `proyecto.html`. Las pruebas avisan si quedan distintas.
+- **Textos:** lo que venga de la dirección, del formulario o del navegador se muestra con `textContent`, nunca con `innerHTML`.
