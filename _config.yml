@@ -1,0 +1,11 @@
+# Configuración de GitHub Pages.
+# Archivos de desarrollo que no hacen parte del sitio publicado. No agregar aquí
+# version.txt: GitHub lo completa en cada publicación
+exclude:
+  - node_modules/
+  - tests/
+  - herramientas/
+  - package.json
+  - package-lock.json
+  - eslint.config.mjs
+  - playwright.config.js
