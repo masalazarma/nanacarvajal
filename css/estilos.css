@@ -752,6 +752,21 @@ h2 em, h3 em {
 .formulario__estado:empty { display: none; }
 .contacto__correo { display: inline-block; margin-top: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
 .formulario .boton { width: 100%; margin-top: 6px; font-size: 1.05rem; transform: rotate(-.5deg); }
+/* Mientras se envía: botón hundido, apagado y con un círculo que gira */
+.formulario .boton:disabled { background: var(--marron); color: var(--blanco); transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--contorno); cursor: progress; }
+.enviando .boton::before {
+  content: "";
+  width: 18px; height: 18px;
+  border: 2.5px solid rgba(255, 255, 255, .35);
+  border-top-color: var(--blanco);
+  border-radius: 50%;
+  animation: girar .8s linear infinite;
+}
+@keyframes girar { to { transform: rotate(1turn); } }
+/* Informa que algo está pasando: gira aunque la persona haya pausado los adornos */
+.en-pausa .enviando .boton::before { animation-play-state: running !important; }
+/* El botón ya dice "Enviando…"; el aviso queda solo para lectores de pantalla */
+.enviando .formulario__estado { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* Texto solo para lectores de pantalla */
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -1181,8 +1196,8 @@ body:has(.detalle) .arriba { left: auto; right: 24px; }
   background: var(--morado);
   pointer-events: none;
 }
-/* Se esconde sobre los botones que solo tienen un ícono, para no taparlo */
-body:has(:is(.tema, .pausa, .hamburguesa, .video button):hover) .punto { visibility: hidden; }
+/* Se esconde sobre los botones con ícono y el que está enviando, para no taparlos */
+body:has(:is(.tema, .pausa, .hamburguesa, .video button, .enviando .boton):hover) .punto { visibility: hidden; }
 @media (hover: none) { .punto { display: none; } }
 
 /* Aparición suave al entrar en pantalla.

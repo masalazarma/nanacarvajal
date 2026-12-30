@@ -146,6 +146,7 @@ $("#formulario")?.addEventListener("submit", async (e) => {
   const en = Idioma.actual === "en";
   const estado = $("#f-estado");
   const enviar = $("button[type=submit]", e.target);
+  if (enviar.disabled) return; // ya hay un mensaje en camino
   const nombre = $("#f-nombre").value.trim();
   const correo = $("#f-correo").value.trim();
   const tipo = $("#f-tipo").selectedOptions[0].textContent.trim();
@@ -159,11 +160,18 @@ $("#formulario")?.addEventListener("submit", async (e) => {
       : `Se abrirá tu correo. Si no pasa nada, escribe a ${CONTACTO.correo}`;
     return;
   }
-  enviar.disabled = true; // evita mandar el mismo mensaje dos veces
-  estado.textContent = en ? "Sending…" : "Enviando…";
+  // El botón queda bloqueado y cargando hasta que Formspree responda: así un doble
+  // clic no manda el mensaje dos veces. Sin respuesta en 30 segundos, se da por fallido
+  const textoBoton = enviar.textContent;
+  const limite = new AbortController();
+  const reloj = setTimeout(() => limite.abort(), 30_000);
+  enviar.disabled = true;
+  enviar.textContent = estado.textContent = en ? "Sending…" : "Enviando…";
+  e.target.classList.add("enviando");
   try {
     const r = await fetch(`https://formspree.io/f/${CONTACTO.formspree}`, {
       method: "POST",
+      signal: limite.signal,
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({ _subject: asunto, nombre, email: correo, servicio: tipo, mensaje: idea, _gotcha: e.target.elements._gotcha.value }),
     });
@@ -173,6 +181,9 @@ $("#formulario")?.addEventListener("submit", async (e) => {
   } catch {
     estado.textContent = en ? `It couldn't be sent. Write to ${CONTACTO.correo}` : `No se pudo enviar. Escribe a ${CONTACTO.correo}`;
   } finally {
+    clearTimeout(reloj);
+    e.target.classList.remove("enviando");
+    enviar.textContent = textoBoton;
     enviar.disabled = false;
   }
 });
