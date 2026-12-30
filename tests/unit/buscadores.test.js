@@ -68,3 +68,8 @@ test("los datos estructurados no inventan dirección, teléfono ni reseñas", ()
     assert.doesNotMatch(json, /streetAddress|postalCode|telephone|priceRange|aggregateRating|"review"/, p);
   }
 });
+
+test("Inicio lleva el código que verifica el sitio en Google", () => {
+  // Google lo revisa cada cierto tiempo: si se quita, se pierde el acceso a Search Console
+  for (const p of ["index.html", "en/index.html"]) assert.match(leer(p), /<meta name="google-site-verification" content="[\w-]{43}">/, p);
+});

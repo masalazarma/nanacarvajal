@@ -24,7 +24,7 @@ const SITIO = "https://masalazarma.github.io/nanacarvajal/";
 
 /* Códigos que dan Google Search Console y Bing Webmaster Tools para comprobar
    que el sitio es de Diana. Va solo el código, no la etiqueta completa */
-const VERIFICACION = { google: "", bing: "" };
+const VERIFICACION = { google: "8t7A0Z9kJcRq-lCej6BMbpx07gEyyp24C6bloqbNnVU", bing: "" };
 
 /* --- Datos: se leen de los mismos archivos que usa el navegador --- */
 process.chdir(new URL("..", import.meta.url).pathname);
