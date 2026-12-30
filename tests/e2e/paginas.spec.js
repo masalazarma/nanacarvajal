@@ -29,7 +29,7 @@ for (const ruta of rutas) {
   });
 }
 
-for (const ruta of ["index.html", "proyectos.html", "sobre-mi.html", rutaProyecto("diagramacion"), "en/index.html", "404.html"]) {
+for (const ruta of ["index.html", "proyectos.html", "sobre-mi.html", rutaProyecto("diagramacion"), "servicios/ilustracion.html", "en/index.html", "404.html"]) {
   test(`${ruta} es accesible`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(ruta);

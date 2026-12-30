@@ -1,7 +1,7 @@
 /* ==========================================================================
    PÁGINA PROYECTOS (proyectos.html)
    Dibuja las carpetas por categoría y la grilla filtrable.
-   Usa CATEGORIAS e Idioma (partes.js), PROYECTOS y etiquetaFoto (proyectos.js) y $ (comun.js).
+   Usa CATEGORIAS e Idioma (partes.js), PROYECTOS y tarjetaProyecto (proyectos.js) y $ (comun.js).
    ========================================================================== */
 
 /* Categoría que pide la dirección (?c=...). null = mostrar las carpetas */
@@ -29,17 +29,7 @@ function dibujarGrilla(c) {
 
   $("#grilla").innerHTML = PROYECTOS
     .filter((p) => c === "todos" || p.categoria === c)
-    .map((p, i) => {
-      const portada = p.filas.find(Array.isArray)[0]; // la primera fila de fotos, sin contar los textos
-      const categoria = CATEGORIAS.find((x) => x.id === p.categoria);
-      return `
-      <a class="obra" href="${BASE}proyectos/${p.id}.html">
-        <div class="obra__imagen">${etiquetaFoto(portada, { raiz: RAIZ, idioma: Idioma.actual, sizes: "(max-width: 640px) 100vw, (max-width: 980px) 50vw, 36vw", extra: i > 1 ? 'loading="lazy"' : "" })}</div>
-        <small>${Idioma.t(categoria)}</small>
-        <h3>${Idioma.t(p.titulo)}</h3>
-        <p>${Idioma.t(p.resumen)}</p>
-      </a>`;
-    }).join("");
+    .map((p, i) => tarjetaProyecto(p, i > 1)).join("");
 }
 
 /* Muestra la vista que corresponde a la dirección actual */

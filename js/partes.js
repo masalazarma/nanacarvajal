@@ -1,10 +1,11 @@
 /* ==========================================================================
    PARTES COMPARTIDAS
    --------------------------------------------------------------------------
-   Encabezado, menú, contacto y pie se escriben UNA sola vez acá y se insertan
-   en cada página con js/poner.js, por ejemplo:
-       <script src="js/poner.js" data-partes="encabezado"></script>
-   Si cambia el correo, un enlace o el texto del pie, se cambia solo acá.
+   Encabezado, menú, contacto y pie se escriben UNA sola vez acá.
+   herramientas/generar.mjs los copia en el HTML de cada página, para que
+   también los lean los buscadores y las IA que no ejecutan JavaScript.
+   Si cambia el correo, un enlace o el texto del pie, se cambia solo acá y se
+   ejecuta el generador.
 
    Idiomas: el español va escrito normal y el inglés en el atributo data-en
    (data-en-alt, data-en-aria-label y data-en-placeholder para esos atributos).
@@ -26,15 +27,6 @@ const Idioma = {
 
   /* Elige el texto de un objeto { es, en } */
   t(texto) { return typeof texto === "string" ? texto : texto[this.actual]; },
-
-  /* En las páginas en inglés, cambia lo que tenga data-en dentro de "raiz" */
-  aplicar(raiz) {
-    if (this.actual !== "en") return;
-    raiz.querySelectorAll("[data-en]").forEach((el) => { el.innerHTML = el.dataset.en; });
-    ["alt", "aria-label", "placeholder"].forEach((atributo) => {
-      raiz.querySelectorAll(`[data-en-${atributo}]`).forEach((el) => el.setAttribute(atributo, el.getAttribute(`data-en-${atributo}`)));
-    });
-  },
 };
 
 /* --- Datos de contacto de Diana. El teléfono NO se publica: se contacta por correo ---
@@ -50,18 +42,19 @@ const CONTACTO = {
 };
 
 /* --- Servicios (fuente: su tarifario). Sin precios: cada tarjeta lleva a cotizar.
-   También llenan la lista desplegable del formulario --- */
+   También llenan la lista desplegable del formulario.
+   pagina: su página propia, escrita en herramientas/servicios.mjs --- */
 const SERVICIOS = [
-  { fondo: "var(--lila)", es: "Identidad corporativa", en: "Brand identity",
+  { fondo: "var(--lila)", pagina: "identidad-corporativa", es: "Identidad corporativa", en: "Brand identity",
     texto: { es: "Marcas con intención, coherentes y fáciles de recordar.", en: "Purposeful, consistent brands that are easy to remember." },
     incluye: { es: ["Logo y manual de marca", "Paleta de colores y tipografías", "Tarjetas y membretes", "Presentaciones corporativas"], en: ["Logo and brand guidelines", "Colour palette and typefaces", "Business cards and letterheads", "Corporate presentations"] } },
-  { fondo: "var(--mostaza)", es: "Ilustración", en: "Illustration",
+  { fondo: "var(--mostaza)", pagina: "ilustracion", es: "Ilustración", en: "Illustration",
     texto: { es: "Dibujos a la medida que cuentan tu idea.", en: "Custom drawings that tell your idea." },
     incluye: { es: ["Personajes y avatares", "Ilustración vectorial y fondos", "Infografías ilustradas", "Caricaturas personalizadas"], en: ["Characters and avatars", "Vector illustration and backgrounds", "Illustrated infographics", "Custom caricatures"] } },
-  { fondo: "var(--agua)", es: "Impresos y editorial", en: "Print and editorial",
+  { fondo: "var(--agua)", pagina: "diseno-editorial", es: "Impresos y editorial", en: "Print and editorial",
     texto: { es: "Del diseño de la página a los archivos para imprenta.", en: "From page design to print-ready files." },
     incluye: { es: ["Libros, revistas y periódicos", "Afiches, flyers e invitaciones", "Folletos y brochures", "Empaques con mockup"], en: ["Books, magazines and newspapers", "Posters, flyers and invitations", "Leaflets and brochures", "Packaging with mockup"] } },
-  { fondo: "var(--agua)", es: "Redes sociales", en: "Social media",
+  { fondo: "var(--agua)", pagina: "redes-sociales", es: "Redes sociales", en: "Social media",
     texto: { es: "Contenido visual coherente con tu marca.", en: "Visual content that matches your brand." },
     incluye: { es: ["Plan y parrilla de contenidos", "Diseño de grid", "Posts y carruseles", "Plantillas para podcast y transmisiones"], en: ["Content plan and calendar", "Grid design", "Posts and carousels", "Podcast and streaming templates"] } },
   { fondo: "var(--lila)", es: "Merch y publicidad exterior", en: "Merch and outdoor ads",
@@ -70,6 +63,12 @@ const SERVICIOS = [
   { fondo: "var(--mostaza)", es: "Copywriting", en: "Copywriting",
     texto: { es: "Textos con la voz de tu marca.", en: "Words in your brand's voice." },
     incluye: { es: ["Copy para redes y anuncios", "Email marketing y landing pages", "Storytelling de marca", "Guía de tono de voz"], en: ["Social and ad copy", "Email marketing and landing pages", "Brand storytelling", "Tone of voice guide"] } },
+];
+
+/* Servicios con página propia, para el pie. La fotografía no está en el tarifario */
+const PAGINAS_SERVICIO = [
+  ...SERVICIOS.filter((s) => s.pagina),
+  { pagina: "fotografia", es: "Fotografía", en: "Photography" },
 ];
 
 /* --- Clientes. Para mostrar un logo: guardarlo en images/logos/ y escribir la
@@ -119,16 +118,8 @@ const TEMA_INICIAL = "claro";
 /* Quien pausó las animaciones las encuentra pausadas en todas las páginas */
 try { if (localStorage.getItem("movimiento") === "pausado") document.documentElement.classList.add("en-pausa"); } catch { /* navegador sin memoria */ }
 
+/* Cada función devuelve el HTML de una parte, en español y con su inglés en data-en */
 const Partes = {
-  /* Inserta el HTML, ya en el idioma de la página, justo donde está la
-     etiqueta <script> que llamó */
-  _poner(html) {
-    const plantilla = document.createElement("template");
-    plantilla.innerHTML = html;
-    Idioma.aplicar(plantilla.content);
-    document.currentScript.before(plantilla.content);
-  },
-
   /* Logo: etiquetas inclinadas "NANA" + "CARVAJAL". Lleva a Inicio */
   logo: `<a class="logo" href="${BASE}index.html" aria-label="Nana Carvajal, inicio" data-en-aria-label="Nana Carvajal, home"><span>Nana</span> <span>Carvajal</span></a>`,
 
@@ -160,13 +151,13 @@ const Partes = {
 
   /* Banner azul. Solo en Inicio y Proyectos */
   banner() {
-    this._poner(`<div class="banner"><i></i><span data-en="✦ Taking on projects for 2027 ✦">✦ Aceptando proyectos para 2027 ✦</span></div>`);
+    return `<div class="banner"><i></i><span data-en="✦ Taking on projects for 2027 ✦">✦ Aceptando proyectos para 2027 ✦</span></div>`;
   },
 
   /* Barra fija, igual en todas las páginas. En celular, #menu es un panel que se
      abre debajo de la barra con el botón .hamburguesa (ver comun.js) */
   encabezado() {
-    this._poner(`
+    return `
       <a class="saltar" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
       <header class="encabezado" id="encabezado">
         <div class="encabezado__interior">
@@ -181,7 +172,7 @@ const Partes = {
             <span></span><span></span><span></span>
           </button>
         </div>
-      </header>`);
+      </header>`;
   },
 
   /* Servicios (sin precios) y clientes. Solo en Inicio */
@@ -189,7 +180,7 @@ const Partes = {
     const tarjetas = SERVICIOS.map((s, i) => `
       <article class="servicio aparece" style="--n:${i % 3};--fondo:${s.fondo}">
         <span class="servicio__numero" aria-hidden="true">0${i + 1}</span>
-        <h3 data-en="${s.en}">${s.es}</h3>
+        <h3>${s.pagina ? `<a href="${BASE}servicios/${s.pagina}.html" data-en="${s.en}">${s.es}</a>` : `<span data-en="${s.en}">${s.es}</span>`}</h3>
         <p data-en="${s.texto.en}">${s.texto.es}</p>
         <ul>${s.incluye.es.map((x, k) => `<li data-en="${s.incluye.en[k]}">${x}</li>`).join("")}</ul>
         <!-- data-cotizar: deja elegido este servicio en el formulario (ver comun.js) -->
@@ -197,7 +188,7 @@ const Partes = {
       </article>`).join("");
     const clientes = CLIENTES.map((c) =>
       `<li style="--fondo:${c.fondo || "var(--blanco)"}">${c.logo ? `<img src="${RAIZ}${c.logo}" alt="${c.nombre}" loading="lazy">` : c.nombre}</li>`).join("");
-    this._poner(`
+    return `
       <section class="servicios" id="servicios">
         <div class="contenedor">
           <div class="servicios__intro">
@@ -205,19 +196,20 @@ const Partes = {
             <h2 data-en="Let your brand <em>take off</em>">Hagamos despegar <em>tu marca</em></h2>
           </div>
           <div class="servicios__grilla">${tarjetas}</div>
+          <p class="servicios__mas"><a href="${BASE}servicios/fotografia.html" data-en="I also take photographs: portraits, food and architecture">También hago fotografía: retrato, alimentos y arquitectura</a></p>
           <div class="clientes">
             <span class="antetitulo" data-en="I've worked with">He trabajado con</span>
             <ul>${clientes}</ul>
           </div>
         </div>
-      </section>`);
+      </section>`;
   },
 
   /* Categorías gigantes + tarjeta con formulario */
   cierre() {
     const lista = CATEGORIAS.map((c, i) =>
       `<a href="${BASE}proyectos.html?c=${c.id}"><sup>0${i + 1}</sup><span data-en="${c.en}">${c.es}</span></a>`).join("");
-    this._poner(`
+    return `
       <section class="cierre">
         <nav class="categorias" id="categorias" aria-label="Categorías" data-en-aria-label="Categories">${lista}</nav>
         <div class="contacto aparece" id="contacto">
@@ -230,7 +222,7 @@ const Partes = {
           <!-- Al enviar: Formspree si hay ID en CONTACTO; si no, abre el correo (ver comun.js) -->
           <form class="formulario" id="formulario" ${CONTACTO.formspree ? `action="https://formspree.io/f/${CONTACTO.formspree}" method="post"` : ""}>
             <label class="oculto" for="f-nombre" data-en="Your name">Tu nombre</label>
-            <input id="f-nombre" name="nombre" autocomplete="name" required placeholder="Tu nombre" data-en-placeholder="Your name">
+            <input id="f-nombre" type="text" name="nombre" autocomplete="name" required placeholder="Tu nombre" data-en-placeholder="Your name">
             <label class="oculto" for="f-correo" data-en="Your email">Tu correo</label>
             <input id="f-correo" name="email" type="email" spellcheck="false" autocomplete="email" required placeholder="Tu correo" data-en-placeholder="Your email">
             <label class="oculto" for="f-tipo" data-en="Project type">Tipo de proyecto</label>
@@ -243,12 +235,12 @@ const Partes = {
             <label class="oculto" for="f-mensaje" data-en="Your idea">Tu idea</label>
             <textarea id="f-mensaje" name="mensaje" rows="2" placeholder="Cuéntame en una línea qué tienes en mente" data-en-placeholder="Tell me in one line what you have in mind"></textarea>
             <!-- Trampa para robots: las personas no la ven y Formspree descarta lo que la llene -->
-            <input class="oculto" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input class="oculto" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
             <button class="boton boton--lleno" type="submit" data-en="Send">Enviar</button>
             <p class="formulario__estado" id="f-estado" role="status"></p>
           </form>
         </div>
-      </section>`);
+      </section>`;
   },
 
   /* Pie: columnas, nombre gigante con stickers y redes */
@@ -259,7 +251,7 @@ const Partes = {
       ["Fotografía", "Photo", 36, 14, 9, 8, "--coral", "--marron"],
       ["Disponible para 2027", "Available for 2027", 52, 58, 11.5, -6, "--mostaza", "--marron"],
       ["Branding", "Branding", 66, 14, 9, -8, "--blanco", "--marron"],
-      ["Ilustración y caricatura", "Illustration & cartoons", 83, 42, 11, 12, "--petroleo-oscuro", "--blanco"],
+      ["Ilustración y caricatura", "Illustration &amp; cartoons", 83, 42, 11, 12, "--petroleo-oscuro", "--blanco"],
     ].map(([es, en, x, y, w, r, f, l]) => `
       <div class="sticker" data-giro="${r}" style="--x:${x}%;--y:${y}%;--w:${w};--fondo:var(${f});--letra:var(${l})">
         <svg viewBox="-50 -50 100 100" aria-hidden="true"><path class="ondas"/></svg><span data-en="${en}">${es}</span>
@@ -272,19 +264,23 @@ const Partes = {
         <svg viewBox="0 0 24 24"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>
       </div>`).join("");
 
-    this._poner(`
+    return `
       <footer class="pie">
         <div class="contenedor">
           <div class="pie__columnas">
-            <div><h4 data-en="Navigation">Navegación</h4>${this.enlace("index.html", "Inicio", "Home")}${this.enlaces()}</div>
+            <div><h3 data-en="Navigation">Navegación</h3>${this.enlace("index.html", "Inicio", "Home")}${this.enlaces()}</div>
             <div>
-              <h4 data-en="Let's connect">Conectemos</h4>
+              <h3 data-en="Services">Servicios</h3>
+              ${PAGINAS_SERVICIO.map((s) => this.enlace(`servicios/${s.pagina}.html`, s.es, s.en)).join("")}
+            </div>
+            <div>
+              <h3 data-en="Let's connect">Conectemos</h3>
               <a href="${CONTACTO.linkedin}" target="_blank" rel="noopener">LinkedIn</a>
               <a href="${CONTACTO.behance}" target="_blank" rel="noopener">Behance</a>
               <a href="mailto:${CONTACTO.correo}" data-en="Email">Correo</a>
             </div>
             <div>
-              <h4 data-en="Availability">Disponibilidad</h4>
+              <h3 data-en="Availability">Disponibilidad</h3>
               <p data-en="Visual designer. Available for new work in 2027.">Diseñadora visual. Disponible para trabajos nuevos en 2027.</p>
               <p>Manizales, Colombia</p>
             </div>
@@ -294,7 +290,7 @@ const Partes = {
             ${stickers}${estrellas}
           </div>
           <div class="pie__legal">
-            <span>© ${new Date().getFullYear()} Nana Carvajal. <span data-en="All rights reserved.">Todos los derechos reservados.</span></span>
+            <span>© Nana Carvajal. <span data-en="All rights reserved.">Todos los derechos reservados.</span></span>
             <span data-en="Made in Colombia">Hecho en Colombia</span>
           </div>
         </div>
@@ -305,6 +301,6 @@ const Partes = {
         </div>
       </footer>
       <button class="arriba" id="arriba" type="button" aria-label="Volver arriba" data-en-aria-label="Back to top">↑</button>
-      <div class="punto" id="punto" aria-hidden="true"></div>`);
+      <div class="punto" id="punto" aria-hidden="true"></div>`;
   },
 };
