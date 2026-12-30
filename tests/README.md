@@ -1,0 +1,35 @@
+# Pruebas y linter
+
+El sitio publicado no necesita nada de esto. Sirve para revisar los cambios antes de mezclarlos.
+
+GitHub ejecuta tres verificaciones en cada pull request (`.github/workflows/pruebas.yml`):
+
+| Verificación | Qué revisa |
+|---|---|
+| **Linter** | Errores y malas prácticas en el JavaScript, el CSS y el HTML |
+| **Pruebas unitarias** | Que los proyectos tengan sus textos en los dos idiomas, que las fotos existan y no se repitan entre proyectos, que los enlaces sirvan y que no se publiquen teléfonos ni precios |
+| **Pruebas E2E** | El sitio en un navegador real, en computador y celular: todas las páginas, idioma, modo oscuro, menú, categorías, galerías y formulario |
+
+El formulario se prueba con un Formspree simulado: nunca se envía un mensaje real.
+
+## Ejecutarlas en el computador
+
+Necesitas [Node.js](https://nodejs.org) 22 o más nuevo. La primera vez:
+
+```
+npm ci
+npx playwright install chromium
+```
+
+Después:
+
+```
+npm run lint        linter
+npm run test:unit   pruebas unitarias
+npm run test:e2e    pruebas E2E
+npm test            todas las pruebas
+```
+
+## Si una verificación falla en GitHub
+
+Abre **Details** junto a la verificación en rojo: el mensaje dice qué archivo o texto falta. Si falló una prueba E2E, al final de la página de la ejecución se descarga `reporte-e2e`, con el detalle de cada paso.

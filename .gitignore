@@ -1,0 +1,9 @@
+# Herramientas de desarrollo: se instalan con "npm ci"
+node_modules/
+
+# Resultados de las pruebas
+test-results/
+playwright-report/
+
+# Archivos del sistema en Mac
+.DS_Store
