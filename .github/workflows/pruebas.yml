@@ -1,0 +1,83 @@
+# Revisa cada pull request antes de mezclarlo a main.
+# Los nombres (name) de los tres trabajos son los que se exigen en la protección
+# de la rama: si se cambian aquí, hay que cambiarlos también en GitHub.
+name: Pruebas
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Solo lectura: nada de lo que corre aquí puede modificar el repositorio
+permissions:
+  contents: read
+
+# Un cambio nuevo en el mismo PR cancela la revisión anterior
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
+
+# Las acciones van fijadas a un commit exacto, para que nadie pueda cambiarlas por debajo
+jobs:
+  linter:
+    name: Linter
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run lint
+      # Las páginas generadas deben estar al día con los datos de js/
+      - name: Páginas generadas al día
+        if: hashFiles('herramientas/generar.mjs') != ''
+        run: |
+          node herramientas/generar.mjs
+          git add --all
+          git diff --cached --exit-code --stat || {
+            echo "::error::Ejecuta «node herramientas/generar.mjs» y sube los archivos que cambien."
+            exit 1
+          }
+
+  unitarias:
+    name: Pruebas unitarias
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run test:unit
+
+  e2e:
+    name: Pruebas E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      # Si algo falla, el reporte queda para descargar en la página de la ejecución
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: reporte-e2e
+          path: playwright-report/
+          retention-days: 7
