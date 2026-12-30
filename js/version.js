@@ -20,11 +20,13 @@
 
   // La dirección sin el #ancla: es lo que identifica a cada página en el caché
   const estaPagina = location.href.split("#")[0];
+  // version.txt está en la carpeta principal, un nivel arriba de este archivo
+  const archivoVersion = new URL("../version.txt", document.currentScript.src);
   const CLAVE = "versiones"; // nombre con el que se recuerda en el navegador
 
   /* Versión publicada. "no-store" impide que esta respuesta salga del caché */
   async function versionPublicada() {
-    const r = await fetch("version.txt", { cache: "no-store" });
+    const r = await fetch(archivoVersion, { cache: "no-store" });
     const texto = (await r.text()).trim();
     // Solo vale una fecha: descarta errores y el archivo sin procesar por GitHub
     return r.ok && /^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(texto) ? texto : null;

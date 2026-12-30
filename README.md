@@ -1,37 +1,71 @@
 # Portafolio de Nana Carvajal
 
-Sitio en HTML, CSS y JavaScript puro. No hay que instalar nada: abre `index.html` con doble clic.
+Sitio en HTML, CSS y JavaScript puro, en español e inglés. Para verlo no hay que instalar nada: abre `index.html` con doble clic.
 Para editar sirve cualquier editor de texto, por ejemplo [Visual Studio Code](https://code.visualstudio.com/). Guarda y recarga la página.
 
 ```
-index.html, proyectos.html, proyecto.html, sobre-mi.html   páginas
-css/estilos.css      colores y diseño
-js/proyectos.js      los proyectos
-js/partes.js         contacto, servicios, clientes, menú y pie
-js/comun.js          idioma, menú, formulario y animaciones
-js/version.js        recarga sola la página cuando hay una versión nueva
-version.txt          fecha de publicación; la escribe GitHub, no se edita
-images/  videos/     fotos y videos, una carpeta por proyecto
+Se editan a mano
+  index.html, proyectos.html, sobre-mi.html   páginas, con sus dos idiomas juntos
+  css/estilos.css      colores y diseño
+  js/proyectos.js      los proyectos
+  js/partes.js         contacto, servicios, clientes, menú y pie
+  js/comun.js          menú, formulario y animaciones
+  js/version.js        recarga sola la página cuando hay una versión nueva
+  images/  videos/     fotos y videos, una carpeta por proyecto
+
+Los crea el generador (no se editan: se pierde el cambio)
+  proyectos/           una página por proyecto
+  en/                  todo el sitio en inglés
+  404.html             página de error
+  sitemap.xml, robots.txt   para los buscadores
+  images/web/          copias livianas de las fotos
+
+herramientas/          los programas que crean lo anterior
+proyecto.html          lleva los enlaces antiguos a la página nueva de cada proyecto
+version.txt            fecha de publicación; la escribe GitHub, no se edita
 ```
+
+### Después de editar
+Con [Node](https://nodejs.org) instalado, abre una terminal en esta carpeta y ejecuta:
+
+```bash
+node herramientas/generar.mjs
+```
+
+Hazlo siempre que cambies un proyecto, un texto de las páginas, el correo o las redes. Sin este paso, las páginas de proyectos y las de inglés quedan con el contenido anterior.
 
 ## A) Cómo editar
 
 ### Agregar un proyecto (`js/proyectos.js`)
 1. Crea una carpeta en `images/`, por ejemplo `images/mi-proyecto/`, y guarda ahí las fotos en **JPG**. Usa nombres sin espacios ni tildes. Con unos 1600 px de ancho es suficiente.
 2. Al inicio de la lista `PROYECTOS` hay una **plantilla**. Cópiala, quita las marcas de comentario y complétala.
-3. En `foto("mi-proyecto/portada", 1200, 1200, "Descripción")` van la ruta sin `images/` ni `.jpg`, el ancho, el alto y la descripción.
+3. En `foto("mi-proyecto/portada", 1200, 1200, "Descripción", "Description")` van la ruta sin `images/` ni `.jpg`, el ancho, el alto y la descripción en español y en inglés.
 4. `categoria` decide en qué carpeta aparece: `branding`, `editorial`, `ilustracion`, `fotografia` o `montajes`.
-5. Cada línea entre corchetes dentro de `filas` es una fila de fotos. La primera foto es la portada. Para poner un texto entre filas, escribe `{ es: "Texto", en: "Text" },` en su propia línea.
+5. Cada línea entre corchetes dentro de `filas` es una fila de fotos. La primera foto es la portada, también al compartir el enlace. Para poner un texto entre filas, escribe `{ es: "Texto", en: "Text" },` en su propia línea.
 6. Los proyectos de Behance llevan sus fotos en el mismo orden de Behance. Los tres primeros de la lista son los destacados; las carpetas de Inicio se editan en `index.html`.
+7. Si el proyecto tiene galería en Behance, escribe su dirección en `behance: { url: "..." }`. Sin ese dato, el botón lleva al portafolio general.
+8. Crea las copias livianas de las fotos y las páginas del proyecto:
+
+```bash
+npm install && npx playwright install chromium
+```
+
+```bash
+node herramientas/imagenes.mjs && node herramientas/generar.mjs
+```
+
+El primer comando solo hace falta la primera vez. Repite el segundo cuando agregues o cambies fotos.
 
 Si los proyectos dejan de verse, casi siempre falta una coma o una comilla.
 
 ### Textos
-Cada texto lleva sus dos idiomas juntos: español entre las etiquetas e inglés en `data-en`.
+Cada texto lleva sus dos idiomas juntos: español entre las etiquetas e inglés en `data-en`. Las páginas de la carpeta `en/` salen de ahí.
 
 ```html
 <h2 data-en="Services">Servicios</h2>
 ```
+
+El título y la descripción que muestra Google están en `PAGINAS`, dentro de `herramientas/generar.mjs`.
 
 ### Contacto, servicios y clientes (`js/partes.js`)
 - `CONTACTO`: correo y redes. El teléfono no se publica.
@@ -46,11 +80,10 @@ El visitante lo cambia con el botón de luna o sol, y el navegador recuerda su e
 - Sus colores están en `css/estilos.css`, en el bloque `[data-tema="oscuro"]`.
 - El modo con el que abre el sitio está en `js/partes.js`: `TEMA_INICIAL` puede ser `"claro"`, `"oscuro"` o `"sistema"` (el del dispositivo del visitante).
 
-### Formulario (opcional)
-Sin configurar, abre el correo del visitante con el mensaje listo. Para recibir los mensajes directamente:
-1. Crea una cuenta en [formspree.io](https://formspree.io) con el correo de contacto y crea un formulario.
-2. Copia su ID (lo que va después de `/f/`) y pégalo en `formspree: ""`, dentro de `CONTACTO`.
-3. Publica y envía un mensaje de prueba.
+### Formulario
+Los mensajes llegan por [Formspree](https://formspree.io) al correo de esa cuenta. El ID del formulario (lo que va después de `/f/`) está en `CONTACTO.formspree`, en `js/partes.js`. Si se deja vacío, el formulario abre el correo del visitante con el mensaje listo.
+
+Después de cambiar el ID, publica y envía un mensaje de prueba.
 
 ## B) Subir a GitHub
 1. Crea una cuenta en [github.com](https://github.com).
@@ -66,19 +99,38 @@ Con [GitHub Desktop](https://desktop.github.com) se sube todo de una vez.
 2. En **Source** elige **Deploy from a branch**, rama **main**, carpeta **/ (root)**, y pulsa **Save**.
 3. En unos minutos el sitio queda en `https://masalazarma.github.io/nanacarvajal/`.
 
-Para que la imagen se vea al compartir el enlace, cambia en las cuatro páginas el valor de `og:image` por la dirección completa: `https://masalazarma.github.io/nanacarvajal/images/ilustracion/mujer-y-gato.jpg`.
-
 ### Ver los cambios sin recargar a la fuerza
 Es automático: no hay que cambiar ningún número. Al mezclar código en `main`, GitHub escribe la fecha de publicación en `version.txt`. Al abrir una página, `js/version.js` la compara con la última que vio ese navegador y, si algún archivo guardado cambió, lo actualiza y recarga la página una vez.
 
 - La publicación tarda uno o dos minutos después de mezclar.
 - Para saber qué versión está en línea, abre `https://masalazarma.github.io/nanacarvajal/version.txt` (hora UTC, 5 horas más que en Colombia).
 - Una página que ya estaba abierta se actualiza al volver a cargarla o al pasar a otra.
-- Si creas una página nueva, copia en su `<head>` la línea `<script src="js/version.js"></script>`.
 - Depende de **Deploy from a branch** (sección C). Si algún día se agrega un archivo `.nojekyll`, `version.txt` deja de actualizarse.
 
-## D) Dominio propio (opcional)
+## D) Aparecer en Google
+`sitemap.xml` es el mapa del sitio: la lista de todas las páginas en los dos idiomas. Google no lo encuentra solo mientras el sitio esté en `github.io`, así que hay que entregárselo:
+
+1. Entra a [Google Search Console](https://search.google.com/search-console) y agrega una propiedad de tipo **Prefijo de la URL** con `https://masalazarma.github.io/nanacarvajal/`.
+2. Para verificarla, elige **Etiqueta HTML**. Pega esa etiqueta en `herramientas/generar.mjs`, dentro de la función `cabeza`, debajo de `<meta charset="utf-8">`. Ejecuta el generador, publica y pulsa **Verificar**.
+3. En **Sitemaps** escribe `sitemap.xml` y envíalo.
+
+Google puede tardar días o semanas en mostrar las páginas.
+
+## E) Dominio propio
+Mientras el sitio esté en `github.io`, los buscadores no leen su `robots.txt`, porque solo miran el de la raíz del dominio. Con dominio propio sí lo leen, y ahí encuentran el mapa del sitio.
+
 1. Compra el dominio, por ejemplo `nanacarvajal.com`.
-2. En **Settings → Pages → Custom domain**, escríbelo y guarda.
-3. En el proveedor del dominio crea un registro **CNAME** de `www` hacia `masalazarma.github.io` y los registros **A** que indica la [guía de GitHub](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site).
+2. En el proveedor del dominio crea un registro **CNAME** de `www` hacia `masalazarma.github.io` y los registros **A** que indica la [guía de GitHub](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site).
+3. En **Settings → Pages → Custom domain**, escríbelo y guarda. GitHub crea un archivo `CNAME` en el repositorio: no lo borres. Si `main` está protegida y no lo puede crear, agrégalo en un pull request, con el dominio como único contenido.
 4. Cuando GitHub lo verifique, marca **Enforce HTTPS**.
+5. En `herramientas/generar.mjs` cambia la dirección de `SITIO`, terminada en `/`:
+
+   ```js
+   const SITIO = "https://nanacarvajal.com/";
+   ```
+
+6. Ejecuta `node herramientas/generar.mjs` y publica. Así se actualizan el mapa, `robots.txt`, la página de error y las direcciones que leen Google y las redes.
+7. Abre `https://nanacarvajal.com/robots.txt` y `https://nanacarvajal.com/sitemap.xml` para confirmar que muestran el dominio nuevo.
+8. En Search Console agrega el dominio nuevo como otra propiedad y envía `sitemap.xml` de nuevo (sección D).
+
+GitHub redirige solo las direcciones antiguas al dominio nuevo.

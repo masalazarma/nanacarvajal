@@ -27,8 +27,9 @@ export default [
         ...globals.browser,
         CONTACTO: "readonly", SERVICIOS: "readonly", CATEGORIAS: "readonly", // partes.js
         enlaceCorreo: "readonly", // partes.js
-        PROYECTOS: "readonly", // proyectos.js
-        Idioma: "readonly", $: "readonly", $$: "readonly", // comun.js
+        Partes: "readonly", Idioma: "readonly", RAIZ: "readonly", BASE: "readonly", PAGINA: "readonly", // partes.js
+        PROYECTOS: "readonly", etiquetaFoto: "readonly", // proyectos.js
+        $: "readonly", $$: "readonly", // comun.js
       },
     },
     rules: {
@@ -49,6 +50,6 @@ export default [
   {
     // Programas que corren en Node, fuera del sitio
     files: ["herramientas/**/*.mjs"],
-    languageOptions: { globals: globals.node },
+    languageOptions: { globals: { ...globals.node, ...globals.browser } }, // imagenes.mjs también corre código en el navegador
   },
 ];

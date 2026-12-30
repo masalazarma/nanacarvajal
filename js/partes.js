@@ -2,23 +2,50 @@
    PARTES COMPARTIDAS
    --------------------------------------------------------------------------
    Encabezado, menú, contacto y pie se escriben UNA sola vez acá y se insertan
-   en cada página con, por ejemplo:   <script>Partes.encabezado()</script>
+   en cada página con js/poner.js, por ejemplo:
+       <script src="js/poner.js" data-partes="encabezado"></script>
    Si cambia el correo, un enlace o el texto del pie, se cambia solo acá.
 
-   Idiomas: el español va escrito normal y el inglés en el atributo data-en.
-   Del cambio de idioma se encarga comun.js.
+   Idiomas: el español va escrito normal y el inglés en el atributo data-en
+   (data-en-alt, data-en-aria-label y data-en-placeholder para esos atributos).
+   Las páginas en inglés están en la carpeta en/ y usan estos mismos archivos.
    ========================================================================== */
 
 // Marca que hay JavaScript, para que el CSS pueda ocultar y animar elementos
 document.documentElement.classList.add("js");
 
+/* --- Dónde está esta página ---
+   data-raiz    camino hasta la carpeta principal (css, js, images)
+   data-base    camino hasta el inicio de este idioma (la principal o en/)
+   data-pagina  nombre de la página, igual en los dos idiomas */
+const { raiz: RAIZ = "", base: BASE = "", pagina: PAGINA = "index.html" } = document.documentElement.dataset;
+
+/* --- Idioma: lo define <html lang> de cada página --- */
+const Idioma = {
+  actual: document.documentElement.lang === "en" ? "en" : "es",
+
+  /* Elige el texto de un objeto { es, en } */
+  t(texto) { return typeof texto === "string" ? texto : texto[this.actual]; },
+
+  /* En las páginas en inglés, cambia lo que tenga data-en dentro de "raiz" */
+  aplicar(raiz) {
+    if (this.actual !== "en") return;
+    raiz.querySelectorAll("[data-en]").forEach((el) => { el.innerHTML = el.dataset.en; });
+    ["alt", "aria-label", "placeholder"].forEach((atributo) => {
+      raiz.querySelectorAll(`[data-en-${atributo}]`).forEach((el) => el.setAttribute(atributo, el.getAttribute(`data-en-${atributo}`)));
+    });
+  },
+};
+
 /* --- Datos de contacto de Diana. El teléfono NO se publica: se contacta por correo ---
    formspree: ID del formulario de formspree.io (lo que va después de /f/). Con
-   el ID, los mensajes llegan directo; vacío, se abre el correo del visitante. */
+   el ID, los mensajes llegan directo; vacío, se abre el correo del visitante.
+   portafolio: galería a la que llevan los proyectos sin una propia en Behance. */
 const CONTACTO = {
   correo: "diacarvajalgarcia@gmail.com",
-  formspree: "",
+  formspree: "xnpvwkwv",
   behance: "https://www.behance.net/nanacarvajal",
+  portafolio: "https://www.behance.net/gallery/203515431/Portafolio-grafico-",
   linkedin: "https://www.linkedin.com/in/nanacarvajal/",
 };
 
@@ -89,20 +116,27 @@ const TEMA_INICIAL = "claro";
   document.documentElement.dataset.tema = tema;
 })();
 
+/* Quien pausó las animaciones las encuentra pausadas en todas las páginas */
+try { if (localStorage.getItem("movimiento") === "pausado") document.documentElement.classList.add("en-pausa"); } catch { /* navegador sin memoria */ }
+
 const Partes = {
-  /* Inserta el HTML justo donde está la etiqueta <script> que llamó */
+  /* Inserta el HTML, ya en el idioma de la página, justo donde está la
+     etiqueta <script> que llamó */
   _poner(html) {
-    document.currentScript.insertAdjacentHTML("beforebegin", html);
+    const plantilla = document.createElement("template");
+    plantilla.innerHTML = html;
+    Idioma.aplicar(plantilla.content);
+    document.currentScript.before(plantilla.content);
   },
 
-  /* Logo: etiquetas inclinadas "NANA" + "CARVAJAL" */
-  logo: `<a class="logo" href="index.html" aria-label="Nana Carvajal, inicio"><span>Nana</span><span>Carvajal</span></a>`,
+  /* Logo: etiquetas inclinadas "NANA" + "CARVAJAL". Lleva a Inicio */
+  logo: `<a class="logo" href="${BASE}index.html" aria-label="Nana Carvajal, inicio" data-en-aria-label="Nana Carvajal, home"><span>Nana</span> <span>Carvajal</span></a>`,
 
-  /* Selector de idioma */
+  /* Selector de idioma: cada opción es la misma página en el otro idioma */
   idioma: `
     <div class="idioma" role="group" aria-label="Idioma / Language">
-      <button type="button" data-idioma="es">ES</button>
-      <button type="button" data-idioma="en">EN</button>
+      <a href="${RAIZ}${PAGINA}" hreflang="es" lang="es" aria-label="ES, español" ${Idioma.actual === "es" ? 'aria-current="true"' : ""}>ES</a>
+      <a href="${RAIZ}en/${PAGINA}" hreflang="en" lang="en" aria-label="EN, English" ${Idioma.actual === "en" ? 'aria-current="true"' : ""}>EN</a>
     </div>`,
 
   /* Botón claro / oscuro: luna para oscurecer, sol para aclarar (ver comun.js) */
@@ -110,57 +144,45 @@ const Partes = {
     <button class="tema" type="button" aria-pressed="false">
       <svg class="tema__luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
       <svg class="tema__sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg>
-      <span class="oculto" data-en="Dark mode">Modo oscuro</span>
+      <span class="tema__texto" data-en="Dark mode">Modo oscuro</span>
     </button>`,
 
-  /* Botón que abre el menú a pantalla completa */
-  hamburguesa: `
-    <button class="hamburguesa" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
-      <span></span><span></span><span></span>
-    </button>`,
-
-  /* Los mismos enlaces sirven para encabezado, menú y pie */
-  enlaces: `
-    <a href="index.html" data-en="Home">Inicio</a>
-    <a href="index.html#categorias" data-en="Categories">Categorías</a>
-    <a href="proyectos.html" data-en="Projects">Proyectos</a>
-    <a href="index.html#servicios" data-en="Services">Servicios</a>
-    <a href="sobre-mi.html" data-en="About me">Sobre mí</a>`,
+  /* Enlaces del menú. "seccion" es la parte del sitio que se marca como actual */
+  enlace(archivo, es, en, clase = "") {
+    const aqui = PAGINA === archivo ? 'aria-current="page"' : archivo === "proyectos.html" && PAGINA.startsWith("proyectos/") ? 'aria-current="true"' : "";
+    return `<a class="${clase}" href="${BASE}${archivo}" data-en="${en}" ${aqui}>${es}</a>`;
+  },
+  enlaces() {
+    return this.enlace("proyectos.html", "Proyectos", "Projects")
+      + this.enlace("index.html#servicios", "Servicios", "Services")
+      + this.enlace("sobre-mi.html", "Sobre mí", "About me");
+  },
 
   /* Banner azul. Solo en Inicio y Proyectos */
   banner() {
     this._poner(`<div class="banner"><i></i><span data-en="✦ Taking on projects for 2027 ✦">✦ Aceptando proyectos para 2027 ✦</span></div>`);
   },
 
-  /* Encabezado fijo + menú */
+  /* Barra fija, igual en todas las páginas. En celular, #menu es un panel que se
+     abre debajo de la barra con el botón .hamburguesa (ver comun.js) */
   encabezado() {
     this._poner(`
+      <a class="saltar" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
       <header class="encabezado" id="encabezado">
         <div class="encabezado__interior">
           ${this.logo}
-          <nav class="encabezado__enlaces" aria-label="Principal">
-            ${this.enlaces}
-            ${this.idioma}
-            ${this.tema}
-            <a class="boton boton--nav" href="#contacto" data-en="Contact me">Contáctame</a>
-            ${this.hamburguesa}
+          <nav class="menu" id="menu" aria-label="Principal" data-en-aria-label="Main">
+            ${this.enlace("index.html", "Inicio", "Home", "solo-celular")}
+            ${this.enlaces()}
+            <div class="menu__ajustes">${this.idioma}${this.tema}</div>
           </nav>
+          <a class="boton boton--nav" href="#contacto" data-en="Contact me">Contáctame</a>
+          <button class="hamburguesa" type="button" aria-label="Menú" data-en-aria-label="Menu" aria-expanded="false" aria-controls="menu">
+            <span></span><span></span><span></span>
+          </button>
         </div>
-      </header>
-      ${this.menuHTML()}`);
+      </header>`);
   },
-
-  /* Menú a pantalla completa. Va FUERA del encabezado: el backdrop-filter de
-     este último haría que el menú se midiera contra él y no contra la pantalla */
-  menuHTML() {
-    return `
-      <nav class="menu" id="menu" aria-label="Menú">
-        <button class="menu__cerrar" type="button" aria-label="Cerrar menú">✕</button>
-        ${this.enlaces}
-        <a href="#contacto" data-en="Contact me">Contáctame</a>
-      </nav>`;
-  },
-  menu() { this._poner(this.menuHTML()); },
 
   /* Servicios (sin precios) y clientes. Solo en Inicio */
   servicios() {
@@ -174,7 +196,7 @@ const Partes = {
         <a class="boton" href="#contacto" data-cotizar="${i}" data-en="Get a quote">Cotizar</a>
       </article>`).join("");
     const clientes = CLIENTES.map((c) =>
-      `<li style="--fondo:${c.fondo || "var(--blanco)"}">${c.logo ? `<img src="${c.logo}" alt="${c.nombre}" loading="lazy">` : c.nombre}</li>`).join("");
+      `<li style="--fondo:${c.fondo || "var(--blanco)"}">${c.logo ? `<img src="${RAIZ}${c.logo}" alt="${c.nombre}" loading="lazy">` : c.nombre}</li>`).join("");
     this._poner(`
       <section class="servicios" id="servicios">
         <div class="contenedor">
@@ -194,10 +216,10 @@ const Partes = {
   /* Categorías gigantes + tarjeta con formulario */
   cierre() {
     const lista = CATEGORIAS.map((c, i) =>
-      `<a href="proyectos.html?c=${c.id}"><sup>0${i + 1}</sup><span data-en="${c.en}">${c.es}</span></a>`).join("");
+      `<a href="${BASE}proyectos.html?c=${c.id}"><sup>0${i + 1}</sup><span data-en="${c.en}">${c.es}</span></a>`).join("");
     this._poner(`
       <section class="cierre">
-        <nav class="categorias" id="categorias" aria-label="Categorías">${lista}</nav>
+        <nav class="categorias" id="categorias" aria-label="Categorías" data-en-aria-label="Categories">${lista}</nav>
         <div class="contacto aparece" id="contacto">
           <div>
             <span class="antetitulo" data-en="let's work together">trabajemos juntos</span>
@@ -206,20 +228,22 @@ const Partes = {
             <a class="contacto__correo" href="mailto:${CONTACTO.correo}">${CONTACTO.correo}</a>
           </div>
           <!-- Al enviar: Formspree si hay ID en CONTACTO; si no, abre el correo (ver comun.js) -->
-          <form class="formulario" id="formulario">
+          <form class="formulario" id="formulario" ${CONTACTO.formspree ? `action="https://formspree.io/f/${CONTACTO.formspree}" method="post"` : ""}>
             <label class="oculto" for="f-nombre" data-en="Your name">Tu nombre</label>
-            <input id="f-nombre" autocomplete="name" required placeholder="Tu nombre" data-en-placeholder="Your name">
+            <input id="f-nombre" name="nombre" autocomplete="name" required placeholder="Tu nombre" data-en-placeholder="Your name">
             <label class="oculto" for="f-correo" data-en="Your email">Tu correo</label>
-            <input id="f-correo" type="email" autocomplete="email" required placeholder="Tu correo" data-en-placeholder="Your email">
+            <input id="f-correo" name="email" type="email" spellcheck="false" autocomplete="email" required placeholder="Tu correo" data-en-placeholder="Your email">
             <label class="oculto" for="f-tipo" data-en="Project type">Tipo de proyecto</label>
-            <select id="f-tipo" required>
+            <select id="f-tipo" name="servicio" required>
               <option value="" disabled selected data-en="What kind of project?">¿Qué tipo de proyecto?</option>
               ${SERVICIOS.map((s) => `<option data-en="${s.en}">${s.es}</option>`).join("")}
               <option data-en="Photography">Fotografía</option>
               <option data-en="Other">Otro</option>
             </select>
             <label class="oculto" for="f-mensaje" data-en="Your idea">Tu idea</label>
-            <textarea id="f-mensaje" rows="2" placeholder="Cuéntame en una línea qué tienes en mente" data-en-placeholder="Tell me in one line what you have in mind"></textarea>
+            <textarea id="f-mensaje" name="mensaje" rows="2" placeholder="Cuéntame en una línea qué tienes en mente" data-en-placeholder="Tell me in one line what you have in mind"></textarea>
+            <!-- Trampa para robots: las personas no la ven y Formspree descarta lo que la llene -->
+            <input class="oculto" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
             <button class="boton boton--lleno" type="submit" data-en="Send">Enviar</button>
             <p class="formulario__estado" id="f-estado" role="status"></p>
           </form>
@@ -252,7 +276,7 @@ const Partes = {
       <footer class="pie">
         <div class="contenedor">
           <div class="pie__columnas">
-            <div><h4 data-en="Navigation">Navegación</h4>${this.enlaces}</div>
+            <div><h4 data-en="Navigation">Navegación</h4>${this.enlace("index.html", "Inicio", "Home")}${this.enlaces()}</div>
             <div>
               <h4 data-en="Let's connect">Conectemos</h4>
               <a href="${CONTACTO.linkedin}" target="_blank" rel="noopener">LinkedIn</a>
@@ -280,7 +304,7 @@ const Partes = {
           <a href="mailto:${CONTACTO.correo}" data-en="Email">Correo</a>
         </div>
       </footer>
-      <button class="arriba" id="arriba" type="button" aria-label="Volver arriba">↑</button>
+      <button class="arriba" id="arriba" type="button" aria-label="Volver arriba" data-en-aria-label="Back to top">↑</button>
       <div class="punto" id="punto" aria-hidden="true"></div>`);
   },
 };

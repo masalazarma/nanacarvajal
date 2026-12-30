@@ -1,4 +1,4 @@
-/* Idioma, modo oscuro, menú y recorrido por los proyectos */
+/* Idioma, modo oscuro y recorrido por los proyectos */
 const { test, expect, rutaProyecto, mostrar } = require("../ayudas/navegador");
 const { datos } = require("../ayudas/sitio");
 
@@ -29,21 +29,41 @@ test("el modo oscuro se recuerda al volver", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("data-tema", "oscuro");
 });
 
-test("el menú abre, cierra con Escape y lleva a otra página", async ({ page, isMobile }) => {
-  test.skip(!isMobile, "En computador los enlaces están a la vista");
-  await page.goto("index.html");
-  const boton = page.locator(".hamburguesa").first();
-  const enlace = page.locator("#menu").getByRole("link", { name: "Proyectos", exact: true });
-  await expect(enlace).not.toBeInViewport();
-  await boton.click();
-  await expect(boton).toHaveAttribute("aria-expanded", "true");
-  await expect(enlace).toBeInViewport();
-  await page.keyboard.press("Escape");
-  await expect(boton).toHaveAttribute("aria-expanded", "false");
-  await expect(enlace).not.toBeInViewport();
-  await boton.click();
-  await enlace.click();
-  await expect(page).toHaveURL(/proyectos/);
+test("ES/EN lleva a la misma página, con su filtro y su sección", async ({ page }) => {
+  const idioma = (codigo) => page.locator(`.idioma a[hreflang="${codigo}"]`);
+  await page.goto("proyectos.html?c=ilustracion");
+  await (await mostrar(page, idioma("en"))).click();
+  await expect(page).toHaveURL(/\/en\/proyectos\.html\?c=ilustracion$/);
+  await expect(page.locator("#filtro .activa")).toHaveText("Illustration");
+
+  await page.goto("index.html#servicios");
+  await (await mostrar(page, idioma("en"))).click();
+  await expect(page).toHaveURL(/\/en\/index\.html#servicios$/);
+
+  await page.goto(`en/${rutaProyecto("byoga")}`);
+  await (await mostrar(page, idioma("es"))).click();
+  await expect(page).toHaveURL((url) => url.pathname === `/${rutaProyecto("byoga")}`);
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
+});
+
+test("«Volver» regresa a la categoría del proyecto y «Siguiente» abre otro", async ({ page }) => {
+  await page.goto(rutaProyecto("byoga"));
+  await page.locator(".detalle__siguiente").click();
+  await expect(page.locator("h1")).toHaveText(titulo(PROYECTOS[PROYECTOS.findIndex((p) => p.id === "byoga") + 1]));
+  await page.goto(rutaProyecto("byoga"));
+  await page.locator(".detalle__volver").click();
+  await expect(page).toHaveURL(/proyectos\.html\?c=ilustracion$/);
+});
+
+test("la página de error ofrece salidas", async ({ page }) => {
+  await page.goto("404.html");
+  const salidas = await page.locator("main .acciones a, .perdida__ingles a").evaluateAll((v) => v.map((a) => a.getAttribute("href")));
+  expect(salidas).toHaveLength(3);
+  for (const s of salidas) {
+    await page.goto(s);
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator(".perdida")).toHaveCount(0);
+  }
 });
 
 test("cada categoría muestra solo sus proyectos", async ({ page }) => {
@@ -71,8 +91,8 @@ test("la galería respeta el orden de js/proyectos.js, que es el de Behance", as
   for (const id of ["diagramacion", "fotografia-de-retrato"]) {
     await page.goto(rutaProyecto(id));
     const proyecto = PROYECTOS.find((p) => p.id === id);
-    // Solo el nombre del archivo, sin extensión: puede haber versiones livianas
-    const nombre = (src) => src.split("/").pop().replace(/\.\w+$/, "");
+    // Solo el nombre del archivo: la página usa copias livianas, como portada-900.webp
+    const nombre = (src) => src.split("/").pop().replace(/-\d+\.webp$|\.\w+$/, "");
     const esperado = proyecto.filas.filter(Array.isArray).flat().map((m) => nombre(m.src));
     const enPagina = await page.locator("#galeria :is(img, video)").evaluateAll((v) => v.map((x) => x.getAttribute("src")));
     expect(enPagina.map(nombre)).toEqual(esperado);

@@ -7,25 +7,34 @@ const base = require("@playwright/test");
 const { existe } = require("./sitio");
 
 const test = base.test.extend({
-  /* Envíos que recibió el Formspree simulado. "codigo" es lo que responde */
+  /* Envíos que recibió el Formspree simulado. "codigo" es lo que responde
+     y "espera", una promesa opcional que demora la respuesta */
   formspree: async ({}, use) => use({ envios: [], codigo: 200 }), // eslint-disable-line no-empty-pattern
 
   page: async ({ page, context, baseURL, formspree }, use) => {
     const problemas = [];
     const propio = (url) => url.startsWith(baseURL);
 
-    await context.route((url) => !propio(url.href), (route) => {
+    await context.route((url) => !propio(url.href), async (route) => {
       const pedido = route.request();
       if (new URL(pedido.url()).hostname === "formspree.io") {
         // Antes de un POST a otro sitio el navegador pide permiso con OPTIONS
         const headers = { "access-control-allow-origin": "*", "access-control-allow-headers": "*" };
         if (pedido.method() === "OPTIONS") return route.fulfill({ status: 204, headers });
         formspree.envios.push(pedido);
+        await formspree.espera; // una prueba puede demorar la respuesta
         return route.fulfill({ status: formspree.codigo, headers, json: { ok: formspree.codigo === 200 } });
       }
       // Vacío en vez de cortado: las fuentes de Google no deben contar como error
       const css = pedido.resourceType() === "stylesheet";
       return route.fulfill({ status: 200, contentType: css ? "text/css" : "text/plain", body: "" });
+    });
+
+    // 404.html pide sus archivos desde /nanacarvajal/, que aquí es la raíz
+    const publicada = `${baseURL}nanacarvajal/`;
+    await context.route(`${publicada}**`, async (route) => {
+      const url = route.request().url().replace(publicada, baseURL);
+      return route.fulfill({ response: await route.fetch({ url }) });
     });
 
     page.on("pageerror", (e) => problemas.push(`Error de JavaScript: ${e.message}`));
@@ -55,4 +64,7 @@ async function mostrar(page, control) {
   return visible;
 }
 
-module.exports = { test, expect: base.expect, rutaProyecto, mostrar };
+/* GitHub muestra 404.html en cualquier dirección que no exista */
+const ruta404 = "404.html";
+
+module.exports = { ruta404, test, expect: base.expect, rutaProyecto, mostrar };
