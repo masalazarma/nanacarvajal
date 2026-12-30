@@ -1,0 +1,5 @@
+# Solo funciona con dominio propio (ver README, sección E)
+User-agent: *
+Allow: /
+
+Sitemap: https://masalazarma.github.io/nanacarvajal/sitemap.xml

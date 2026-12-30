@@ -1,30 +1,44 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-pagina="sobre-mi.html">
 <head>
+  <!-- CABEZA: la escribe herramientas/generar.mjs; no se edita aquí -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sobre mí — Nana Carvajal</title>
-  <meta name="description" content="Diseñadora visual en Manizales, Colombia. Branding, diseño editorial, ilustración, caricatura y fotografía.">
+  <meta name="description" content="Experiencia y formación de Diana Carvajal, diseñadora visual: El Tiempo, Fundación Rafael Pombo e Itsumo Technologies.">
+  <link rel="canonical" href="https://masalazarma.github.io/nanacarvajal/sobre-mi.html">
+  <link rel="alternate" hreflang="es" href="https://masalazarma.github.io/nanacarvajal/sobre-mi.html">
+  <link rel="alternate" hreflang="en" href="https://masalazarma.github.io/nanacarvajal/en/sobre-mi.html">
+  <link rel="alternate" hreflang="x-default" href="https://masalazarma.github.io/nanacarvajal/sobre-mi.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nana Carvajal">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:url" content="https://masalazarma.github.io/nanacarvajal/sobre-mi.html">
   <meta property="og:title" content="Sobre mí — Nana Carvajal">
-  <meta property="og:description" content="Diseñadora visual en Manizales, Colombia. Branding, diseño editorial, ilustración, caricatura y fotografía.">
-  <meta property="og:image" content="https://masalazarma.github.io/nanacarvajal/images/ilustracion/mujer-y-gato.jpg">
+  <meta property="og:description" content="Experiencia y formación de Diana Carvajal, diseñadora visual: El Tiempo, Fundación Rafael Pombo e Itsumo Technologies.">
+  <meta property="og:image" content="https://masalazarma.github.io/nanacarvajal/images/marca/diana-periodico.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="images/marca/flor-azul.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
   <!-- Tipografías: Pinyon Script (cursiva), Poppins (logo) e Inter Tight (respaldo donde no hay Helvetica) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,600;0,700;1,700&family=Pinyon+Script&family=Poppins:wght@800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,600;0,700;1,700&amp;family=Pinyon+Script&amp;family=Poppins:wght@800&amp;display=swap">
 
   <!-- Si se publicó una versión nueva, actualiza lo guardado en el navegador y recarga -->
   <script src="js/version.js"></script>
   <link rel="stylesheet" href="css/estilos.css">
   <!-- Encabezado, contacto y pie compartidos. Va en el <head> porque el <body> los usa enseguida -->
   <script src="js/partes.js"></script>
+  <!-- /CABEZA -->
 </head>
 <body>
-  <script>Partes.encabezado()</script>
+  <script src="js/poner.js" data-partes="encabezado"></script>
 
-  <main>
+  <main id="contenido" tabindex="-1">
     <!-- ================= PRESENTACIÓN ================= -->
     <section class="presentacion">
       <div class="contenedor presentacion__grilla">
@@ -32,7 +46,7 @@
           <span class="antetitulo" data-en="who does the work">quién hace el trabajo</span>
           <h1 class="aparece" data-en="Meet your <em>designer</em>">Conoce a tu <em>diseñadora</em></h1>
           <figure class="polaroid">
-            <img src="images/marca/diana-periodico.jpg" width="1037" height="1383" alt="Diana Carvajal mostrando sus caricaturas impresas en un periódico">
+            <img src="images/web/marca/diana-periodico-1037.webp" srcset="images/web/marca/diana-periodico-480.webp 480w, images/web/marca/diana-periodico-900.webp 900w, images/web/marca/diana-periodico-1037.webp 1037w" sizes="272px" width="1037" height="1383" fetchpriority="high" alt="Diana Carvajal mostrando sus caricaturas impresas en un periódico" data-en-alt="Diana Carvajal showing her cartoons printed in a newspaper">
             <figcaption data-en="with love, Nana">con cariño, Nana</figcaption>
           </figure>
         </div>
@@ -40,7 +54,7 @@
           <p class="bajada" data-en="I'm Diana Carvajal, a visual communicator with experience in branding, editorial design and illustration. I take projects from concept to execution: I build complete brand identities, lay out editorial pieces and write the copy that goes with them.">Soy Diana Carvajal, comunicadora visual con experiencia en branding, diseño editorial e ilustración. Llevo proyectos del concepto a la ejecución: construyo identidades de marca completas, diagramo piezas editoriales y escribo los textos que las acompañan.</p>
           <p class="bajada" data-en="I've worked with El Tiempo, the Rafael Pombo Foundation, startups and non-profits, and today I lead creative direction at Itsumo Technologies. I also draw editorial cartoons and take photographs.">He trabajado con El Tiempo, la Fundación Rafael Pombo, startups y fundaciones, y hoy lidero la dirección creativa de Itsumo Technologies. También hago caricatura de opinión y fotografía.</p>
           <!-- Programas que usa Diana (fuente: portada de su tarifario) -->
-          <ul class="herramientas" aria-label="Herramientas"><li>Photoshop</li><li>Illustrator</li><li>InDesign</li><li>Procreate</li><li>Figma</li></ul>
+          <ul class="herramientas" aria-label="Herramientas" data-en-aria-label="Tools"><li>Photoshop</li><li>Illustrator</li><li>InDesign</li><li>Procreate</li><li>Figma</li></ul>
           <p class="resaltado" data-en="I work freelance and I'm available for projects and collaborations.">Trabajo de forma freelance y estoy disponible para proyectos y colaboraciones.</p>
           <div class="acciones">
             <a class="boton boton--lleno" href="#experiencia" data-en="See experience">Ver experiencia</a>
@@ -67,7 +81,7 @@
           <article class="hito aparece">
             <span class="hito__fecha" data-en="2024 — present">2024 — presente</span>
             <h3 data-en="Freelance Visual Designer">Diseñadora Visual Freelance</h3>
-            <p data-en="I designed the brand for managing writer Germán Castro Caycedo's copyright, and institutional pieces for the Alejandra Vélez Mejía Foundation. I also created content for ANAWA Project and Proyecto Miau.">Diseñé la marca para la gestión de derechos de autor del escritor Germán Castro Caycedo y piezas institucionales para la Fundación Alejandra Vélez Mejía. También creé contenido para ANAWA Project y Proyecto Miau.</p>
+            <p data-en="I designed the brand for managing writer Germán Castro Caycedo's copyright, and institutional pieces for the Alejandra Vélez Mejía Foundation. I also created content for ANAWA Project and Proyecto Miauh.">Diseñé la marca para la gestión de derechos de autor del escritor Germán Castro Caycedo y piezas institucionales para la Fundación Alejandra Vélez Mejía. También creé contenido para ANAWA Project y Proyecto Miauh.</p>
             <span class="hito__etiqueta" data-en="Branding &amp; identity">Branding e identidad</span>
           </article>
           <article class="hito aparece">
@@ -105,13 +119,13 @@
         <!-- Fotos que cambian al bajar, una por hito y en el mismo orden -->
         <div class="pila" id="pila" aria-hidden="true">
           <div class="pila__marco">
-            <img src="images/marca/diana-ilustrada.png" alt="">
-            <img src="images/alejandra-velez/radioteleton.jpg" alt="">
-            <img src="images/rafael-pombo/colombia-magica.jpg" alt="">
-            <img src="images/logysto/logysto-update.jpg" alt="">
-            <img src="images/mediaciones/memorias-periodismo.jpg" alt="">
-            <img src="images/caricatura/vineta.jpg" alt="">
-            <img src="images/aves/duotambo.jpg" alt="">
+            <img loading="lazy" src="images/web/marca/diana-ilustrada-541.webp" srcset="images/web/marca/diana-ilustrada-480.webp 480w, images/web/marca/diana-ilustrada-541.webp 541w" sizes="432px" width="541" height="700" alt="">
+            <img loading="lazy" src="images/web/alejandra-velez/radioteleton-900.webp" srcset="images/web/alejandra-velez/radioteleton-480.webp 480w, images/web/alejandra-velez/radioteleton-900.webp 900w" sizes="432px" width="900" height="900" alt="">
+            <img loading="lazy" src="images/web/rafael-pombo/colombia-magica-990.webp" srcset="images/web/rafael-pombo/colombia-magica-480.webp 480w, images/web/rafael-pombo/colombia-magica-900.webp 900w, images/web/rafael-pombo/colombia-magica-990.webp 990w" sizes="432px" width="990" height="1530" alt="">
+            <img loading="lazy" src="images/web/logysto/logysto-update-612.webp" srcset="images/web/logysto/logysto-update-480.webp 480w, images/web/logysto/logysto-update-612.webp 612w" sizes="432px" width="612" height="896" alt="">
+            <img loading="lazy" src="images/web/mediaciones/memorias-periodismo-945.webp" srcset="images/web/mediaciones/memorias-periodismo-480.webp 480w, images/web/mediaciones/memorias-periodismo-900.webp 900w, images/web/mediaciones/memorias-periodismo-945.webp 945w" sizes="432px" width="945" height="1359" alt="">
+            <img loading="lazy" src="images/web/caricatura/vineta-1134.webp" srcset="images/web/caricatura/vineta-480.webp 480w, images/web/caricatura/vineta-900.webp 900w, images/web/caricatura/vineta-1134.webp 1134w" sizes="432px" width="1134" height="1134" alt="">
+            <img loading="lazy" src="images/web/aves/duotambo-990.webp" srcset="images/web/aves/duotambo-480.webp 480w, images/web/aves/duotambo-900.webp 900w, images/web/aves/duotambo-990.webp 990w" sizes="432px" width="990" height="1530" alt="">
           </div>
         </div>
       </div>
@@ -121,10 +135,10 @@
       <a href="proyectos.html" data-en="← See projects">← Ver proyectos</a>
     </div>
 
-    <script>Partes.cierre()</script>
+    <script src="js/poner.js" data-partes="cierre"></script>
   </main>
 
-  <script>Partes.pie()</script>
+  <script src="js/poner.js" data-partes="pie"></script>
   <script src="js/comun.js"></script>
 </body>
 </html>

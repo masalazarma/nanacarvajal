@@ -1,7 +1,7 @@
 /* ==========================================================================
    PÁGINA PROYECTOS (proyectos.html)
    Dibuja las carpetas por categoría y la grilla filtrable.
-   Usa CATEGORIAS (partes.js), PROYECTOS (proyectos.js), Idioma y $ (comun.js).
+   Usa CATEGORIAS e Idioma (partes.js), PROYECTOS y etiquetaFoto (proyectos.js) y $ (comun.js).
    ========================================================================== */
 
 /* Categoría que pide la dirección (?c=...). null = mostrar las carpetas */
@@ -16,7 +16,7 @@ function dibujarCarpetas() {
   $("#archivador").innerHTML = CATEGORIAS.map((c, i) => `
     <a class="ficha" href="?c=${c.id}" data-c="${c.id}" style="--fondo:${c.fondo}">
       <span class="ficha__fotos">${c.fotos.map((f, k) =>
-        `<img src="images/${f}.jpg" alt="" style="--r:${giros[k]}deg;--d:${k * 0.04}s">`).join("")}</span>
+        `<img src="${RAIZ}images/web/${f}-480.webp" alt="" loading="lazy" style="--r:${giros[k]}deg;--d:${k * 0.04}s">`).join("")}</span>
       <span class="ficha__forma"></span>
       <span class="ficha__texto"><small>0${i + 1}</small><b>${Idioma.t(c)}</b></span>
     </a>`).join("");
@@ -33,8 +33,8 @@ function dibujarGrilla(c) {
       const portada = p.filas.find(Array.isArray)[0]; // la primera fila de fotos, sin contar los textos
       const categoria = CATEGORIAS.find((x) => x.id === p.categoria);
       return `
-      <a class="obra" href="proyecto.html?p=${p.id}">
-        <div class="obra__imagen"><img src="${portada.src}" width="${portada.ancho}" height="${portada.alto}" alt="${portada.alt}" ${i > 3 ? 'loading="lazy"' : ""}></div>
+      <a class="obra" href="${BASE}proyectos/${p.id}.html">
+        <div class="obra__imagen">${etiquetaFoto(portada, { raiz: RAIZ, idioma: Idioma.actual, sizes: "(max-width: 640px) 100vw, (max-width: 980px) 50vw, 36vw", extra: i > 1 ? 'loading="lazy"' : "" })}</div>
         <small>${Idioma.t(categoria)}</small>
         <h3>${Idioma.t(p.titulo)}</h3>
         <p>${Idioma.t(p.resumen)}</p>
@@ -51,8 +51,8 @@ function mostrar() {
   $("#miga-todos").classList.toggle("activa", c === "todos");
   // La tercera miga muestra la categoría, salvo en "todos"
   $("#miga-actual").textContent = c && c !== "todos" ? Idioma.t(CATEGORIAS.find((x) => x.id === c)) : "";
-  dibujarCarpetas();
-  if (c) dibujarGrilla(c);
+  if (c) dibujarGrilla(c); else dibujarCarpetas();
+  $("#obras").classList.remove("cargando"); // ya no hace falta reservar el espacio
 }
 
 /* Cambia de categoría sin recargar y deja el botón "atrás" funcionando */
@@ -73,5 +73,4 @@ $("#obras").addEventListener("click", (e) => {
 $("#miga-todos").addEventListener("click", () => ir("todos"));
 $("#miga-categorias").addEventListener("click", () => ir(null));
 addEventListener("popstate", mostrar);          // botones atrás / adelante
-document.addEventListener("idioma", mostrar);   // cambio ES / EN
 mostrar();

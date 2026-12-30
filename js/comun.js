@@ -1,13 +1,13 @@
 /* ==========================================================================
    COMPORTAMIENTO COMÚN A TODAS LAS PÁGINAS
    --------------------------------------------------------------------------
-     1. Idioma ES / EN
+     1. Cambio entre español e inglés
      1b. Modo claro / oscuro
-     2. Encabezado que se achica y botón "volver arriba"
-     3. Menú a pantalla completa
+     2. Sombra del encabezado y botón "volver arriba"
+     3. Menú en celular
      4. Aparición de elementos al bajar
-     5. Cintas en movimiento
-     6. Formulario -> correo
+     5. Cintas, botón de pausa y videos
+     6. Formulario de contacto
      7. Pie: nombre gigante y stickers que esquivan el cursor
      8. Punto rojo del cursor
      9. Línea de tiempo (solo en Sobre mí)
@@ -22,43 +22,12 @@ const $$ = (selector, raiz = document) => [...raiz.querySelectorAll(selector)];
 const pocoMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 
-/* 1. IDIOMA ---------------------------------------------------------------- */
-const Idioma = {
-  actual: "es",
-
-  /* Lee o guarda la preferencia. try/catch: algunos navegadores lo bloquean */
-  leer() { try { return localStorage.getItem("idioma"); } catch { return null; } },
-  guardar(v) { try { localStorage.setItem("idioma", v); } catch { /* sin guardar */ } },
-
-  /* Elige el texto de un objeto { es, en } */
-  t(texto) { return typeof texto === "string" ? texto : texto[this.actual]; },
-
-  /* Traduce todo lo que tenga data-en dentro de "raiz" */
-  aplicar(raiz = document) {
-    $$("[data-en]", raiz).forEach((el) => {
-      el.dataset.es ??= el.innerHTML; // la primera vez guarda el español original
-      el.innerHTML = el.dataset[this.actual];
-    });
-    $$("[data-en-placeholder]", raiz).forEach((el) => {
-      el.dataset.esPlaceholder ??= el.placeholder;
-      el.placeholder = this.actual === "en" ? el.dataset.enPlaceholder : el.dataset.esPlaceholder;
-    });
-  },
-
-  cambiar(nuevo) {
-    this.actual = nuevo === "en" ? "en" : "es";
-    this.guardar(this.actual);
-    document.documentElement.lang = this.actual;
-    $$("[data-idioma]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.idioma === this.actual));
-    this.aplicar();
-    // Avisa a las páginas que dibujan contenido propio (Proyectos y Proyecto)
-    document.dispatchEvent(new Event("idioma"));
-  },
-};
-document.addEventListener("click", (e) => {
-  const boton = e.target.closest("[data-idioma]");
-  if (boton) Idioma.cambiar(boton.dataset.idioma);
-});
+/* 1. IDIOMA ----------------------------------------------------------------
+   Los textos los traduce partes.js. Aquí, al pasar al otro idioma, se conserva
+   el filtro (?c=...) y la sección (#...) en la que está la persona */
+$$(".idioma a").forEach((a) => a.addEventListener("click", () => {
+  a.href = a.href.split(/[?#]/)[0] + location.search + location.hash;
+}));
 
 
 /* 1b. MODO CLARO / OSCURO --------------------------------------------------
@@ -85,30 +54,34 @@ function alBajar() {
 addEventListener("scroll", alBajar, { passive: true });
 $("#arriba")?.addEventListener("click", () => scrollTo({ top: 0 }));
 
-// Marca en el encabezado la página en la que estamos
-const pagina = location.pathname.split("/").pop() || "index.html";
-$$(".encabezado__enlaces > a").forEach((a) => {
-  if (a.getAttribute("href") === pagina) a.setAttribute("aria-current", "page");
-});
 
-
-/* 3. MENÚ ------------------------------------------------------------------ */
-const menu = $("#menu");
-function alternarMenu(abrir) {
-  menu.classList.toggle("abierto", abrir);
-  document.body.style.overflow = abrir ? "hidden" : ""; // congela el fondo
-  $$(".hamburguesa").forEach((b) => b.setAttribute("aria-expanded", abrir));
-  (abrir ? $(".menu__cerrar") : $(".hamburguesa"))?.focus({ preventScroll: true });
+/* 3. MENÚ EN CELULAR ------------------------------------------------------- */
+const encabezado = $("#encabezado");
+const hamburguesa = $(".hamburguesa");
+const menuAbierto = () => hamburguesa?.getAttribute("aria-expanded") === "true";
+function alternarMenu(abrir, devolverFoco = true) {
+  encabezado.classList.toggle("abierto", abrir);
+  hamburguesa.setAttribute("aria-expanded", abrir);
+  if (abrir) $("#menu a").focus({ preventScroll: true });
+  else if (devolverFoco) hamburguesa.focus({ preventScroll: true });
 }
-if (menu) {
-  $$("a", menu).forEach((a, i) => a.style.setProperty("--i", i)); // orden de entrada
+if (hamburguesa) {
+  hamburguesa.addEventListener("click", () => alternarMenu(!menuAbierto()));
   document.addEventListener("click", (e) => {
-    if (e.target.closest(".hamburguesa")) alternarMenu(true);
-    else if (e.target.closest(".menu__cerrar, .menu a")) alternarMenu(false);
+    // Se cierra al elegir un enlace o al tocar afuera
+    if (menuAbierto() && (!encabezado.contains(e.target) || e.target.closest("a"))) alternarMenu(false, false);
   });
   addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && menu.classList.contains("abierto")) alternarMenu(false);
+    if (!menuAbierto()) return;
+    if (e.key === "Escape") alternarMenu(false);
+    if (e.key !== "Tab") return;
+    // Con el menú abierto, el teclado da la vuelta entre sus opciones
+    const primero = $("#menu a");
+    if (e.shiftKey && document.activeElement === primero) { e.preventDefault(); hamburguesa.focus(); }
+    else if (!e.shiftKey && document.activeElement === hamburguesa) { e.preventDefault(); primero.focus(); }
   });
+  // Al girar el celular o agrandar la ventana vuelve la barra completa
+  matchMedia("(min-width: 981px)").addEventListener("change", (e) => { if (e.matches && menuAbierto()) alternarMenu(false, false); });
 }
 
 
@@ -123,17 +96,46 @@ const vigia = new IntersectionObserver((entradas) => {
 $$(".aparece").forEach((el) => vigia.observe(el));
 
 
-/* 5. CINTAS ---------------------------------------------------------------- */
-/* Duplica el contenido para que el bucle de -50% no tenga cortes */
-function armarCintas() {
-  $$("[data-cinta]").forEach((pista) => {
-    pista.dataset.original ??= pista.innerHTML;
-    pista.innerHTML = pista.dataset.original;
-    Idioma.aplicar(pista);
-    pista.innerHTML += pista.innerHTML;
+/* 5. MOVIMIENTO ------------------------------------------------------------ */
+/* Duplica el contenido de las cintas para que el bucle de -50% no tenga cortes */
+$$("[data-cinta]").forEach((pista) => { pista.innerHTML += pista.innerHTML; });
+
+/* Botón de la cinta: detiene o reanuda las animaciones, y se recuerda */
+const pausa = $(".pausa");
+if (pausa) {
+  const marcar = () => pausa.setAttribute("aria-pressed", document.documentElement.classList.contains("en-pausa"));
+  marcar();
+  pausa.addEventListener("click", () => {
+    const pausado = document.documentElement.classList.toggle("en-pausa");
+    marcar();
+    try { localStorage.setItem("movimiento", pausado ? "pausado" : "activo"); } catch { /* sin guardar */ }
   });
 }
-document.addEventListener("idioma", armarCintas);
+
+/* Videos: se reproducen solo mientras se ven, y cada uno tiene su botón.
+   Si la persona lo pausa, o prefiere menos movimiento, no arranca solo */
+const vigiaVideos = new IntersectionObserver((entradas) => {
+  entradas.forEach(({ target: v, isIntersecting }) => {
+    if (!isIntersecting) v.pause();
+    else if (!v.dataset.pausado) v.play().catch(() => {}); // el navegador puede impedirlo
+  });
+}, { threshold: 0.4 });
+$$(".video").forEach((caja) => {
+  const v = $("video", caja), boton = $("button", caja);
+  if (pocoMovimiento || document.documentElement.classList.contains("en-pausa")) v.dataset.pausado = "si";
+  const marcar = () => {
+    caja.classList.toggle("andando", !v.paused);
+    boton.setAttribute("aria-label", v.paused ? boton.dataset.reproducir : boton.dataset.pausar);
+  };
+  v.addEventListener("play", marcar);
+  v.addEventListener("pause", marcar);
+  caja.addEventListener("click", () => {
+    if (v.paused) { delete v.dataset.pausado; v.play(); }
+    else { v.dataset.pausado = "si"; v.pause(); }
+  });
+  marcar();
+  vigiaVideos.observe(v);
+});
 
 
 /* 6. FORMULARIO ------------------------------------------------------------ */
@@ -143,6 +145,7 @@ $("#formulario")?.addEventListener("submit", async (e) => {
   e.preventDefault();
   const en = Idioma.actual === "en";
   const estado = $("#f-estado");
+  const enviar = $("button[type=submit]", e.target);
   const nombre = $("#f-nombre").value.trim();
   const correo = $("#f-correo").value.trim();
   const tipo = $("#f-tipo").selectedOptions[0].textContent.trim();
@@ -156,17 +159,21 @@ $("#formulario")?.addEventListener("submit", async (e) => {
       : `Se abrirá tu correo. Si no pasa nada, escribe a ${CONTACTO.correo}`;
     return;
   }
+  enviar.disabled = true; // evita mandar el mismo mensaje dos veces
+  estado.textContent = en ? "Sending…" : "Enviando…";
   try {
     const r = await fetch(`https://formspree.io/f/${CONTACTO.formspree}`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ _subject: asunto, nombre, email: correo, servicio: tipo, mensaje: idea }),
+      body: JSON.stringify({ _subject: asunto, nombre, email: correo, servicio: tipo, mensaje: idea, _gotcha: e.target.elements._gotcha.value }),
     });
     if (!r.ok) throw new Error(r.status);
     e.target.reset();
     estado.textContent = en ? "Thank you! I'll reply soon." : "¡Gracias! Te respondo pronto.";
   } catch {
     estado.textContent = en ? `It couldn't be sent. Write to ${CONTACTO.correo}` : `No se pudo enviar. Escribe a ${CONTACTO.correo}`;
+  } finally {
+    enviar.disabled = false;
   }
 });
 
@@ -257,6 +264,5 @@ if (linea) {
 }
 
 
-/* ARRANQUE: aplica idioma guardado y estado inicial ------------------------ */
-Idioma.cambiar(Idioma.leer());
+/* ARRANQUE ----------------------------------------------------------------- */
 alBajar();
