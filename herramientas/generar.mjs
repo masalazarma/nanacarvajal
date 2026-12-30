@@ -7,39 +7,51 @@
    Escribe:
      - el bloque <head> de index.html, proyectos.html y sobre-mi.html
        (lo que está entre <!-- CABEZA --> y <!-- /CABEZA -->)
+     - el menú, los servicios, la lista de proyectos, el contacto y el pie de esas
+       páginas (entre <!-- PARTES --> y <!-- /PARTES -->)
      - proyectos/ID.html, una página por proyecto de js/proyectos.js
+     - servicios/ID.html, una página por servicio de herramientas/servicios.mjs
      - en/, la versión en inglés de todo lo anterior
      - 404.html, sitemap.xml y robots.txt
    Esos archivos no se editan a mano: se vuelven a crear cada vez.
    ========================================================================== */
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import vm from "node:vm";
+import { PAGINAS_SERVICIO } from "./servicios.mjs";
 
 /* Dirección del sitio, con / al final. Con dominio propio se cambia solo aquí */
 const SITIO = "https://masalazarma.github.io/nanacarvajal/";
 
+/* Códigos que dan Google Search Console y Bing Webmaster Tools para comprobar
+   que el sitio es de Diana. Va solo el código, no la etiqueta completa */
+const VERIFICACION = { google: "", bing: "" };
+
 /* --- Datos: se leen de los mismos archivos que usa el navegador --- */
 process.chdir(new URL("..", import.meta.url).pathname);
 const leer = (archivo) => readFileSync(archivo, "utf8");
-const entorno = {
-  document: { documentElement: { dataset: {}, classList: { add() {} }, lang: "es" } },
-  localStorage: { getItem: () => null },
-};
-vm.createContext(entorno);
-vm.runInContext(`${leer("js/partes.js")}\n${leer("js/proyectos.js")}
-  this.datos = { CONTACTO, CATEGORIAS, PROYECTOS, etiquetaFoto };`, entorno);
-const { CONTACTO, CATEGORIAS, PROYECTOS, etiquetaFoto } = entorno.datos;
+const codigo = `${leer("js/partes.js")}\n${leer("js/proyectos.js")}
+  this.datos = { CONTACTO, CATEGORIAS, SERVICIOS, PROYECTOS, etiquetaFoto, tarjetaProyecto, Partes };`;
+/* Los ejecuta como si estuvieran en una página: "ficha" son sus data-raiz, data-base y data-pagina */
+function ejecutar(idioma = "es", ficha = {}) {
+  const entorno = {
+    document: { documentElement: { dataset: { ...ficha }, classList: { add() {} }, lang: idioma } },
+    localStorage: { getItem: () => null },
+  };
+  vm.runInNewContext(codigo, entorno);
+  return entorno.datos;
+}
+const { CONTACTO, CATEGORIAS, SERVICIOS, PROYECTOS, etiquetaFoto } = ejecutar();
 
 /* --- Páginas escritas a mano: título y descripción en cada idioma --- */
 const PAGINAS = [
   { archivo: "index.html", imagen: "ilustracion/mujer-y-gato",
-    titulo: { es: "Nana Carvajal — Diseñadora visual", en: "Nana Carvajal — Visual designer" },
-    descripcion: { es: "Diseñadora visual en Manizales, Colombia. Branding, diseño editorial, ilustración, caricatura y fotografía.", en: "Visual designer in Manizales, Colombia. Branding, editorial design, illustration, cartoons and photography." } },
+    titulo: { es: "Nana Carvajal — Diseñadora gráfica e ilustradora en Manizales", en: "Nana Carvajal — Graphic designer and illustrator in Manizales" },
+    descripcion: { es: "Diana Carvajal, diseñadora gráfica en Manizales, Colombia: logos y marca, diseño editorial, ilustración, caricatura, redes sociales y fotografía.", en: "Diana Carvajal, graphic designer in Manizales, Colombia: logos and branding, editorial design, illustration, cartoons, social media and photography." } },
   { archivo: "proyectos.html", imagen: "ilustracion/mujer-y-gato",
-    titulo: { es: "Proyectos — Nana Carvajal", en: "Projects — Nana Carvajal" },
+    titulo: { es: "Portafolio de diseño, ilustración y fotografía — Nana Carvajal", en: "Design, illustration and photography portfolio — Nana Carvajal" },
     descripcion: { es: "Branding, editorial, ilustración, fotografía y montajes de Diana Carvajal.", en: "Branding, editorial, illustration, photography and installations by Diana Carvajal." } },
   { archivo: "sobre-mi.html", imagen: "marca/diana-periodico",
-    titulo: { es: "Sobre mí — Nana Carvajal", en: "About me — Nana Carvajal" },
+    titulo: { es: "Diana Carvajal, diseñadora visual en Manizales — Nana Carvajal", en: "Diana Carvajal, visual designer in Manizales — Nana Carvajal" },
     descripcion: { es: "Experiencia y formación de Diana Carvajal, diseñadora visual: El Tiempo, Fundación Rafael Pombo e Itsumo Technologies.", en: "Experience and education of Diana Carvajal, visual designer: El Tiempo, Rafael Pombo Foundation and Itsumo Technologies." } },
 ];
 
@@ -55,12 +67,20 @@ function guardar(archivo, contenido) {
   writeFileSync(archivo, contenido);
 }
 
-/* Datos estructurados: le cuentan a Google de quién es el sitio */
-const DIANA = {
-  "@type": "Person", name: "Diana Carvajal", alternateName: "Nana Carvajal", url: SITIO,
-  jobTitle: "Visual designer", sameAs: [CONTACTO.behance, CONTACTO.linkedin],
+/* Datos estructurados: le cuentan a los buscadores de quién es el sitio. Solo
+   datos que ya se ven en las páginas: nada de dirección, teléfono ni reseñas */
+const MANIZALES = { "@type": "City", name: "Manizales" };
+const COLOMBIA = { "@type": "Country", name: "Colombia" };
+const DIANA = { "@type": "Person", "@id": `${SITIO}#diana`, name: "Diana Carvajal", alternateName: "Nana Carvajal", url: SITIO };
+const dianaCompleta = (idioma) => ({
+  ...DIANA,
+  image: `${SITIO}images/web/marca/diana-retrato-661.webp`,
+  jobTitle: t({ es: "Diseñadora visual", en: "Visual designer" }, idioma),
+  sameAs: [CONTACTO.behance, CONTACTO.linkedin],
   address: { "@type": "PostalAddress", addressLocality: "Manizales", addressCountry: "CO" },
-};
+  alumniOf: { "@type": "CollegeOrUniversity", name: "UNIMINUTO" },
+  knowsAbout: [...SERVICIOS.map((s) => s[idioma]), t({ es: "Fotografía", en: "Photography" }, idioma)],
+});
 const jsonLd = (datos) => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...datos }).replace(/</g, "\\u003c")}</script>`;
 
 /* Política de seguridad (CSP): le dice al navegador qué puede usar la página.
@@ -97,12 +117,14 @@ function cabeza({ archivo, titulo, descripcion, imagen, idioma, raiz, datos, ind
   <meta property="og:description" content="${attr(descripcion)}">
   <meta property="og:image" content="${SITIO}images/${imagen}.jpg">
   <meta name="twitter:card" content="summary_large_image">` : "";
+  const verificar = archivo !== "index.html" ? "" : [["google-site-verification", VERIFICACION.google], ["msvalidate.01", VERIFICACION.bing]]
+    .map(([nombre, valor]) => (valor ? `\n  <meta name="${nombre}" content="${attr(valor)}">` : "")).join("");
   return `
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="${SEGURIDAD}">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${attr(titulo)}</title>
-  <meta name="description" content="${attr(descripcion)}">${buscadores}
+  <meta name="description" content="${attr(descripcion)}">${verificar}${buscadores}
 ${compartir}
   <link rel="icon" href="${raiz}favicon.ico" sizes="32x32">
   <link rel="icon" href="${raiz}images/marca/flor-azul.svg" type="image/svg+xml">
@@ -116,7 +138,7 @@ ${compartir}
   <!-- Si se publicó una versión nueva, actualiza lo guardado en el navegador y recarga -->
   <script src="${raiz}js/version.js"></script>
   <link rel="stylesheet" href="${raiz}css/estilos.css">
-  <!-- Encabezado, contacto y pie compartidos. Va en el <head> porque el <body> los usa enseguida -->
+  <!-- Encabezado, contacto y pie compartidos, y el modo claro u oscuro. Va en el <head> para que la página no parpadee -->
   <script src="${raiz}js/partes.js"></script>${datos ? `\n  ${jsonLd(datos)}` : ""}
   `;
 }
@@ -146,24 +168,38 @@ function traducir(html) {
   return salida;
 }
 
+/* HTML de las partes compartidas (encabezado, servicios, cierre, pie...) para una página */
+function partes(nombres, { idioma, raiz, base, pagina }) {
+  const { Partes, tarjetaProyecto, PROYECTOS: proyectos } = ejecutar(idioma, { raiz, base, pagina });
+  const html = nombres.split(" ").map((n) => (n === "grilla" ? proyectos.map((p) => tarjetaProyecto(p)).join("") : Partes[n]())).join("\n")
+    .replace(/ class=""/g, "").replace(/(<[a-z][^<>]*?)\s+>/g, "$1>").replace(/[ \t]+$/gm, ""); // espacios que dejan las plantillas
+  return (idioma === "en" ? traducir(html) : html.replace(/\sdata-en(-[a-z-]+)?="[^"]*"/g, "")).trim();
+}
+
 /* --- 1. Inicio, Proyectos y Sobre mí, y sus versiones en inglés --- */
 rmSync("en", { recursive: true, force: true });
 rmSync("proyectos", { recursive: true, force: true });
+rmSync("servicios", { recursive: true, force: true });
 
 for (const p of PAGINAS) {
-  const datosPagina = (idioma) => ({ ...p, idioma, titulo: p.titulo[idioma], descripcion: p.descripcion[idioma], datos: p.archivo === "index.html" ? DIANA : null });
+  const datos = { "index.html": dianaCompleta, "sobre-mi.html": (idioma) => ({ "@type": "ProfilePage", url: url(p.archivo, idioma), inLanguage: idioma, mainEntity: dianaCompleta(idioma) }) }[p.archivo];
+  const datosPagina = (idioma) => ({ ...p, idioma, titulo: p.titulo[idioma], descripcion: p.descripcion[idioma], datos: datos?.(idioma) });
   const conCabeza = (html, idioma, raiz) => {
-    const partes = html.split(/(?<=<!-- CABEZA[^>]*-->)[\s\S]*?(?=<!-- \/CABEZA -->)/);
-    if (partes.length !== 2) throw new Error(`${p.archivo}: faltan las marcas CABEZA`);
-    return partes.join(cabeza({ ...datosPagina(idioma), raiz }));
+    const trozos = html.split(/(?<=<!-- CABEZA[^>]*-->)[\s\S]*?(?=<!-- \/CABEZA -->)/);
+    if (trozos.length !== 2) throw new Error(`${p.archivo}: faltan las marcas CABEZA`);
+    return trozos.join(cabeza({ ...datosPagina(idioma), raiz }));
   };
-  const original = conCabeza(leer(p.archivo), "es", "");
-  guardar(p.archivo, original);
+  // Sin función "llenar", deja las marcas vacías
+  const conPartes = (html, llenar = () => "") => html.replace(/(<!-- PARTES ([a-z ]+):[^>]*-->)[\s\S]*?(<!-- \/PARTES -->)/g, (_, abre, nombres, cierra) => `${abre}${llenar(nombres)}${cierra}`);
+  const poner = (idioma, raiz) => (nombres) => `\n  ${partes(nombres, { idioma, raiz, base: "", pagina: p.archivo })}\n  `;
+
+  const original = conPartes(leer(p.archivo));
+  guardar(p.archivo, conPartes(conCabeza(original, "es", ""), poner("es", "")));
 
   const ingles = traducir(original)
     .replace(/<html [^>]*>/, `<html lang="en" data-raiz="../" data-pagina="${p.archivo}">`)
     .replace(/(["\s])((?:images|js|css|videos)\/)/g, "$1../$2"); // archivos: un nivel arriba
-  guardar(`en/${p.archivo}`, conCabeza(ingles, "en", "../").replace("<!DOCTYPE html>", `<!DOCTYPE html>\n${AVISO}`));
+  guardar(`en/${p.archivo}`, conPartes(conCabeza(ingles, "en", "../"), poner("en", "../")).replace("<!DOCTYPE html>", `<!DOCTYPE html>\n${AVISO}`));
 }
 
 /* --- 2. Una página por proyecto y por idioma --- */
@@ -208,14 +244,15 @@ function paginaProyecto(proyecto, siguiente, idioma) {
   const resumen = x(proyecto.resumen);
   const datos = {
     "@type": "CreativeWork", name: titulo, description: resumen, url: url(archivo, idioma), inLanguage: idioma,
-    image: SITIO + portada.src, genre: x(categoria), creator: { "@type": "Person", name: DIANA.name, url: SITIO },
+    image: SITIO + portada.src, genre: x(categoria), creator: DIANA,
   };
+  const compartida = (nombres) => partes(nombres, { idioma, raiz, base: "../", pagina: archivo });
   return `<!DOCTYPE html>
 ${AVISO}
 <html lang="${idioma}" data-raiz="${raiz}" data-base="../" data-pagina="${archivo}">
 <head>${cabeza({ archivo, titulo: `${titulo} — Nana Carvajal`, descripcion: resumen, imagen: portada.ruta, idioma, raiz, datos })}</head>
 <body>
-  <script src="${raiz}js/poner.js" data-partes="encabezado"></script>
+  ${compartida("encabezado")}
 
   <main class="detalle" id="contenido" tabindex="-1">
     <div class="detalle__barra">
@@ -231,7 +268,7 @@ ${AVISO}
     </div>
   </main>
 
-  <script src="${raiz}js/poner.js" data-partes="cierre pie"></script>
+  ${compartida("cierre pie")}
   <script src="${raiz}js/comun.js"></script>
 </body>
 </html>
@@ -243,15 +280,84 @@ PROYECTOS.forEach((proyecto, i) => {
   guardar(`en/proyectos/${proyecto.id}.html`, paginaProyecto(proyecto, siguiente, "en"));
 });
 
-/* --- 3. Página de error. GitHub la muestra en cualquier dirección que no
+/* --- 3. Una página por servicio y por idioma --- */
+function paginaServicio(servicio, idioma) {
+  const raiz = idioma === "en" ? "../../" : "../";
+  const x = (texto) => t(texto, idioma);
+  const archivo = `servicios/${servicio.id}.html`;
+  const ficha = { raiz, base: "../", pagina: archivo };
+  const { tarjetaProyecto, PROYECTOS: proyectos } = ejecutar(idioma, ficha);
+  const compartida = (nombres) => partes(nombres, { idioma, ...ficha });
+  const enLista = SERVICIOS.findIndex((s) => s.pagina === servicio.id);
+  const incluye = x(servicio.incluye ?? SERVICIOS[enLista].incluye);
+  const ejemplos = servicio.proyectos.map((id) => {
+    const p = proyectos.find((y) => y.id === id);
+    if (!p) throw new Error(`${archivo}: no existe el proyecto "${id}"`);
+    return p;
+  });
+  // La fotografía no está en SERVICIOS: en el formulario va justo después de ellos
+  const opcion = enLista === -1 ? SERVICIOS.length : enLista;
+  const titulo = x(servicio.titulo);
+  const datos = {
+    "@type": "Service", name: titulo, description: x(servicio.descripcion), url: url(archivo, idioma),
+    provider: DIANA, areaServed: [MANIZALES, COLOMBIA],
+  };
+  const imagen = ejemplos[0].filas.filter(Array.isArray).flat().find((f) => !f.esVideo).ruta;
+  return `<!DOCTYPE html>
+${AVISO}
+<html lang="${idioma}" data-raiz="${raiz}" data-base="../" data-pagina="${archivo}">
+<head>${cabeza({ archivo, titulo: `${titulo} — Nana Carvajal`, descripcion: x(servicio.descripcion), imagen, idioma, raiz, datos })}</head>
+<body>
+  ${compartida("encabezado")}
+
+  <main id="contenido" tabindex="-1">
+    <section class="oferta">
+      <div class="contenedor oferta__columnas">
+        <div>
+          <a class="oferta__volver" href="../index.html#servicios">← ${x({ es: "Todos los servicios", en: "All services" })}</a>
+          <h1>${titulo}</h1>
+          ${x(servicio.texto).map((p) => `<p class="bajada">${p}</p>`).join("\n          ")}
+          <p class="bajada">${x({ es: "Trabajo de forma freelance en Manizales y a distancia con clientes del resto de Colombia.", en: "I work freelance in Manizales and remotely with clients in the rest of Colombia." })}</p>
+          <div class="acciones">
+            <a class="boton boton--lleno" href="#contacto" data-cotizar="${opcion}">${x({ es: "Cotizar", en: "Get a quote" })}</a>
+          </div>
+        </div>
+        <div class="oferta__incluye">
+          <h2>${x({ es: "Qué puedo hacer", en: "What I can do" })}</h2>
+          <ul>${incluye.map((i) => `<li>${i}</li>`).join("")}</ul>
+        </div>
+      </div>
+    </section>
+    <section class="contenedor oferta__proyectos">
+      <h2>${x({ es: "Proyectos", en: "Projects" })}</h2>
+      <div class="oferta__grilla">${ejemplos.map((p) => tarjetaProyecto(p)).join("")}
+      </div>
+    </section>
+
+    ${compartida("cierre")}
+  </main>
+
+  ${compartida("pie")}
+  <script src="${raiz}js/comun.js"></script>
+</body>
+</html>
+`;
+}
+for (const servicio of PAGINAS_SERVICIO) {
+  guardar(`servicios/${servicio.id}.html`, paginaServicio(servicio, "es"));
+  guardar(`en/servicios/${servicio.id}.html`, paginaServicio(servicio, "en"));
+}
+
+/* --- 4. Página de error. GitHub la muestra en cualquier dirección que no
    exista, así que sus archivos se piden con la ruta completa --- */
 const base = new URL(SITIO).pathname;
+const en404 = (nombres) => partes(nombres, { idioma: "es", raiz: base, base, pagina: "" });
 guardar("404.html", `<!DOCTYPE html>
 ${AVISO}
 <html lang="es" data-raiz="${base}" data-base="${base}" data-pagina="">
 <head>${cabeza({ titulo: "Página no encontrada — Nana Carvajal", descripcion: "Esta página no existe.", idioma: "es", raiz: base, indexar: false })}</head>
 <body>
-  <script src="${base}js/poner.js" data-partes="encabezado"></script>
+  ${en404("encabezado")}
 
   <main id="contenido" tabindex="-1">
     <section class="perdida">
@@ -271,17 +377,17 @@ ${AVISO}
         </div>
       </div>
     </section>
-    <script src="${base}js/poner.js" data-partes="cierre"></script>
+    ${en404("cierre")}
   </main>
 
-  <script src="${base}js/poner.js" data-partes="pie"></script>
+  ${en404("pie")}
   <script src="${base}js/comun.js"></script>
 </body>
 </html>
 `);
 
-/* --- 4. Mapa del sitio y robots.txt, para los buscadores --- */
-const archivos = [...PAGINAS.map((p) => p.archivo), ...PROYECTOS.map((p) => `proyectos/${p.id}.html`)];
+/* --- 5. Mapa del sitio y robots.txt, para los buscadores --- */
+const archivos = [...PAGINAS.map((p) => p.archivo), ...PAGINAS_SERVICIO.map((s) => `servicios/${s.id}.html`), ...PROYECTOS.map((p) => `proyectos/${p.id}.html`)];
 guardar("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${archivos.flatMap((a) => ["es", "en"].map((idioma) => `  <url>
@@ -299,4 +405,4 @@ Allow: /
 Sitemap: ${SITIO}sitemap.xml
 `);
 
-console.log(`Listo: ${PROYECTOS.length} proyectos y ${PAGINAS.length} páginas, en español e inglés.`);
+console.log(`Listo: ${PROYECTOS.length} proyectos, ${PAGINAS_SERVICIO.length} servicios y ${PAGINAS.length} páginas, en español e inglés.`);

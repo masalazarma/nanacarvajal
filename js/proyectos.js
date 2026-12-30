@@ -42,6 +42,20 @@ function etiquetaFoto(f, { raiz = "", idioma = "es", sizes = "100vw", extra = ""
   return `<img src="${archivo(anchos.at(-1))}" srcset="${anchos.map((w) => `${archivo(w)} ${w}w`).join(", ")}" sizes="${sizes}" width="${f.ancho}" height="${f.alto}" alt="${(idioma === "en" ? f.altEn : f.alt).replace(/"/g, "&quot;")}" ${extra}>`;
 }
 
+/* Tarjeta de un proyecto: en la grilla de Proyectos y en las páginas de servicios.
+   "esperar" deja su foto para cuando la persona baje */
+function tarjetaProyecto(p, esperar = true) {
+  const portada = p.filas.find(Array.isArray)[0]; // la primera fila de fotos, sin contar los textos
+  const categoria = CATEGORIAS.find((x) => x.id === p.categoria);
+  return `
+      <a class="obra" href="${BASE}proyectos/${p.id}.html">
+        <div class="obra__imagen">${etiquetaFoto(portada, { raiz: RAIZ, idioma: Idioma.actual, sizes: "(max-width: 640px) 100vw, (max-width: 980px) 50vw, 36vw", extra: esperar ? 'loading="lazy"' : "" })}</div>
+        <small>${Idioma.t(categoria)}</small>
+        <h3>${Idioma.t(p.titulo)}</h3>
+        <p>${Idioma.t(p.resumen)}</p>
+      </a>`;
+}
+
 const PROYECTOS = [
 
   /* ---------- PLANTILLA: copiar, quitar las marcas de comentario y completar ----------

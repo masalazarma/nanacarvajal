@@ -32,12 +32,35 @@
   <!-- Si se publicó una versión nueva, actualiza lo guardado en el navegador y recarga -->
   <script src="../js/version.js"></script>
   <link rel="stylesheet" href="../css/estilos.css">
-  <!-- Encabezado, contacto y pie compartidos. Va en el <head> porque el <body> los usa enseguida -->
+  <!-- Encabezado, contacto y pie compartidos, y el modo claro u oscuro. Va en el <head> para que la página no parpadee -->
   <script src="../js/partes.js"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"ANAWA Project","description":"Piezas para la fundación que cuida a los animales de La Guajira.","url":"https://masalazarma.github.io/nanacarvajal/proyectos/anawa-project.html","inLanguage":"es","image":"https://masalazarma.github.io/nanacarvajal/images/anawa/criollos.jpg","genre":"Branding","creator":{"@type":"Person","name":"Diana Carvajal","url":"https://masalazarma.github.io/nanacarvajal/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"ANAWA Project","description":"Piezas para la fundación que cuida a los animales de La Guajira.","url":"https://masalazarma.github.io/nanacarvajal/proyectos/anawa-project.html","inLanguage":"es","image":"https://masalazarma.github.io/nanacarvajal/images/anawa/criollos.jpg","genre":"Branding","creator":{"@type":"Person","@id":"https://masalazarma.github.io/nanacarvajal/#diana","name":"Diana Carvajal","alternateName":"Nana Carvajal","url":"https://masalazarma.github.io/nanacarvajal/"}}</script>
   </head>
 <body>
-  <script src="../js/poner.js" data-partes="encabezado"></script>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+      <header class="encabezado" id="encabezado">
+        <div class="encabezado__interior">
+          <a class="logo" href="../index.html" aria-label="Nana Carvajal, inicio"><span>Nana</span> <span>Carvajal</span></a>
+          <nav class="menu" id="menu" aria-label="Principal">
+            <a class="solo-celular" href="../index.html">Inicio</a>
+            <a href="../proyectos.html" aria-current="true">Proyectos</a><a href="../index.html#servicios">Servicios</a><a href="../sobre-mi.html">Sobre mí</a>
+            <div class="menu__ajustes">
+    <div class="idioma" role="group" aria-label="Idioma / Language">
+      <a href="../proyectos/anawa-project.html" hreflang="es" lang="es" aria-label="ES, español" aria-current="true">ES</a>
+      <a href="../en/proyectos/anawa-project.html" hreflang="en" lang="en" aria-label="EN, English">EN</a>
+    </div>
+    <button class="tema" type="button" aria-pressed="false">
+      <svg class="tema__luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      <svg class="tema__sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg>
+      <span class="tema__texto">Modo oscuro</span>
+    </button></div>
+          </nav>
+          <a class="boton boton--nav" href="#contacto">Contáctame</a>
+          <button class="hamburguesa" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </header>
 
   <main class="detalle" id="contenido" tabindex="-1">
     <div class="detalle__barra">
@@ -77,7 +100,108 @@
     </div>
   </main>
 
-  <script src="../js/poner.js" data-partes="cierre pie"></script>
+  <section class="cierre">
+        <nav class="categorias" id="categorias" aria-label="Categorías"><a href="../proyectos.html?c=branding"><sup>01</sup><span>Branding</span></a><a href="../proyectos.html?c=editorial"><sup>02</sup><span>Editorial</span></a><a href="../proyectos.html?c=ilustracion"><sup>03</sup><span>Ilustración</span></a><a href="../proyectos.html?c=fotografia"><sup>04</sup><span>Fotografía</span></a><a href="../proyectos.html?c=montajes"><sup>05</sup><span>Montajes</span></a><a href="../proyectos.html?c=todos"><sup>06</sup><span>Todos los trabajos</span></a></nav>
+        <div class="contacto aparece" id="contacto">
+          <div>
+            <span class="antetitulo">trabajemos juntos</span>
+            <h2>Cuéntame tu <em>proyecto</em></h2>
+            <p>Branding, editorial, ilustración o fotografía: cuéntame qué tienes en mente y lo armamos juntos.</p>
+            <a class="contacto__correo" href="mailto:diacarvajalgarcia@gmail.com">diacarvajalgarcia@gmail.com</a>
+          </div>
+          <!-- Al enviar: Formspree si hay ID en CONTACTO; si no, abre el correo (ver comun.js) -->
+          <form class="formulario" id="formulario" action="https://formspree.io/f/xnpvwkwv" method="post">
+            <label class="oculto" for="f-nombre">Tu nombre</label>
+            <input id="f-nombre" type="text" name="nombre" autocomplete="name" required placeholder="Tu nombre">
+            <label class="oculto" for="f-correo">Tu correo</label>
+            <input id="f-correo" name="email" type="email" spellcheck="false" autocomplete="email" required placeholder="Tu correo">
+            <label class="oculto" for="f-tipo">Tipo de proyecto</label>
+            <select id="f-tipo" name="servicio" required>
+              <option value="" disabled selected>¿Qué tipo de proyecto?</option>
+              <option>Identidad corporativa</option><option>Ilustración</option><option>Impresos y editorial</option><option>Redes sociales</option><option>Merch y publicidad exterior</option><option>Copywriting</option>
+              <option>Fotografía</option>
+              <option>Otro</option>
+            </select>
+            <label class="oculto" for="f-mensaje">Tu idea</label>
+            <textarea id="f-mensaje" name="mensaje" rows="2" placeholder="Cuéntame en una línea qué tienes en mente"></textarea>
+            <!-- Trampa para robots: las personas no la ven y Formspree descarta lo que la llene -->
+            <input class="oculto" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="boton boton--lleno" type="submit">Enviar</button>
+            <p class="formulario__estado" id="f-estado" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <footer class="pie">
+        <div class="contenedor">
+          <div class="pie__columnas">
+            <div><h3>Navegación</h3><a href="../index.html">Inicio</a><a href="../proyectos.html" aria-current="true">Proyectos</a><a href="../index.html#servicios">Servicios</a><a href="../sobre-mi.html">Sobre mí</a></div>
+            <div>
+              <h3>Servicios</h3>
+              <a href="../servicios/identidad-corporativa.html">Identidad corporativa</a><a href="../servicios/ilustracion.html">Ilustración</a><a href="../servicios/diseno-editorial.html">Impresos y editorial</a><a href="../servicios/redes-sociales.html">Redes sociales</a><a href="../servicios/fotografia.html">Fotografía</a>
+            </div>
+            <div>
+              <h3>Conectemos</h3>
+              <a href="https://www.linkedin.com/in/nanacarvajal/" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="https://www.behance.net/nanacarvajal" target="_blank" rel="noopener">Behance</a>
+              <a href="mailto:diacarvajalgarcia@gmail.com">Correo</a>
+            </div>
+            <div>
+              <h3>Disponibilidad</h3>
+              <p>Diseñadora visual. Disponible para trabajos nuevos en 2027.</p>
+              <p>Manizales, Colombia</p>
+            </div>
+          </div>
+          <div class="gigante" id="gigante">
+            <div class="gigante__nombre" aria-hidden="true">NANA CARVAJAL</div>
+
+      <div class="sticker" data-giro="-10" style="--x:17%;--y:42%;--w:11;--fondo:var(--morado);--letra:var(--blanco)">
+        <svg viewBox="-50 -50 100 100" aria-hidden="true"><path class="ondas"/></svg><span>Diseño editorial</span>
+      </div>
+      <div class="sticker" data-giro="8" style="--x:36%;--y:14%;--w:9;--fondo:var(--coral);--letra:var(--marron)">
+        <svg viewBox="-50 -50 100 100" aria-hidden="true"><path class="ondas"/></svg><span>Fotografía</span>
+      </div>
+      <div class="sticker" data-giro="-6" style="--x:52%;--y:58%;--w:11.5;--fondo:var(--mostaza);--letra:var(--marron)">
+        <svg viewBox="-50 -50 100 100" aria-hidden="true"><path class="ondas"/></svg><span>Disponible para 2027</span>
+      </div>
+      <div class="sticker" data-giro="-8" style="--x:66%;--y:14%;--w:9;--fondo:var(--blanco);--letra:var(--marron)">
+        <svg viewBox="-50 -50 100 100" aria-hidden="true"><path class="ondas"/></svg><span>Branding</span>
+      </div>
+      <div class="sticker" data-giro="12" style="--x:83%;--y:42%;--w:11;--fondo:var(--petroleo-oscuro);--letra:var(--blanco)">
+        <svg viewBox="-50 -50 100 100" aria-hidden="true"><path class="ondas"/></svg><span>Ilustración y caricatura</span>
+      </div>
+      <div class="sticker sticker--estrella" aria-hidden="true" data-giro="0" style="--x:7%;--y:18%;--w:2.4;--fondo:var(--lila)">
+        <svg viewBox="0 0 24 24"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>
+      </div>
+      <div class="sticker sticker--estrella" aria-hidden="true" data-giro="0" style="--x:93%;--y:18%;--w:2.4;--fondo:var(--petroleo-oscuro)">
+        <svg viewBox="0 0 24 24"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>
+      </div>
+      <div class="sticker sticker--estrella" aria-hidden="true" data-giro="0" style="--x:26%;--y:3%;--w:1.8;--fondo:var(--mostaza)">
+        <svg viewBox="0 0 24 24"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>
+      </div>
+      <div class="sticker sticker--estrella" aria-hidden="true" data-giro="0" style="--x:76%;--y:3%;--w:1.8;--fondo:var(--coral)">
+        <svg viewBox="0 0 24 24"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>
+      </div>
+      <div class="sticker sticker--estrella" aria-hidden="true" data-giro="0" style="--x:30%;--y:92%;--w:1.9;--fondo:var(--lila)">
+        <svg viewBox="0 0 24 24"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>
+      </div>
+      <div class="sticker sticker--estrella" aria-hidden="true" data-giro="0" style="--x:70%;--y:92%;--w:1.9;--fondo:var(--mostaza)">
+        <svg viewBox="0 0 24 24"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>
+      </div>
+          </div>
+          <div class="pie__legal">
+            <span>© Nana Carvajal. <span>Todos los derechos reservados.</span></span>
+            <span>Hecho en Colombia</span>
+          </div>
+        </div>
+        <div class="pie__redes">
+          <a href="https://www.behance.net/nanacarvajal" target="_blank" rel="noopener">Behance</a><i></i>
+          <a href="https://www.linkedin.com/in/nanacarvajal/" target="_blank" rel="noopener">LinkedIn</a><i></i>
+          <a href="mailto:diacarvajalgarcia@gmail.com">Correo</a>
+        </div>
+      </footer>
+      <button class="arriba" id="arriba" type="button" aria-label="Volver arriba">↑</button>
+      <div class="punto" id="punto" aria-hidden="true"></div>
   <script src="../js/comun.js"></script>
 </body>
 </html>

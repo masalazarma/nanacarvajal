@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Projects — Nana Carvajal</title>
+  <title>Design, illustration and photography portfolio — Nana Carvajal</title>
   <meta name="description" content="Branding, editorial, illustration, photography and installations by Diana Carvajal.">
   <link rel="canonical" href="https://masalazarma.github.io/nanacarvajal/en/proyectos.html">
   <link rel="alternate" hreflang="es" href="https://masalazarma.github.io/nanacarvajal/proyectos.html">
@@ -17,7 +17,7 @@
   <meta property="og:site_name" content="Nana Carvajal">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://masalazarma.github.io/nanacarvajal/en/proyectos.html">
-  <meta property="og:title" content="Projects — Nana Carvajal">
+  <meta property="og:title" content="Design, illustration and photography portfolio — Nana Carvajal">
   <meta property="og:description" content="Branding, editorial, illustration, photography and installations by Diana Carvajal.">
   <meta property="og:image" content="https://masalazarma.github.io/nanacarvajal/images/ilustracion/mujer-y-gato.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -33,12 +33,39 @@
   <!-- Si se publicó una versión nueva, actualiza lo guardado en el navegador y recarga -->
   <script src="../js/version.js"></script>
   <link rel="stylesheet" href="../css/estilos.css">
-  <!-- Encabezado, contacto y pie compartidos. Va en el <head> porque el <body> los usa enseguida -->
+  <!-- Encabezado, contacto y pie compartidos, y el modo claro u oscuro. Va en el <head> para que la página no parpadee -->
   <script src="../js/partes.js"></script>
   <!-- /CABEZA -->
 </head>
 <body>
-  <script src="../js/poner.js" data-partes="banner encabezado"></script>
+  <!-- PARTES banner encabezado: las escribe herramientas/generar.mjs -->
+  <div class="banner"><i></i><span>✦ Taking on projects for 2027 ✦</span></div>
+
+      <a class="saltar" href="#contenido">Skip to content</a>
+      <header class="encabezado" id="encabezado">
+        <div class="encabezado__interior">
+          <a class="logo" href="index.html" aria-label="Nana Carvajal, home"><span>Nana</span> <span>Carvajal</span></a>
+          <nav class="menu" id="menu" aria-label="Main">
+            <a class="solo-celular" href="index.html">Home</a>
+            <a href="proyectos.html" aria-current="page">Projects</a><a href="index.html#servicios">Services</a><a href="sobre-mi.html">About me</a>
+            <div class="menu__ajustes">
+    <div class="idioma" role="group" aria-label="Idioma / Language">
+      <a href="../proyectos.html" hreflang="es" lang="es" aria-label="ES, español">ES</a>
+      <a href="../en/proyectos.html" hreflang="en" lang="en" aria-label="EN, English" aria-current="true">EN</a>
+    </div>
+    <button class="tema" type="button" aria-pressed="false">
+      <svg class="tema__luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      <svg class="tema__sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg>
+      <span class="tema__texto">Dark mode</span>
+    </button></div>
+          </nav>
+          <a class="boton boton--nav" href="#contacto">Contact me</a>
+          <button class="hamburguesa" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </header>
+  <!-- /PARTES -->
 
   <!-- Esta página tiene dos vistas (las alterna ../js/pagina-proyectos.js):
        - carpetas:  proyectos.html
@@ -57,12 +84,261 @@
 
     <!-- Vista 2: filtro a la izquierda y grilla de proyectos -->
     <section class="vista-grilla" id="vista-grilla" hidden>
+      <h2 class="oculto">Project list</h2>
       <div class="filtro" id="filtro"></div>
-      <div class="grilla" id="grilla"></div>
+      <div class="grilla" id="grilla"><!-- PARTES grilla: las escribe herramientas/generar.mjs -->
+  <a class="obra" href="proyectos/fundacion-rafael-pombo.html">
+        <div class="obra__imagen"><img src="../images/web/rafael-pombo/experiencia-ecologica-840.webp" srcset="../images/web/rafael-pombo/experiencia-ecologica-480.webp 480w, ../images/web/rafael-pombo/experiencia-ecologica-840.webp 840w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 36vw" width="840" height="840" alt="Ecological Experience at the Bogotá Book Fair" loading="lazy"></div>
+        <small>Branding</small>
+        <h3>Fundación Rafael Pombo</h3>
+        <p>Social media, event and Book Fair pieces for the foundation devoted to Rafael Pombo's work.</p>
+      </a>
+      <a class="obra" href="proyectos/caricatura-de-opinion.html">
+        <div class="obra__imagen"><img src="../images/web/caricatura/colombia-con-p-de-paro-960.webp" srcset="../images/web/caricatura/colombia-con-p-de-paro-480.webp 480w, ../images/web/caricatura/colombia-con-p-de-paro-900.webp 900w, ../images/web/caricatura/colombia-con-p-de-paro-960.webp 960w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 36vw" width="960" height="1320" alt="Cartoon: Colombia with S for strike" loading="lazy"></div>
+        <small>Illustration</small>
+        <h3>Editorial cartoons</h3>
+        <p>Graphic humour about Colombian current affairs, published in El Espectador's readers' cartoons section.</p>
+      </a>
+      <a class="obra" href="proyectos/diagramacion.html">
+        <div class="obra__imagen"><img src="../images/web/diagramacion/bodoni-letras-1280.webp" srcset="../images/web/diagramacion/bodoni-letras-480.webp 480w, ../images/web/diagramacion/bodoni-letras-900.webp 900w, ../images/web/diagramacion/bodoni-letras-1280.webp 1280w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 36vw" width="1600" height="1048" alt="Composition with Bodoni letters in red and black" loading="lazy"></div>
+        <small>Editorial</small>
+        <h3>Layout design</h3>
+        <p>Posters, campaigns, covers and graphic pieces, both personal and professional.</p>
+      </a>
+      <a class="obra" href="proyectos/fundacion-alejandra-velez.html">
+        <div class="obra__imagen"><img src="../images/web/alejandra-velez/ilustracion-flores-1229.webp" srcset="../images/web/alejandra-velez/ilustracion-flores-480.webp 480w, ../images/web/alejandra-velez/ilustracion-flores-900.webp 900w, ../images/web/alejandra-velez/ilustracion-flores-1229.webp 1229w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 36vw" width="1229" height="1229" alt="Illustration of a girl among flowers and butterflies" loading="lazy"></div>
+        <small>Branding</small>
+        <h3>Fundación Alejandra Vélez Mejía</h3>
+        <p>Brochure, illustration and pieces for the XXV Radioteletón Prensa 2024 fundraiser.</p>
+      </a>
+      <a class="obra" href="proyectos/logysto.html">
+        <div class="obra__imagen"><img src="../images/web/logysto/ebook-bodegas-432.webp" srcset="../images/web/logysto/ebook-bodegas-432.webp 432w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 36vw" width="432" height="768" alt="Story promoting the eBook" loading="lazy"></div>
+        <small>Branding</small>
+        <h3>Logysto</h3>
+        <p>Design, layout and content for a logistics startup.</p>
+      </a>
+      <a class="obra" href="proyectos/itsumo-technologies.html">
+        <div class="obra__imagen"><img src="../images/web/itsumo/portada-1280.webp" srcset="../images/web/itsumo/portada-480.webp 480w, ../images/web/itsumo/portada-900.webp 900w, ../images/web/itsumo/portada-1280.webp 1280w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 36vw" width="1600" height="900" alt="Cover of the visual identity manual" loading="lazy"></div>
+        <small>Branding</small>
+        <h3>Itsumo Technologies</h3>
+        <p>Visual identity for a company working on early diagnosis with AI, starting with cats.</p>
+      </a>
+      <a class="obra" href="proyectos/anawa-project.html">
+        <div class="obra__imagen"><img src="../images/web/anawa/criollos-889.webp" srcset="../images/web/anawa/criollos-480.webp 480w, ../images/web/anawa/criollos-889.webp 889w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 36vw" width="889" height="1109" alt="Post: mixed-breed dogs now have official recognition" loading="lazy"></div>
+        <small>Branding</small>
+        <h3>ANAWA Project</h3>
+        <p>Pieces for the foundation that cares for animals in La Guajira.</p>
+      </a>
+      <a class="obra" href="proyectos/proyecto-miauh.html">
+        <div class="obra__imagen"><img src="../images/web/proyecto-miauh/portada-1237.webp" srcset="../images/web/proyecto-miauh/portada-480.webp 480w, ../images/web/proyecto-miauh/portada-900.webp 900w, ../images/web/proyecto-miauh/portada-1237.webp 1237w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 36vw" width="1237" height="2200" alt="Proyecto Miauh collage with cats, a camera and photographs" loading="lazy"></div>
+        <small>Branding</small>
+        <h3>Fundación Proyecto Miauh</h3>
+        <p>Photography and graphic pieces promoting responsible cat adoption.</p>
+      </a>
+      <a class="obra" href="proyectos/hurakan.html">
+        <div class="obra__imagen"><img src="../images/web/hurakan/portada-1080.webp" srcset="../images/web/hurakan/portada-480.webp 480w, ../images/web/hurakan/portada-900.webp 900w, ../images/web/hurakan/portada-1080.webp 1080w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 36vw" width="1080" height="1350" alt="Project cover with writer Germán Castro Caycedo" loading="lazy"></div>
+        <small>Branding</small>
+        <h3>Hurakán</h3>
+        <p>Brand for the intellectual property agency of writer Germán Castro Caycedo.</p>
+      </a>
+      <a class="obra" href="proyectos/poker.html">
+        <div class="obra__imagen"><img src="../images/web/poker/en-las-buenas-454.webp" srcset="../images/web/poker/en-las-buenas-454.webp 454w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 36vw" width="454" height="454" alt="Two Poker cans and the text In good times and bad" loading="lazy"></div>
+        <small>Branding</small>
+        <h3>Poker</h3>
+        <p>Student advertising exercise featuring Poker beer.</p>
+      </a>
+      <a class="obra" href="proyectos/mediaciones.html">
+        <div class="obra__imagen"><img src="../images/web/mediaciones/edicion-26-612.webp" srcset="../images/web/mediaciones/edicion-26-480.webp 480w, ../images/web/mediaciones/edicion-26-612.webp 612w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 36vw" width="612" height="792" alt="Cover of Mediaciones, issue 26" loading="lazy"></div>
+        <small>Editorial</small>
+        <h3>Mediaciones magazine</h3>
+        <p>Covers for the academic journal Mediaciones, issues 25 and 26.</p>
+      </a>
+      <a class="obra" href="proyectos/acreditacion-tcgr.html">
+        <div class="obra__imagen"><img src="../images/web/tcgr/portada-1280.webp" srcset="../images/web/tcgr/portada-480.webp 480w, ../images/web/tcgr/portada-900.webp 900w, ../images/web/tcgr/portada-1280.webp 1280w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 36vw" width="1600" height="1000" alt="Cover of the 2020 self-assessment" loading="lazy"></div>
+        <small>Editorial</small>
+        <h3>TCGR accreditation</h3>
+        <p>Layout of the accreditation presentation for a UNIMINUTO programme.</p>
+      </a>
+      <a class="obra" href="proyectos/el-aquelarre.html">
+        <div class="obra__imagen"><img src="../images/web/aquelarre/afiche-1-990.webp" srcset="../images/web/aquelarre/afiche-1-480.webp 480w, ../images/web/aquelarre/afiche-1-900.webp 900w, ../images/web/aquelarre/afiche-1-990.webp 990w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 36vw" width="990" height="1530" alt="El Aquelarre poster, red version" loading="lazy"></div>
+        <small>Editorial</small>
+        <h3>El Aquelarre</h3>
+        <p>A series of three posters: “She will always find you”.</p>
+      </a>
+      <a class="obra" href="proyectos/byoga.html">
+        <div class="obra__imagen"><img src="../images/web/byoga/oso-742.webp" srcset="../images/web/byoga/oso-480.webp 480w, ../images/web/byoga/oso-742.webp 742w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 36vw" width="742" height="990" alt="Illustration of a spectacled bear" loading="lazy"></div>
+        <small>Illustration</small>
+        <h3>Byōga</h3>
+        <p>Psychedelic illustrations raising awareness of the harm done to wild animals.</p>
+      </a>
+      <a class="obra" href="proyectos/aves-del-territorio.html">
+        <div class="obra__imagen"><img src="../images/web/aves/duotambo-990.webp" srcset="../images/web/aves/duotambo-480.webp 480w, ../images/web/aves/duotambo-900.webp 900w, ../images/web/aves/duotambo-990.webp 990w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 36vw" width="990" height="1530" alt="Cover of Duotambo, your night-time friend" loading="lazy"></div>
+        <small>Illustration</small>
+        <h3>Birds of the territory: Currucutú</h3>
+        <p>“Duotambo, your night-time friend”: a children's booklet about the currucutú owl.</p>
+      </a>
+      <a class="obra" href="proyectos/las-doncellas-perversas.html">
+        <div class="obra__imagen"><img src="../images/web/doncellas/portada-1280.webp" srcset="../images/web/doncellas/portada-480.webp 480w, ../images/web/doncellas/portada-900.webp 900w, ../images/web/doncellas/portada-1280.webp 1280w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 36vw" width="1294" height="2000" alt="Cover of The wicked maidens" loading="lazy"></div>
+        <small>Illustration</small>
+        <h3>The wicked maidens</h3>
+        <p>Comic and character design about three villains who want to rule the villages.</p>
+      </a>
+      <a class="obra" href="proyectos/historia-barrio-minuto-de-dios.html">
+        <div class="obra__imagen"><img src="../images/web/barrio-minuto/victor-jaimes-1163.webp" srcset="../images/web/barrio-minuto/victor-jaimes-480.webp 480w, ../images/web/barrio-minuto/victor-jaimes-900.webp 900w, ../images/web/barrio-minuto/victor-jaimes-1163.webp 1163w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 36vw" width="1163" height="1600" alt="Caricature of Víctor Jaimes on a yellow background" loading="lazy"></div>
+        <small>Illustration</small>
+        <h3>Minuto de Dios neighbourhood history</h3>
+        <p>Caricature and video for a research project about the neighbourhood.</p>
+      </a>
+      <a class="obra" href="proyectos/retratos-y-personajes.html">
+        <div class="obra__imagen"><img src="../images/web/ilustracion/pareja-1067.webp" srcset="../images/web/ilustracion/pareja-480.webp 480w, ../images/web/ilustracion/pareja-900.webp 900w, ../images/web/ilustracion/pareja-1067.webp 1067w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 36vw" width="1067" height="602" alt="Portrait of a couple" loading="lazy"></div>
+        <small>Illustration</small>
+        <h3>Portraits and characters</h3>
+        <p>Personal digital illustration: portraits, cats and beloved characters.</p>
+      </a>
+      <a class="obra" href="proyectos/fotografia-de-retrato.html">
+        <div class="obra__imagen"><img src="../images/web/fotografia/gorro-de-lana-1200.webp" srcset="../images/web/fotografia/gorro-de-lana-480.webp 480w, ../images/web/fotografia/gorro-de-lana-900.webp 900w, ../images/web/fotografia/gorro-de-lana-1200.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 36vw" width="1200" height="1600" alt="Smiling portrait with a woolly hat, in black and white" loading="lazy"></div>
+        <small>Photography</small>
+        <h3>Photography</h3>
+        <p>Portraits, territory, elements of nature, remakes and everyday scenes.</p>
+      </a>
+      <a class="obra" href="proyectos/los-efectos-de-lo-antropogenico.html">
+        <div class="obra__imagen"><img src="../images/web/antropogenico/portada-1236.webp" srcset="../images/web/antropogenico/portada-480.webp 480w, ../images/web/antropogenico/portada-900.webp 900w, ../images/web/antropogenico/portada-1236.webp 1236w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 36vw" width="1236" height="1600" alt="Series cover" loading="lazy"></div>
+        <small>Photography</small>
+        <h3>The effects of the anthropogenic</h3>
+        <p>A body performance in photographs: a body covered in moss and flowers.</p>
+      </a>
+      <a class="obra" href="proyectos/fotografia-de-alimentos.html">
+        <div class="obra__imagen"><img src="../images/web/alimentos/calabazas-908.webp" srcset="../images/web/alimentos/calabazas-480.webp 480w, ../images/web/alimentos/calabazas-900.webp 900w, ../images/web/alimentos/calabazas-908.webp 908w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 36vw" width="908" height="1210" alt="Small pumpkins on a tray" loading="lazy"></div>
+        <small>Photography</small>
+        <h3>Food photography</h3>
+        <p>Food and product photography.</p>
+      </a>
+      <a class="obra" href="proyectos/fotografia-arquitectonica.html">
+        <div class="obra__imagen"><img src="../images/web/arquitectura/torre-en-contrapicado-1210.webp" srcset="../images/web/arquitectura/torre-en-contrapicado-480.webp 480w, ../images/web/arquitectura/torre-en-contrapicado-900.webp 900w, ../images/web/arquitectura/torre-en-contrapicado-1210.webp 1210w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 36vw" width="1210" height="908" alt="Tower seen from below" loading="lazy"></div>
+        <small>Photography</small>
+        <h3>Architectural photography</h3>
+        <p>Lines, staircases and towers: the city as composition.</p>
+      </a>
+      <a class="obra" href="proyectos/cuando-los-pajaros-cantaban.html">
+        <div class="obra__imagen"><img src="../images/web/pajaros/portada-1280.webp" srcset="../images/web/pajaros/portada-480.webp 480w, ../images/web/pajaros/portada-900.webp 900w, ../images/web/pajaros/portada-1280.webp 1280w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 36vw" width="1600" height="914" alt="Cover of the project When the birds sang" loading="lazy"></div>
+        <small>Installations</small>
+        <h3>When the birds sang</h3>
+        <p>Art installation for the International Communication Week.</p>
+      </a>
+      <a class="obra" href="proyectos/inter-fas-c-es.html">
+        <div class="obra__imagen"><img src="../images/web/inter-fas-c-es/craneo-1280.webp" srcset="../images/web/inter-fas-c-es/craneo-480.webp 480w, ../images/web/inter-fas-c-es/craneo-900.webp 900w, ../images/web/inter-fas-c-es/craneo-1280.webp 1280w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 36vw" width="1600" height="900" alt="Animal skull lit in violet" loading="lazy"></div>
+        <small>Installations</small>
+        <h3>INTER FAS(C)ES</h3>
+        <p>Immersive installation for UNIMINUTO's Muestra Jaguar 2023.</p>
+      </a>
+  <!-- /PARTES --></div>
     </section>
   </main>
 
-  <script src="../js/poner.js" data-partes="cierre pie"></script>
+  <!-- PARTES cierre pie: las escribe herramientas/generar.mjs -->
+  <section class="cierre">
+        <nav class="categorias" id="categorias" aria-label="Categories"><a href="proyectos.html?c=branding"><sup>01</sup><span>Branding</span></a><a href="proyectos.html?c=editorial"><sup>02</sup><span>Editorial</span></a><a href="proyectos.html?c=ilustracion"><sup>03</sup><span>Illustration</span></a><a href="proyectos.html?c=fotografia"><sup>04</sup><span>Photography</span></a><a href="proyectos.html?c=montajes"><sup>05</sup><span>Installations</span></a><a href="proyectos.html?c=todos"><sup>06</sup><span>All work</span></a></nav>
+        <div class="contacto aparece" id="contacto">
+          <div>
+            <span class="antetitulo">let's work together</span>
+            <h2>Tell me about your <em>project</em></h2>
+            <p>Branding, editorial, illustration or photography: tell me what you have in mind and we'll build it together.</p>
+            <a class="contacto__correo" href="mailto:diacarvajalgarcia@gmail.com">diacarvajalgarcia@gmail.com</a>
+          </div>
+          <!-- Al enviar: Formspree si hay ID en CONTACTO; si no, abre el correo (ver comun.js) -->
+          <form class="formulario" id="formulario" action="https://formspree.io/f/xnpvwkwv" method="post">
+            <label class="oculto" for="f-nombre">Your name</label>
+            <input id="f-nombre" type="text" name="nombre" autocomplete="name" required placeholder="Your name">
+            <label class="oculto" for="f-correo">Your email</label>
+            <input id="f-correo" name="email" type="email" spellcheck="false" autocomplete="email" required placeholder="Your email">
+            <label class="oculto" for="f-tipo">Project type</label>
+            <select id="f-tipo" name="servicio" required>
+              <option value="" disabled selected>What kind of project?</option>
+              <option>Brand identity</option><option>Illustration</option><option>Print and editorial</option><option>Social media</option><option>Merch and outdoor ads</option><option>Copywriting</option>
+              <option>Photography</option>
+              <option>Other</option>
+            </select>
+            <label class="oculto" for="f-mensaje">Your idea</label>
+            <textarea id="f-mensaje" name="mensaje" rows="2" placeholder="Tell me in one line what you have in mind"></textarea>
+            <!-- Trampa para robots: las personas no la ven y Formspree descarta lo que la llene -->
+            <input class="oculto" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="boton boton--lleno" type="submit">Send</button>
+            <p class="formulario__estado" id="f-estado" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <footer class="pie">
+        <div class="contenedor">
+          <div class="pie__columnas">
+            <div><h3>Navigation</h3><a href="index.html">Home</a><a href="proyectos.html" aria-current="page">Projects</a><a href="index.html#servicios">Services</a><a href="sobre-mi.html">About me</a></div>
+            <div>
+              <h3>Services</h3>
+              <a href="servicios/identidad-corporativa.html">Brand identity</a><a href="servicios/ilustracion.html">Illustration</a><a href="servicios/diseno-editorial.html">Print and editorial</a><a href="servicios/redes-sociales.html">Social media</a><a href="servicios/fotografia.html">Photography</a>
+            </div>
+            <div>
+              <h3>Let's connect</h3>
+              <a href="https://www.linkedin.com/in/nanacarvajal/" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="https://www.behance.net/nanacarvajal" target="_blank" rel="noopener">Behance</a>
+              <a href="mailto:diacarvajalgarcia@gmail.com">Email</a>
+            </div>
+            <div>
+              <h3>Availability</h3>
+              <p>Visual designer. Available for new work in 2027.</p>
+              <p>Manizales, Colombia</p>
+            </div>
+          </div>
+          <div class="gigante" id="gigante">
+            <div class="gigante__nombre" aria-hidden="true">NANA CARVAJAL</div>
+
+      <div class="sticker" data-giro="-10" style="--x:17%;--y:42%;--w:11;--fondo:var(--morado);--letra:var(--blanco)">
+        <svg viewBox="-50 -50 100 100" aria-hidden="true"><path class="ondas"/></svg><span>Editorial design</span>
+      </div>
+      <div class="sticker" data-giro="8" style="--x:36%;--y:14%;--w:9;--fondo:var(--coral);--letra:var(--marron)">
+        <svg viewBox="-50 -50 100 100" aria-hidden="true"><path class="ondas"/></svg><span>Photo</span>
+      </div>
+      <div class="sticker" data-giro="-6" style="--x:52%;--y:58%;--w:11.5;--fondo:var(--mostaza);--letra:var(--marron)">
+        <svg viewBox="-50 -50 100 100" aria-hidden="true"><path class="ondas"/></svg><span>Available for 2027</span>
+      </div>
+      <div class="sticker" data-giro="-8" style="--x:66%;--y:14%;--w:9;--fondo:var(--blanco);--letra:var(--marron)">
+        <svg viewBox="-50 -50 100 100" aria-hidden="true"><path class="ondas"/></svg><span>Branding</span>
+      </div>
+      <div class="sticker" data-giro="12" style="--x:83%;--y:42%;--w:11;--fondo:var(--petroleo-oscuro);--letra:var(--blanco)">
+        <svg viewBox="-50 -50 100 100" aria-hidden="true"><path class="ondas"/></svg><span>Illustration &amp; cartoons</span>
+      </div>
+      <div class="sticker sticker--estrella" aria-hidden="true" data-giro="0" style="--x:7%;--y:18%;--w:2.4;--fondo:var(--lila)">
+        <svg viewBox="0 0 24 24"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>
+      </div>
+      <div class="sticker sticker--estrella" aria-hidden="true" data-giro="0" style="--x:93%;--y:18%;--w:2.4;--fondo:var(--petroleo-oscuro)">
+        <svg viewBox="0 0 24 24"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>
+      </div>
+      <div class="sticker sticker--estrella" aria-hidden="true" data-giro="0" style="--x:26%;--y:3%;--w:1.8;--fondo:var(--mostaza)">
+        <svg viewBox="0 0 24 24"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>
+      </div>
+      <div class="sticker sticker--estrella" aria-hidden="true" data-giro="0" style="--x:76%;--y:3%;--w:1.8;--fondo:var(--coral)">
+        <svg viewBox="0 0 24 24"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>
+      </div>
+      <div class="sticker sticker--estrella" aria-hidden="true" data-giro="0" style="--x:30%;--y:92%;--w:1.9;--fondo:var(--lila)">
+        <svg viewBox="0 0 24 24"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>
+      </div>
+      <div class="sticker sticker--estrella" aria-hidden="true" data-giro="0" style="--x:70%;--y:92%;--w:1.9;--fondo:var(--mostaza)">
+        <svg viewBox="0 0 24 24"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>
+      </div>
+          </div>
+          <div class="pie__legal">
+            <span>© Nana Carvajal. <span>All rights reserved.</span></span>
+            <span>Made in Colombia</span>
+          </div>
+        </div>
+        <div class="pie__redes">
+          <a href="https://www.behance.net/nanacarvajal" target="_blank" rel="noopener">Behance</a><i></i>
+          <a href="https://www.linkedin.com/in/nanacarvajal/" target="_blank" rel="noopener">LinkedIn</a><i></i>
+          <a href="mailto:diacarvajalgarcia@gmail.com">Email</a>
+        </div>
+      </footer>
+      <button class="arriba" id="arriba" type="button" aria-label="Back to top">↑</button>
+      <div class="punto" id="punto" aria-hidden="true"></div>
+  <!-- /PARTES -->
   <script src="../js/proyectos.js"></script>
   <script src="../js/comun.js"></script>
   <script src="../js/pagina-proyectos.js"></script>

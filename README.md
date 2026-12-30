@@ -15,6 +15,7 @@ Se editan a mano
 
 Los crea el generador (no se editan: se pierde el cambio)
   proyectos/           una página por proyecto
+  servicios/           una página por servicio
   en/                  todo el sitio en inglés
   404.html             página de error
   sitemap.xml, robots.txt   para los buscadores
@@ -33,6 +34,8 @@ node herramientas/generar.mjs
 ```
 
 Hazlo siempre que cambies un proyecto, un texto de las páginas, el correo o las redes. Sin este paso, las páginas de proyectos y las de inglés quedan con el contenido anterior.
+
+El generador también copia el menú, los servicios, el contacto y el pie dentro de cada página, entre `<!-- PARTES -->` y `<!-- /PARTES -->`. Así los leen los buscadores y las IA que no ejecutan JavaScript. No escribas entre esas marcas: se edita en `js/partes.js`.
 
 ## A) Cómo editar
 
@@ -72,6 +75,9 @@ El título y la descripción que muestra Google están en `PAGINAS`, dentro de `
 - `SERVICIOS`: las tarjetas de Inicio y las opciones del formulario. Van sin precios.
 - `CLIENTES`: para mostrar un logo, guárdalo en `images/logos/` y escribe la ruta, por ejemplo `logo: "images/logos/el-tiempo.png"`. Vacío, se ve el nombre. `fondo` es el color de la ficha; un logo blanco necesita uno oscuro. Confirma con cada cliente que se puede usar su logo.
 
+### Páginas de servicios (`herramientas/servicios.mjs`)
+Cada bloque es una página, con su título, sus textos en los dos idiomas y los proyectos que la acompañan. Escribe solo lo que se pueda respaldar con un trabajo. Las preguntas frecuentes están en `index.html`.
+
 ### Colores (`css/estilos.css`)
 Están en las primeras líneas, en `:root`. Por ejemplo, `--morado: #7c366a;`. Cambiar un valor lo cambia en todo el sitio.
 
@@ -107,14 +113,22 @@ Es automático: no hay que cambiar ningún número. Al mezclar código en `main`
 - Una página que ya estaba abierta se actualiza al volver a cargarla o al pasar a otra.
 - Depende de **Deploy from a branch** (sección C). Si algún día se agrega un archivo `.nojekyll`, `version.txt` deja de actualizarse.
 
-## D) Aparecer en Google
+## D) Aparecer en Google y en las IA
 `sitemap.xml` es el mapa del sitio: la lista de todas las páginas en los dos idiomas. Google no lo encuentra solo mientras el sitio esté en `github.io`, así que hay que entregárselo:
 
 1. Entra a [Google Search Console](https://search.google.com/search-console) y agrega una propiedad de tipo **Prefijo de la URL** con `https://masalazarma.github.io/nanacarvajal/`.
-2. Para verificarla, elige **Etiqueta HTML**. Pega esa etiqueta en `herramientas/generar.mjs`, dentro de la función `cabeza`, debajo de `<meta charset="utf-8">`. Ejecuta el generador, publica y pulsa **Verificar**.
+2. Para verificarla, elige **Etiqueta HTML**. Copia solo el código que va en `content="..."` y pégalo en `VERIFICACION.google`, al inicio de `herramientas/generar.mjs`. Ejecuta el generador, publica y pulsa **Verificar**.
 3. En **Sitemaps** escribe `sitemap.xml` y envíalo.
 
-Google puede tardar días o semanas en mostrar las páginas.
+4. En **Inspección de URLs**, pega la dirección de Inicio y la de cada servicio, y pulsa **Solicitar indexación**.
+5. Repite el registro en [Bing Webmaster Tools](https://www.bing.com/webmasters), que permite importar el sitio desde Search Console. Si pide un código, va en `VERIFICACION.bing`.
+
+Google puede tardar días o semanas en mostrar las páginas, y nadie puede garantizar un puesto ni que una IA recomiende a alguien. Fuera del sitio, lo que más ayuda es:
+
+- **Enlaces hacia el sitio** desde Behance, LinkedIn y las páginas de clientes, con el mismo nombre y la misma ciudad en todas partes.
+- **Perfil de Empresa en Google**, si Diana atiende clientes en persona. Quien trabaja desde su casa y visita a sus clientes debe ocultar la dirección. Un negocio solo en línea [no cumple los requisitos](https://support.google.com/business/answer/3038177).
+- **Reseñas reales** de clientes en ese perfil.
+- **Dominio propio** (sección E).
 
 ## E) Dominio propio
 Mientras el sitio esté en `github.io`, los buscadores no leen su `robots.txt`, porque solo miran el de la raíz del dominio. Con dominio propio sí lo leen, y ahí encuentran el mapa del sitio.
