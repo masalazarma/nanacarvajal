@@ -7,8 +7,8 @@ GitHub ejecuta tres verificaciones en cada pull request (`.github/workflows/prue
 | Verificación | Qué revisa |
 |---|---|
 | **Linter** | Errores y malas prácticas en el JavaScript, el CSS y el HTML |
-| **Pruebas unitarias** | Que los proyectos tengan sus textos en los dos idiomas, que las fotos existan y no se repitan entre proyectos, que los enlaces sirvan y que no se publiquen teléfonos ni precios. También las páginas generadas: una por proyecto e idioma, datos para Google y redes, mapa del sitio y copias livianas de las fotos |
-| **Pruebas E2E** | El sitio en un navegador real, en computador y celular: todas las páginas, idioma, modo oscuro, categorías, galerías y formulario. El menú con mouse, dedo y teclado. Las animaciones y videos se pueden pausar, y nada salta al cargar. Accesibilidad de las páginas principales |
+| **Pruebas unitarias** | Que los proyectos tengan sus textos en los dos idiomas, que las fotos existan y no se repitan entre proyectos, que los enlaces sirvan y que no se publiquen teléfonos ni precios. También las páginas generadas: una por proyecto e idioma, datos para Google y redes, mapa del sitio y copias livianas de las fotos. Y que todas lleven la política de seguridad, sin código dentro del HTML |
+| **Pruebas E2E** | El sitio en un navegador real, en computador y celular: todas las páginas, idioma, modo oscuro, categorías, galerías y formulario. El menú con mouse, dedo y teclado. Las animaciones y videos se pueden pausar, y nada salta al cargar. Accesibilidad de las páginas principales. Bloqueo de código inyectado |
 
 El formulario se prueba con un Formspree simulado: nunca se envía un mensaje real.
 

@@ -33,7 +33,9 @@ for (const ruta of ["index.html", "proyectos.html", "sobre-mi.html", rutaProyect
   test(`${ruta} es accesible`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(ruta);
-    const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+    // preload: false, para que axe no descargue por su cuenta las fuentes de Google:
+    // la política de seguridad del sitio lo bloquea
+    const { violations } = await new AxeBuilder({ page }).options({ preload: false }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     const graves = violations.filter((v) => ["serious", "critical"].includes(v.impact));
     expect(graves.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(" | ")}`)).toEqual([]);
   });

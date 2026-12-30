@@ -63,7 +63,24 @@ const DIANA = {
 };
 const jsonLd = (datos) => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...datos }).replace(/</g, "\\u003c")}</script>`;
 
-/* Todo lo que va dentro de <head> */
+/* Política de seguridad (CSP): le dice al navegador qué puede usar la página.
+   Solo ejecuta los archivos .js del propio sitio, así que un código inyectado
+   en el HTML no corre ni puede enviar datos a otra parte. Para usar un servicio
+   nuevo hay que agregarlo aquí y en proyecto.html (ver README, sección F).
+   Los estilos llevan 'unsafe-inline' por los atributos style="--x:..." */
+const SEGURIDAD = [
+  "default-src 'none'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src https://fonts.gstatic.com",
+  "img-src 'self' data:",
+  "media-src 'self'",
+  "connect-src 'self' https://formspree.io",
+  "form-action 'self' https://formspree.io",
+  "base-uri 'none'",
+].join("; ");
+
+/* Todo lo que va dentro de <head>. La política va antes que cualquier archivo */
 function cabeza({ archivo, titulo, descripcion, imagen, idioma, raiz, datos, indexar = true }) {
   const buscadores = indexar ? `
   <link rel="canonical" href="${url(archivo, idioma)}">
@@ -82,6 +99,7 @@ function cabeza({ archivo, titulo, descripcion, imagen, idioma, raiz, datos, ind
   <meta name="twitter:card" content="summary_large_image">` : "";
   return `
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="${SEGURIDAD}">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${attr(titulo)}</title>
   <meta name="description" content="${attr(descripcion)}">${buscadores}
