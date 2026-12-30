@@ -52,18 +52,61 @@ test("«Cotizar» deja elegido el servicio en el formulario", async ({ page }) =
   await expect(page.locator("#f-tipo option:checked")).toHaveText(SERVICIOS[2].es);
 });
 
-test("mientras envía avisa y no deja mandar el mensaje dos veces", async ({ page, formspree }) => {
+/* Deja el envío esperando, como en una conexión lenta. Devuelve cómo responderlo */
+function demorar(formspree) {
   let responder;
   formspree.espera = new Promise((r) => { responder = r; });
+  return responder;
+}
+const boton = (page) => page.locator("#formulario button[type=submit]");
+const animacion = (page) => boton(page).evaluate((b) => getComputedStyle(b, "::before").animationName);
+
+for (const [nombre, codigo, respuesta] of [["llega", 200, "Gracias"], ["falla", 500, "No se pudo"]]) {
+  test(`el botón se bloquea y muestra que está cargando hasta que el mensaje ${nombre}`, async ({ page, formspree }) => {
+    formspree.codigo = codigo;
+    const responder = demorar(formspree);
+    await llenar(page);
+    const normal = await boton(page).evaluate((b) => getComputedStyle(b).backgroundColor);
+    expect(await animacion(page)).toBe("none");
+
+    await boton(page).dblclick();
+    await expect(boton(page)).toBeDisabled();
+    await expect(boton(page)).toHaveText("Enviando…");
+    await expect(page.locator("#f-estado")).toHaveText("Enviando…"); // para lectores de pantalla
+    expect(await animacion(page)).toBe("girar");
+    await page.mouse.move(0, 0);
+    await expect.poll(() => boton(page).evaluate((b) => getComputedStyle(b).backgroundColor)).not.toBe(normal);
+
+    // Otros intentos de enviarlo mientras tanto
+    await boton(page).click({ force: true });
+    await page.locator("#f-nombre").press("Enter");
+    await page.locator("#formulario").evaluate((f) => f.requestSubmit());
+    await page.waitForTimeout(300); // tiempo para un segundo envío que no debería ocurrir
+    expect(formspree.envios).toHaveLength(1);
+    await expect(boton(page)).toBeDisabled();
+
+    responder();
+    await expect(page.locator("#f-estado")).toContainText(respuesta);
+    await expect(boton(page)).toBeEnabled();
+    await expect(boton(page)).toHaveText("Enviar");
+    expect(await animacion(page)).toBe("none");
+    expect(formspree.envios).toHaveLength(1);
+  });
+}
+
+test("si no hay respuesta en 30 segundos, avisa y desbloquea el botón", async ({ page, formspree }) => {
+  await page.clock.install();
+  const responder = demorar(formspree);
   await llenar(page);
   await enviar(page);
-  await expect(page.locator("#formulario button[type=submit]")).toBeDisabled();
-  await expect(page.locator("#f-estado")).toHaveText("Enviando…");
-  await page.locator("#f-nombre").press("Enter");
+  await expect.poll(() => formspree.envios.length).toBe(1);
+  await page.clock.fastForward(29_000);
+  await expect(boton(page)).toBeDisabled();
+  await page.clock.fastForward(2_000);
+  await expect(page.locator("#f-estado")).toContainText(CONTACTO.correo);
+  await expect(boton(page)).toBeEnabled();
+  await expect(page.locator("#f-nombre")).toHaveValue("Ana Prueba");
   responder();
-  await expect(page.locator("#f-estado")).toContainText("Gracias");
-  await expect(page.locator("#formulario button[type=submit]")).toBeEnabled();
-  expect(formspree.envios).toHaveLength(1);
 });
 
 test("envía al formulario de Diana, con la trampa para robots vacía y escondida", async ({ page, formspree }) => {
@@ -78,12 +121,16 @@ test("envía al formulario de Diana, con la trampa para robots vacía y escondid
   expect(formspree.envios[0].postDataJSON()._gotcha).toBe("");
 });
 
-test("en inglés responde en inglés", async ({ page }) => {
+test("en inglés responde en inglés", async ({ page, formspree }) => {
   await page.goto("en/index.html");
   await page.locator("#f-nombre").fill("Ana");
   await page.locator("#f-correo").fill("ana@example.com");
   await page.locator("#f-tipo").selectOption({ label: SERVICIOS[1].en });
   await page.locator("#f-mensaje").fill("A book");
+  const responder = demorar(formspree);
   await enviar(page);
+  await expect(boton(page)).toHaveText("Sending…");
+  responder();
   await expect(page.locator("#f-estado")).toContainText("Thank");
+  await expect(boton(page)).toHaveText("Send");
 });
