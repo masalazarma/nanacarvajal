@@ -9,8 +9,7 @@
      5. Cintas, botón de pausa y videos
      6. Formulario de contacto
      7. Pie: nombre gigante y stickers que esquivan el cursor
-     8. Punto rojo del cursor
-     9. Línea de tiempo (solo en Sobre mí)
+     8. Línea de tiempo (solo en Sobre mí)
    Va al final del <body>, cuando el HTML ya existe.
    ========================================================================== */
 
@@ -219,6 +218,9 @@ $("#formulario")?.addEventListener("submit", async (e) => {
   const correo = $("#f-correo").value.trim();
   const tipo = $("#f-tipo").selectedOptions[0].textContent.trim();
   const idea = $("#f-mensaje").value.trim();
+  // El navegador acepta un campo lleno de espacios: se vacía y se vuelve a pedir
+  for (const [campo, texto] of [["#f-nombre", nombre], ["#f-mensaje", idea]]) if (!texto) $(campo).value = "";
+  if (!e.target.reportValidity()) return;
   const asunto = `${en ? "Quote" : "Cotización"}: ${tipo}`;
 
   if (!CONTACTO.formspree) {
@@ -245,7 +247,7 @@ $("#formulario")?.addEventListener("submit", async (e) => {
     });
     if (!r.ok) throw new Error(r.status);
     e.target.reset();
-    estado.textContent = en ? "Thank you! I'll reply soon." : "¡Gracias! Te respondo pronto.";
+    estado.textContent = `${en ? "Thank you!" : "¡Gracias!"} ${Idioma.t(CONTACTO.respuesta)}`;
   } catch {
     estado.textContent = en ? `It couldn't be sent. Write to ${CONTACTO.correo}` : `No se pudo enviar. Escribe a ${CONTACTO.correo}`;
   } finally {
@@ -256,7 +258,7 @@ $("#formulario")?.addEventListener("submit", async (e) => {
   }
 });
 
-/* Los botones "Cotizar" dejan elegido su servicio (la opción 0 es la pregunta) */
+/* "Cotizar" y "Quiero algo así" dejan elegido su servicio (la opción 0 es "Elige una opción") */
 $$("[data-cotizar]").forEach((b) => b.addEventListener("click", () => {
   $("#f-tipo").selectedIndex = Number(b.dataset.cotizar) + 1;
 }));
@@ -307,18 +309,7 @@ if (gigante) {
 }
 
 
-/* 8. PUNTO DEL CURSOR ------------------------------------------------------ */
-const punto = $("#punto");
-if (punto && matchMedia("(hover: hover)").matches && !pocoMovimiento) {
-  addEventListener("pointermove", (e) => {
-    punto.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
-  }, { passive: true });
-} else {
-  punto?.remove();
-}
-
-
-/* 9. LÍNEA DE TIEMPO ------------------------------------------------------- */
+/* 8. LÍNEA DE TIEMPO ------------------------------------------------------- */
 const linea = $("#linea");
 if (linea) {
   const hitos = $$(".hito", linea);

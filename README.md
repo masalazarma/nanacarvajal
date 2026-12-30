@@ -71,8 +71,9 @@ Cada texto lleva sus dos idiomas juntos: español entre las etiquetas e inglés 
 El título y la descripción que muestra Google están en `PAGINAS`, dentro de `herramientas/generar.mjs`.
 
 ### Contacto, servicios y clientes (`js/partes.js`)
-- `CONTACTO`: correo y redes. El teléfono no se publica.
-- `SERVICIOS`: las tarjetas de Inicio y las opciones del formulario. Van sin precios.
+- `CONTACTO`: correo, redes y `respuesta`, el plazo que se promete junto al formulario (también está en las preguntas de `index.html`). El teléfono no se publica.
+- `SERVICIOS`: las tarjetas de Inicio y las opciones del formulario. Van sin precios. «Ver ejemplos» lleva a la página del servicio o, si no tiene, a lo que diga `ejemplos`.
+- `CATEGORIAS`: `servicio` es lo que queda elegido en el formulario al pulsar «Quiero algo así». Un proyecto puede llevar el suyo en `js/proyectos.js`.
 - `CLIENTES`: la tira de logos de Inicio. Guarda el logo en `images/logos/`, en negro y con fondo transparente (en modo oscuro pasa solo a blanco), y escribe la ruta en `logo`, las medidas del archivo en `ancho` y `alto`, y la altura en pantalla en `visible`. Sin logo, se ve el nombre. Confirma con cada cliente que se puede usar su logo.
 
 ### Páginas de servicios (`herramientas/servicios.mjs`)

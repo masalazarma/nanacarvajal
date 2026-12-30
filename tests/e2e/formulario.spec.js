@@ -23,6 +23,7 @@ test("envía los datos una vez, agradece y queda vacío", async ({ page, formspr
   await llenar(page);
   await enviar(page);
   await expect(page.locator("#f-estado")).toContainText("Gracias");
+  await expect(page.locator("#f-estado")).toContainText("3 días hábiles");
   await expect(page.locator("#f-nombre")).toHaveValue("");
   expect(formspree.envios).toHaveLength(1);
   const cuerpo = formspree.envios[0].postData();
@@ -45,6 +46,39 @@ test("no envía si falta un dato o el correo está mal escrito", async ({ page, 
   expect(await page.locator("#f-correo").evaluate((c) => c.validity.valid)).toBe(false);
   await expect(page.locator("#f-estado")).toBeEmpty();
   expect(formspree.envios).toHaveLength(0);
+});
+
+test("no envía sin mensaje, ni con uno de solo espacios", async ({ page, formspree }) => {
+  await llenar(page);
+  for (const vacio of ["", "   \n "]) {
+    await page.locator("#f-mensaje").fill(vacio);
+    await enviar(page);
+    expect(await page.locator("#f-mensaje").evaluate((c) => c.validity.valueMissing)).toBe(true);
+    await expect(page.locator("#f-estado")).toBeEmpty();
+  }
+  expect(formspree.envios).toHaveLength(0);
+});
+
+test("cada campo tiene su nombre a la vista y se dice cuándo responde", async ({ page }) => {
+  for (const [pagina, plazo] of [["index.html", "3 días hábiles"], ["en/index.html", "3 business days"]]) {
+    await page.goto(pagina);
+    for (const id of ["f-nombre", "f-correo", "f-tipo", "f-mensaje"]) {
+      const nombre = await page.locator(`label[for="${id}"]`).boundingBox();
+      const campo = await page.locator(`#${id}`).boundingBox();
+      expect(nombre.height).toBeGreaterThan(10);
+      expect(nombre.y + nombre.height).toBeLessThanOrEqual(campo.y);
+    }
+    await expect(page.locator(".formulario__plazo")).toContainText(plazo);
+  }
+});
+
+test("«Contáctame» deja la tarjeta completa debajo del menú", async ({ page }) => {
+  await page.locator(".boton--nav").click();
+  await expect(page.locator("#contacto")).toBeInViewport();
+  const espacio = () => page.evaluate(() => document.querySelector("#contacto").getBoundingClientRect().top - document.querySelector("#encabezado").getBoundingClientRect().bottom);
+  await page.waitForTimeout(1800); // bajada suave y aparición de la tarjeta
+  expect(await espacio()).toBeGreaterThanOrEqual(0);
+  expect(await espacio()).toBeLessThan(80);
 });
 
 test("«Cotizar» deja elegido el servicio en el formulario", async ({ page }) => {
@@ -132,5 +166,6 @@ test("en inglés responde en inglés", async ({ page, formspree }) => {
   await expect(boton(page)).toHaveText("Sending…");
   responder();
   await expect(page.locator("#f-estado")).toContainText("Thank");
+  await expect(page.locator("#f-estado")).toContainText("3 business days");
   await expect(boton(page)).toHaveText("Send");
 });

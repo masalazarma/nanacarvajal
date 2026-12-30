@@ -77,6 +77,7 @@ const PROYECTOS = [
   {
     id: "fundacion-rafael-pombo",
     categoria: "branding",
+    servicio: "redes-sociales",
     titulo: "Fundación Rafael Pombo",
     resumen: { es: "Piezas para redes, eventos y Feria del Libro de la fundación dedicada a la obra de Rafael Pombo.", en: "Social media, event and Book Fair pieces for the foundation devoted to Rafael Pombo's work." },
     texto: {
@@ -193,6 +194,7 @@ const PROYECTOS = [
   {
     id: "logysto",
     categoria: "branding",
+    servicio: "redes-sociales",
     titulo: "Logysto",
     resumen: { es: "Diseño, diagramación y contenido para una startup de logística.", en: "Design, layout and content for a logistics startup." },
     texto: {
@@ -238,6 +240,7 @@ const PROYECTOS = [
   {
     id: "anawa-project",
     categoria: "branding",
+    servicio: "redes-sociales",
     titulo: "ANAWA Project",
     resumen: { es: "Piezas para la fundación que cuida a los animales de La Guajira.", en: "Pieces for the foundation that cares for animals in La Guajira." },
     texto: {
@@ -258,6 +261,7 @@ const PROYECTOS = [
   {
     id: "proyecto-miauh",
     categoria: "branding",
+    servicio: "redes-sociales",
     titulo: "Fundación Proyecto Miauh",
     resumen: { es: "Fotografía y piezas gráficas para promover la adopción responsable de gatos.", en: "Photography and graphic pieces promoting responsible cat adoption." },
     texto: {
@@ -291,6 +295,7 @@ const PROYECTOS = [
   {
     id: "poker",
     categoria: "branding",
+    servicio: "ilustracion",
     titulo: "Poker",
     resumen: { es: "Ejercicio académico de publicidad con la cerveza Poker.", en: "Student advertising exercise featuring Poker beer." },
     texto: {

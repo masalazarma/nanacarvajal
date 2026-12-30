@@ -30,7 +30,7 @@ const VERIFICACION = { google: "8t7A0Z9kJcRq-lCej6BMbpx07gEyyp24C6bloqbNnVU", bi
 process.chdir(new URL("..", import.meta.url).pathname);
 const leer = (archivo) => readFileSync(archivo, "utf8");
 const codigo = `${leer("js/partes.js")}\n${leer("js/proyectos.js")}
-  this.datos = { CONTACTO, CATEGORIAS, SERVICIOS, PROYECTOS, etiquetaFoto, tarjetaProyecto, Partes };`;
+  this.datos = { CONTACTO, CATEGORIAS, SERVICIOS, PROYECTOS, etiquetaFoto, tarjetaProyecto, opcionFormulario, Partes };`;
 /* Los ejecuta como si estuvieran en una página: "ficha" son sus data-raiz, data-base y data-pagina */
 function ejecutar(idioma = "es", ficha = {}) {
   const entorno = {
@@ -40,7 +40,7 @@ function ejecutar(idioma = "es", ficha = {}) {
   vm.runInNewContext(codigo, entorno);
   return entorno.datos;
 }
-const { CONTACTO, CATEGORIAS, SERVICIOS, PROYECTOS, etiquetaFoto } = ejecutar();
+const { CONTACTO, CATEGORIAS, SERVICIOS, PROYECTOS, etiquetaFoto, opcionFormulario } = ejecutar();
 
 /* --- Páginas escritas a mano: título y descripción en cada idioma --- */
 const PAGINAS = [
@@ -227,13 +227,15 @@ function paginaProyecto(proyecto, siguiente, idioma) {
     const total = fila.reduce((suma, f) => suma + f.ancho / f.alto, 0);
     const solaVertical = fila.length === 1 && fila[0].ancho <= fila[0].alto;
     const piezas = fila.map((f) => {
-      const forma = `style="--p:${(f.ancho / f.alto).toFixed(4)}"`;
+      // El id permite enlazar una pieza: proyectos/ID.html#foto-NOMBRE
+      const forma = `id="foto-${f.ruta.split("/").pop()}" style="--p:${(f.ancho / f.alto).toFixed(4)}"`;
       if (f.esVideo) {
         return `<div class="video" ${forma} role="group" aria-label="${attr(idioma === "en" ? f.altEn : f.alt)}"><video src="${raiz}${f.src}" poster="${raiz}${f.poster}" width="${f.ancho}" height="${f.alto}" preload="none" muted loop playsinline></video><button type="button" aria-label="${x({ es: "Reproducir", en: "Play" })}" data-reproducir="${x({ es: "Reproducir", en: "Play" })}" data-pausar="${x({ es: "Pausar", en: "Pause" })}"></button></div>`;
       }
       // Parte del ancho de la pantalla que ocupa: así el navegador elige el archivo justo
       const parte = solaVertical ? 0.74 : f.ancho / f.alto / total;
-      const sizes = `(max-width: 980px) ${Math.ceil(parte * 100)}vw, calc((100vw - 420px) * ${parte.toFixed(2)})`;
+      // En celular va una pieza por fila
+      const sizes = `(max-width: 640px) 100vw, (max-width: 980px) ${Math.ceil(parte * 100)}vw, calc((100vw - 420px) * ${parte.toFixed(2)})`;
       return etiquetaFoto(f, { raiz, idioma, sizes, extra: `${forma} ${n === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}` });
     }).join("\n        ");
     return `<div class="fila${solaVertical ? " fila--sola-vertical" : ""}">
@@ -256,15 +258,20 @@ ${AVISO}
 
   <main class="detalle" id="contenido" tabindex="-1">
     <div class="detalle__barra">
-      <a class="detalle__volver" href="../proyectos.html?c=${categoria.id}">← ${x({ es: "Volver", en: "Back" })}</a>
+      <a class="detalle__volver" href="../proyectos.html?c=${categoria.id}">← ${x(categoria)}</a>
       <h1>${titulo}</h1>${dato(x({ es: "Categoría", en: "Category" }), x(categoria))}${dato(x({ es: "Qué hice", en: "What I did" }), `<div class="chips">${x(proyecto.hice).map((h) => `<span>${h}</span>`).join("")}</div>`)}${dato(x({ es: "Sobre el proyecto", en: "About the project" }), x(proyecto.texto).map((p) => `<p>${p}</p>`).join(""))}${enlaces ? dato(x({ es: "Enlaces", en: "Links" }), enlaces) : ""}
       <div class="detalle__llamado">
-        <a class="boton" href="${attr(behance.url)}" target="_blank" rel="noopener">${behance.texto} ↗</a>
+        <a class="boton" href="#contacto" data-cotizar="${opcionFormulario(proyecto.servicio ?? categoria.servicio)}">${x({ es: "Quiero algo así", en: "I want something like this" })}</a>
+        <a class="detalle__behance" href="${attr(behance.url)}" target="_blank" rel="noopener">${behance.texto} ↗</a>
         <a class="detalle__siguiente" href="${siguiente.id}.html">${x({ es: "Siguiente", en: "Next" })}: ${x(siguiente.titulo)} →</a>
       </div>
     </div>
     <div class="detalle__galeria" id="galeria">
       ${galeria}
+      <a class="siguiente" href="${siguiente.id}.html" style="--fondo:${CATEGORIAS.find((c) => c.id === siguiente.categoria).fondo}">
+        <small>${x({ es: "Siguiente proyecto", en: "Next project" })}</small>
+        <b>${x(siguiente.titulo)}&nbsp;→</b>
+      </a>
     </div>
   </main>
 
@@ -295,8 +302,6 @@ function paginaServicio(servicio, idioma) {
     if (!p) throw new Error(`${archivo}: no existe el proyecto "${id}"`);
     return p;
   });
-  // La fotografía no está en SERVICIOS: en el formulario va justo después de ellos
-  const opcion = enLista === -1 ? SERVICIOS.length : enLista;
   const titulo = x(servicio.titulo);
   const datos = {
     "@type": "Service", name: titulo, description: x(servicio.descripcion), url: url(archivo, idioma),
@@ -319,7 +324,7 @@ ${AVISO}
           ${x(servicio.texto).map((p) => `<p class="bajada">${p}</p>`).join("\n          ")}
           <p class="bajada">${x({ es: "Trabajo de forma freelance en Manizales y a distancia con clientes de cualquier parte del mundo.", en: "I work freelance in Manizales and remotely with clients anywhere in the world." })}</p>
           <div class="acciones">
-            <a class="boton boton--lleno" href="#contacto" data-cotizar="${opcion}">${x({ es: "Cotizar", en: "Get a quote" })}</a>
+            <a class="boton boton--lleno" href="#contacto" data-cotizar="${opcionFormulario(servicio.id)}">${x({ es: "Cotizar", en: "Get a quote" })}</a>
           </div>
         </div>
         <div class="oferta__incluye">
