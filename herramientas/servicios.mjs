@@ -15,7 +15,7 @@ export const PAGINAS_SERVICIO = [
     id: "identidad-corporativa",
     titulo: { es: "Diseño de logo e identidad corporativa en Manizales", en: "Logo and brand identity design in Manizales" },
     descripcion: {
-      es: "Diseño de logo, manual de marca, paleta y tipografías en Manizales y a distancia en Colombia. Mira las marcas de Itsumo Technologies y Hurakán.",
+      es: "Diseño de logo, manual de marca, paleta y tipografías en Manizales, Colombia, y a distancia. Mira las marcas de Itsumo Technologies y Hurakán.",
       en: "Logo, brand guidelines, palette and typeface design in Manizales, Colombia, and remotely. See the Itsumo Technologies and Hurakán brands.",
     },
     texto: {
@@ -34,7 +34,7 @@ export const PAGINAS_SERVICIO = [
     id: "ilustracion",
     titulo: { es: "Ilustración y caricatura en Manizales", en: "Illustration and cartoons in Manizales" },
     descripcion: {
-      es: "Ilustradora en Manizales: personajes, ilustración infantil, infografías ilustradas y caricaturas personalizadas. También a distancia en Colombia.",
+      es: "Ilustradora en Manizales, Colombia: personajes, ilustración infantil, infografías ilustradas y caricaturas personalizadas. También trabaja a distancia.",
       en: "Illustrator in Manizales, Colombia: characters, children's illustration, illustrated infographics and custom caricatures. Remote work available.",
     },
     texto: {
@@ -53,7 +53,7 @@ export const PAGINAS_SERVICIO = [
     id: "diseno-editorial",
     titulo: { es: "Diseño editorial y diagramación en Manizales", en: "Editorial and layout design in Manizales" },
     descripcion: {
-      es: "Diagramación de libros, revistas, periódicos, afiches y folletos en Manizales y a distancia en Colombia, con archivos listos para imprenta.",
+      es: "Diagramación de libros, revistas, periódicos, afiches y folletos en Manizales, Colombia, y a distancia, con archivos listos para imprenta.",
       en: "Layout of books, magazines, newspapers, posters and leaflets in Manizales, Colombia, and remotely, with print-ready files.",
     },
     texto: {
@@ -72,8 +72,8 @@ export const PAGINAS_SERVICIO = [
     id: "redes-sociales",
     titulo: { es: "Diseño para redes sociales en Manizales", en: "Social media design in Manizales" },
     descripcion: {
-      es: "Posts, carruseles, plantillas y parrilla de contenidos para tu marca, desde Manizales para toda Colombia. Mira piezas para Logysto y otras marcas.",
-      en: "Posts, carousels, templates and content calendars for your brand, from Manizales for all of Colombia. See pieces for Logysto and other brands.",
+      es: "Posts, carruseles, plantillas y parrilla de contenidos para tu marca, desde Manizales, Colombia, y a distancia. Mira piezas para Logysto y otras marcas.",
+      en: "Posts, carousels, templates and content calendars for your brand, from Manizales, Colombia, and remotely. See pieces for Logysto and other brands.",
     },
     texto: {
       es: [

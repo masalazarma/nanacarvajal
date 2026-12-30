@@ -43,7 +43,8 @@ test("cada página de servicio dice qué es y dónde, y muestra proyectos", () =
     const json = datosDe(p);
     assert.equal(json["@type"], "Service", p);
     assert.equal(json.provider.name, "Diana Carvajal", p);
-    assert.deepEqual(json.areaServed.map((a) => a.name), ["Manizales", "Colombia"], p);
+    assert.deepEqual(json.areaServed.map((a) => a.name), ["Manizales", "Colombia", p.startsWith("en/") ? "Worldwide" : "Todo el mundo"], p);
+    assert.match(texto(p), p.startsWith("en/") ? /remotely with clients anywhere in the world/ : /a distancia con clientes de cualquier parte del mundo/, p);
   }
 });
 

@@ -300,7 +300,7 @@ function paginaServicio(servicio, idioma) {
   const titulo = x(servicio.titulo);
   const datos = {
     "@type": "Service", name: titulo, description: x(servicio.descripcion), url: url(archivo, idioma),
-    provider: DIANA, areaServed: [MANIZALES, COLOMBIA],
+    provider: DIANA, areaServed: [MANIZALES, COLOMBIA, { "@type": "Place", name: x({ es: "Todo el mundo", en: "Worldwide" }) }],
   };
   const imagen = ejemplos[0].filas.filter(Array.isArray).flat().find((f) => !f.esVideo).ruta;
   return `<!DOCTYPE html>
@@ -317,7 +317,7 @@ ${AVISO}
           <a class="oferta__volver" href="../index.html#servicios">← ${x({ es: "Todos los servicios", en: "All services" })}</a>
           <h1>${titulo}</h1>
           ${x(servicio.texto).map((p) => `<p class="bajada">${p}</p>`).join("\n          ")}
-          <p class="bajada">${x({ es: "Trabajo de forma freelance en Manizales y a distancia con clientes del resto de Colombia.", en: "I work freelance in Manizales and remotely with clients in the rest of Colombia." })}</p>
+          <p class="bajada">${x({ es: "Trabajo de forma freelance en Manizales y a distancia con clientes de cualquier parte del mundo.", en: "I work freelance in Manizales and remotely with clients anywhere in the world." })}</p>
           <div class="acciones">
             <a class="boton boton--lleno" href="#contacto" data-cotizar="${opcion}">${x({ es: "Cotizar", en: "Get a quote" })}</a>
           </div>
