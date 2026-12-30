@@ -29,16 +29,11 @@ for (const ruta of rutas) {
   });
 }
 
-/* Fallas que el sitio ya tenía cuando se crearon las pruebas: contraste del logo y
-   de las migas de Proyectos, y nombre accesible del logo. Se corrigen con el menú
-   nuevo; al mezclarlo hay que vaciar esta lista para que no vuelvan */
-const POR_CORREGIR = ["color-contrast", "label-content-name-mismatch"];
-
-for (const ruta of ["index.html", "proyectos.html", "sobre-mi.html", rutaProyecto("diagramacion")]) {
+for (const ruta of ["index.html", "proyectos.html", "sobre-mi.html", rutaProyecto("diagramacion"), "en/index.html", "404.html"]) {
   test(`${ruta} es accesible`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(ruta);
-    const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).disableRules(POR_CORREGIR).analyze();
+    const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     const graves = violations.filter((v) => ["serious", "critical"].includes(v.impact));
     expect(graves.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(" | ")}`)).toEqual([]);
   });

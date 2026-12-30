@@ -1181,6 +1181,8 @@ body:has(.detalle) .arriba { left: auto; right: 24px; }
   background: var(--morado);
   pointer-events: none;
 }
+/* Se esconde sobre los botones que solo tienen un ícono, para no taparlo */
+body:has(:is(.tema, .pausa, .hamburguesa, .video button):hover) .punto { visibility: hidden; }
 @media (hover: none) { .punto { display: none; } }
 
 /* Aparición suave al entrar en pantalla.

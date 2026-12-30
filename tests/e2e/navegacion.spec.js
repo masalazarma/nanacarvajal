@@ -71,8 +71,8 @@ test("la galería respeta el orden de js/proyectos.js, que es el de Behance", as
   for (const id of ["diagramacion", "fotografia-de-retrato"]) {
     await page.goto(rutaProyecto(id));
     const proyecto = PROYECTOS.find((p) => p.id === id);
-    // Solo el nombre del archivo, sin extensión: puede haber versiones livianas
-    const nombre = (src) => src.split("/").pop().replace(/\.\w+$/, "");
+    // Solo el nombre del archivo: la página usa copias livianas, como portada-900.webp
+    const nombre = (src) => src.split("/").pop().replace(/-\d+\.webp$|\.\w+$/, "");
     const esperado = proyecto.filas.filter(Array.isArray).flat().map((m) => nombre(m.src));
     const enPagina = await page.locator("#galeria :is(img, video)").evaluateAll((v) => v.map((x) => x.getAttribute("src")));
     expect(enPagina.map(nombre)).toEqual(esperado);

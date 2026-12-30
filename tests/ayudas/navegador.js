@@ -28,6 +28,13 @@ const test = base.test.extend({
       return route.fulfill({ status: 200, contentType: css ? "text/css" : "text/plain", body: "" });
     });
 
+    // 404.html pide sus archivos desde /nanacarvajal/, que aquí es la raíz
+    const publicada = `${baseURL}nanacarvajal/`;
+    await context.route(`${publicada}**`, async (route) => {
+      const url = route.request().url().replace(publicada, baseURL);
+      return route.fulfill({ response: await route.fetch({ url }) });
+    });
+
     page.on("pageerror", (e) => problemas.push(`Error de JavaScript: ${e.message}`));
     page.on("console", (m) => {
       if (m.type() !== "error") return;
